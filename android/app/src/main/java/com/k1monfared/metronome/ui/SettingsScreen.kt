@@ -3,6 +3,15 @@ package com.k1monfared.metronome.ui
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.clickable
+import androidx.compose.material3.OutlinedTextField
+import com.k1monfared.metronome.WatchFile
+import com.k1monfared.metronome.WatchModels
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -34,7 +43,7 @@ import com.k1monfared.metronome.VibrationMethod
 @Composable
 fun SettingsScreen(vm: MainViewModel, flash: FlashSettings, backup: BackupActions, modifier: Modifier = Modifier) {
     Column(
-        modifier.verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp),
+        modifier.imePadding().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(20.dp),
     ) {
         K1AboutSection(stringResource(R.string.app_name), BuildConfig.VERSION_NAME, "metronome")
@@ -85,17 +94,11 @@ fun SettingsScreen(vm: MainViewModel, flash: FlashSettings, backup: BackupAction
 /** The newest release's add-on file, so the button downloads it directly. */
 private const val ADDON_URL = "https://github.com/k1monfared/metronome/releases/latest/download/metronome-watch-addon-release.apk"
 
-/** The page that lists the watch app file for each Garmin model. */
-private const val WATCH_APP_URL = "https://k1monfared.com/metronome/"
-
 /** Tells people with a Garmin watch what to download and how, and that the Watch tab is there once they have. */
 @Composable
 private fun WatchAddonSection(vm: MainViewModel) {
     val available by vm.watchAvailable.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    fun open(url: String) {
-        runCatching { context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url))) }
-    }
     Section("Garmin watch") {
         if (available) {
             Text("The watch add-on is installed. The Watch tab controls your watch.", style = MaterialTheme.typography.bodySmall)
@@ -110,14 +113,56 @@ private fun WatchAddonSection(vm: MainViewModel) {
                     "It is separate because Garmin's code in it is not free software.",
                 style = MaterialTheme.typography.bodySmall,
             )
-            OutlinedButton(onClick = { open(ADDON_URL) }) { Text("Get the add-on") }
-            Text(
-                "2. The watch app, one file for your watch model. Pick your model on the page, " +
-                    "then copy the file to the GARMIN/Apps folder on the watch. " +
-                    "The Garmin Connect app must be installed on this phone with your watch paired.",
-                style = MaterialTheme.typography.bodySmall,
-            )
-            OutlinedButton(onClick = { open(WATCH_APP_URL) }) { Text("Get the watch app") }
+            OutlinedButton(onClick = { openUrl(context, ADDON_URL) }) { Text("Get the add-on") }
         }
+        WatchAppPicker()
+    }
+}
+
+private fun openUrl(context: android.content.Context, url: String) {
+    runCatching { context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url))) }
+}
+
+/** Search for the watch model, pick it, and download the one watch app file that fits it. */
+@Composable
+private fun WatchAppPicker() {
+    val context = LocalContext.current
+    val files = remember { WatchModels.parse(context.assets.open("models.json").bufferedReader().use { it.readText() }) }
+    var query by remember { mutableStateOf("") }
+    var picked by remember { mutableStateOf<WatchFile?>(null) }
+    Text(
+        "The watch app is one file for your watch model. Search for your model, pick it, then copy the downloaded " +
+            "file to the GARMIN/Apps folder on the watch. Garmin Connect must be installed on this phone with your watch paired.",
+        style = MaterialTheme.typography.bodySmall,
+    )
+    OutlinedTextField(
+        value = query,
+        onValueChange = { query = it; picked = null },
+        label = { Text("Your watch model, for example fenix 7") },
+        singleLine = true,
+        modifier = Modifier.fillMaxWidth(),
+    )
+    val found = remember(query) { WatchModels.search(files, query) }
+    val chosen = picked
+    // The keyboard covers what is below the field, so scroll the results into view as they change.
+    val results = remember { BringIntoViewRequester() }
+    LaunchedEffect(found, chosen) { if (query.isNotBlank()) results.bringIntoView() }
+    Column(Modifier.bringIntoViewRequester(results), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    if (chosen != null) {
+        Text(chosen.label, style = MaterialTheme.typography.bodyMedium)
+        OutlinedButton(onClick = { openUrl(context, chosen.url) }) { Text("Download the watch app (${chosen.kb} KB)") }
+    } else if (query.isNotBlank() && found.isEmpty()) {
+        Text("No watch model matches that. Try fewer words, for example fenix 7.", style = MaterialTheme.typography.bodySmall)
+    } else {
+        found.take(6).forEach { f ->
+            Text(
+                f.label,
+                style = MaterialTheme.typography.bodyMedium,
+                maxLines = 2,
+                modifier = Modifier.fillMaxWidth().clickable { picked = f }.padding(vertical = 10.dp),
+            )
+        }
+        if (found.size > 6) Text("${found.size - 6} more. Type more of the name to narrow it.", style = MaterialTheme.typography.bodySmall)
+    }
     }
 }
