@@ -82,25 +82,42 @@ fun SettingsScreen(vm: MainViewModel, flash: FlashSettings, backup: BackupAction
     }
 }
 
-private const val ADDON_URL = "https://github.com/k1monfared/metronome/releases"
+/** The newest release's add-on file, so the button downloads it directly. */
+private const val ADDON_URL = "https://github.com/k1monfared/metronome/releases/latest/download/metronome-watch-addon-release.apk"
 
-/** Tells people with a Garmin watch how to get the watch add-on, and that it is there once they have. */
+/** The page that lists the watch app file for each Garmin model. */
+private const val WATCH_APP_URL = "https://k1monfared.com/metronome/"
+
+/** Tells people with a Garmin watch what to download and how, and that the Watch tab is there once they have. */
 @Composable
 private fun WatchAddonSection(vm: MainViewModel) {
     val available by vm.watchAvailable.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    fun open(url: String) {
+        runCatching { context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url))) }
+    }
     Section("Garmin watch") {
         if (available) {
             Text("The watch add-on is installed. The Watch tab controls your watch.", style = MaterialTheme.typography.bodySmall)
         } else {
             Text(
-                "Have a Garmin watch? A free add-on app lets this app send presets to the watch and start it. " +
-                    "It is a separate app because Garmin's code in it is not free software.",
+                "Have a Garmin watch? Two free downloads let this app send presets to the watch and start it.",
                 style = MaterialTheme.typography.bodySmall,
             )
-            OutlinedButton(onClick = {
-                runCatching { context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(ADDON_URL))) }
-            }) { Text("Get the watch add-on") }
+            Text(
+                "1. The add-on, a small app for this phone. Tap Get the add-on, open the downloaded file, " +
+                    "and allow installs from your browser if Android asks. Come back here and the Watch tab appears. " +
+                    "It is separate because Garmin's code in it is not free software.",
+                style = MaterialTheme.typography.bodySmall,
+            )
+            OutlinedButton(onClick = { open(ADDON_URL) }) { Text("Get the add-on") }
+            Text(
+                "2. The watch app, one file for your watch model. Pick your model on the page, " +
+                    "then copy the file to the GARMIN/Apps folder on the watch. " +
+                    "The Garmin Connect app must be installed on this phone with your watch paired.",
+                style = MaterialTheme.typography.bodySmall,
+            )
+            OutlinedButton(onClick = { open(WATCH_APP_URL) }) { Text("Get the watch app") }
         }
     }
 }
