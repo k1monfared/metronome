@@ -34,6 +34,7 @@ class MainActivity : ComponentActivity() {
                 (application as MetronomeApplication).player,
                 PrefsSelectionStore(applicationContext),
                 (application as MetronomeApplication).flashStore,
+                watchAddonInstalled = { isWatchAddonInstalled(applicationContext) },
             ) as T
         }
     }
@@ -50,7 +51,6 @@ class MainActivity : ComponentActivity() {
         ) {
             askNotifications.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
-        link.start(this)
         val app = application as MetronomeApplication
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -65,6 +65,18 @@ class MainActivity : ComponentActivity() {
             }
         }
         setContent { MetronomeTheme { App(vm) } }
+    }
+
+    private var linkStarted = false
+
+    override fun onResume() {
+        super.onResume()
+        // The user may have just installed or removed the watch add-on. The Garmin link only runs when it is there.
+        vm.refreshWatchAvailable()
+        if (vm.watchAvailable.value && !linkStarted) {
+            linkStarted = true
+            link.start(this)
+        }
     }
 
     private companion object {

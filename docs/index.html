@@ -44,11 +44,11 @@
 
   <div class="k1-shots">
     <figure>
-      <img src="images/phone-metronome.png" width="480" height="960" alt="The Metronome tab: tempo 100 BPM, four beats per bar, feedback buttons and play buttons for phone, watch or both">
+      <img src="images/phone-metronome.png" width="480" height="964" alt="The Metronome tab: tempo 100 BPM, four beats per bar, feedback buttons and one play button">
       <figcaption>Tempo, beats and feedback on one screen.</figcaption>
     </figure>
     <figure>
-      <img src="images/phone-presets.png" width="480" height="490" alt="The Presets tab with two saved presets and Import, Export and Share buttons">
+      <img src="images/phone-presets.png" width="480" height="489" alt="The Presets tab with two saved presets and Import, Export and Share buttons">
       <figcaption>Saved presets, with import, export and share.</figcaption>
     </figure>
   </div>
@@ -70,14 +70,14 @@
   </ul>
 
   <h2 id="phone-watch">With a watch</h2>
-  <p>With a Garmin watch the phone can send presets to it, start and stop it, and play on both at the same moment. It needs the Garmin Connect app on the phone, your watch paired, and the <a href="#watch">watch app</a> on the watch. Phone and watch started together are close but not beat synchronised.</p>
+  <p>The app starts as a phone metronome with three tabs: Metronome, Presets and Settings. Once the <a href="#addon">watch add-on</a> is installed, a Watch tab appears, along with buttons to play on the watch or on both, and to send presets to the watch. With it the phone can send presets, start and stop the watch, and play on both at the same moment. It needs the Garmin Connect app on the phone, your watch paired, and the <a href="#watch">watch app</a> on the watch. Phone and watch started together are close but not beat synchronised.</p>
   <p class="k1-note">This link to the watch has only been tried on an Android emulator and in unit tests, not yet with a real watch.</p>
 </section>
 
 <!-- Watch add-on -->
 <section class="k1-panel" id="addon" role="tabpanel" aria-labelledby="tab-addon">
   <h2 class="k1-panel-title">Watch add-on</h2>
-  <p class="k1-status">Planned. Today the watch link is built into the phone app.</p>
+  <p class="k1-status">Planned. The phone app already hides every watch feature until the add-on is installed.</p>
   <p>The add-on is a small second Android app that connects the phone app to your watch: sending presets, starting and stopping the watch, and opening the watch app from the phone.</p>
 
   <h2 id="addon-why">Why it is separate</h2>
@@ -85,7 +85,7 @@
 
   <h2 id="addon-plan">How it will work</h2>
   <ul>
-    <li>The phone app has a Garmin watch row in its settings. If the add-on is missing, a button opens its download page.</li>
+    <li>Until the add-on is installed, the phone app shows no watch features at all: no Watch tab, no watch play buttons, no send buttons. Installing the add-on makes them appear.</li>
     <li>The add-on will be on <a href="https://github.com/k1monfared/metronome/releases">GitHub</a>, and in a separate F-Droid repository that you can add to the F-Droid app.</li>
     <li>Both apps are signed with the same key, and only they can talk to each other.</li>
     <li>You will still need the Garmin Connect app, a paired watch and the <a href="#watch">watch app</a>.</li>

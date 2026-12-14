@@ -10,10 +10,10 @@ A full metronome for Android that works on its own, with or without a watch. If 
 
 - **Metronome tab:** tempo (2 to 500 BPM) with a slider, fine buttons and a typed value, beats per bar (1 to 16), and a circle for each beat to set accent, normal or silent. A ring follows the beat while it plays.
 - **Five ways to feel the beat:** sound (ten built in tones), vibration (four strengths), circles, a full screen flash and the camera light. Each is a button that switches on or off, and the options that belong to it appear in a tinted block under it.
-- **Start buttons:** three, for phone, watch, and both. A button that is playing is its own stop button. It keeps playing with the screen off and the app in the background, and the notification shows the pattern with play and stop buttons.
+- **Start button:** one, for the phone. With the watch add-on installed there are three, for phone, watch, and both. A button that is playing is its own stop button. It keeps playing with the screen off and the app in the background, and the notification shows the pattern with play and stop buttons.
 - **Land on the beat:** while the phone plays, four buttons move every following click earlier or later in small steps, to fall on the beat of another song.
-- **Watch tab:** your paired watches, the sound on the watch (it can differ from the phone), the tempo step of the watch buttons, a switch to make the watch follow every change, and **Send to watch**.
-- **Presets tab:** save everything as a named preset, load it again, send it to the watches, rename, delete, and import, export or share them. The app reopens on the preset you were editing.
+- **Watch tab (only with the watch add-on):** your paired watches, the sound on the watch (it can differ from the phone), the tempo step of the watch buttons, a switch to make the watch follow every change, and **Send to watch**.
+- **Presets tab:** save everything as a named preset, load it again, send it to the watches (with the add-on), rename, delete, and import, export or share them. The app reopens on the preset you were editing.
 - **Settings tab:** the app name and version, how the phone is asked to vibrate, keeping the screen on (never, only while playing, always, normal or dimmed), and the beat colors.
 
 ## How a preset travels
@@ -46,7 +46,7 @@ To use it with a watch you also need Garmin Connect on the phone, your watch pai
 
 ## Watch add-on (planned)
 
-Today the link to the watch is built into this app, through Garmin's Connect IQ Mobile SDK, which is not free software. The plan is to move it into a small second app, the watch add-on, so that this app contains no Garmin code, stays fully free software and can go on F-Droid. This app would show a Garmin watch row in its settings with a button to the add-on's download page, and the two apps would be signed with the same key and talk only to each other. The add-on would be on GitHub and in a separate F-Droid repository. Until then the watch link works as described here. The decision and its reasons are in [`decisions.log`](decisions.log).
+Today the link to the watch is built into this app, through Garmin's Connect IQ Mobile SDK, which is not free software. The plan is to move it into a small second app, the watch add-on, so that this app contains no Garmin code, stays fully free software and can go on F-Droid. Until the add-on is installed this app shows no watch features at all: no Watch tab, no watch play buttons, no send buttons. A debug build made with `-Pwatch=true` shows them anyway, for developing the link. The two apps would be signed with the same key and talk only to each other. The add-on would be on GitHub and in a separate F-Droid repository. Until then the watch link works as described here. The decision and its reasons are in [`decisions.log`](decisions.log).
 
 ## Build
 
@@ -89,7 +89,7 @@ Every choice and the reason for it is in [`decisions.log`](decisions.log), with 
 This has not been run against a real watch yet. To check it:
 
 1. Sideload the metronome `.prg` for your model from the project page, and open it on the watch.
-2. Install the debug APK, open the app and look at the Watch tab. It should say "Connected to" and your watch name.
+2. Build and install the debug APK with `./gradlew assembleDebug -Pwatch=true` (it shows the watch features without the add-on), open the app and look at the Watch tab. It should say "Connected to" and your watch name.
 3. Press **Send to watch** with a new tempo. The watch screen should change to it.
 4. Press the **Watch** start button. The watch should tick. Press it again to stop.
 5. Press the **Both** start button, then stop.

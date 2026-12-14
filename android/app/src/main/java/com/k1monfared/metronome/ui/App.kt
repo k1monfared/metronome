@@ -43,7 +43,9 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import com.k1monfared.metronome.FlashSettings
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.k1monfared.metronome.AppTab
 import com.k1monfared.metronome.MainViewModel
+import com.k1monfared.metronome.tabsFor
 import com.k1monfared.metronome.StartTarget
 
 private sealed interface Dialog {
@@ -53,11 +55,6 @@ private sealed interface Dialog {
 }
 
 private const val SCREEN_FLASH_ALPHA = 0.6f
-private const val EDITOR = 0
-private const val WATCH = 1
-private const val PRESETS = 2
-private const val SETTINGS = 3
-private const val PAGES = 4
 
 @Composable
 fun App(vm: MainViewModel) {
@@ -65,6 +62,7 @@ fun App(vm: MainViewModel) {
     val presets by vm.presets.collectAsStateWithLifecycle()
     val link by vm.link.collectAsStateWithLifecycle()
     val devices by vm.devices.collectAsStateWithLifecycle()
+    val watchAvailable by vm.watchAvailable.collectAsStateWithLifecycle()
     val states by vm.watchStates.collectAsStateWithLifecycle()
     val selected by vm.selected.collectAsStateWithLifecycle()
     val running by vm.running.collectAsStateWithLifecycle()
@@ -93,9 +91,11 @@ fun App(vm: MainViewModel) {
         }
     }
 
-    val pager = rememberPagerState(initialPage = EDITOR) { PAGES }
+    // Without the watch add-on the app is a phone metronome with no Watch tab.
+    val tabs = tabsFor(watchAvailable)
+    val pager = rememberPagerState(initialPage = 0) { tabs.size }
     val scope = rememberCoroutineScope()
-    val tab = pager.currentPage
+    val tab = tabs[pager.currentPage.coerceIn(0, tabs.lastIndex)]
     fun go(page: Int) { scope.launch { pager.animateScrollToPage(page) } }
     var dialog by remember { mutableStateOf<Dialog?>(null) }
     val snackbar = remember { SnackbarHostState() }
@@ -113,17 +113,17 @@ fun App(vm: MainViewModel) {
         snackbarHost = { SnackbarHost(snackbar, Modifier.navigationBarsPadding()) },
         topBar = {
             Column(Modifier.statusBarsPadding()) {
-                PrimaryTabRow(selectedTabIndex = tab) {
-                    Tab(selected = tab == EDITOR, onClick = { go(EDITOR) }, text = { Text("Metronome", maxLines = 1, style = MaterialTheme.typography.labelMedium, softWrap = false) })
-                    Tab(selected = tab == WATCH, onClick = { go(WATCH) }, text = { Text("Watch", maxLines = 1, style = MaterialTheme.typography.labelMedium, softWrap = false) })
-                    Tab(selected = tab == PRESETS, onClick = { go(PRESETS) }, text = { Text("Presets", maxLines = 1, style = MaterialTheme.typography.labelMedium, softWrap = false) })
-                    Tab(selected = tab == SETTINGS, onClick = { go(SETTINGS) }, text = { Text("Settings", maxLines = 1, style = MaterialTheme.typography.labelMedium, softWrap = false) })
+                PrimaryTabRow(selectedTabIndex = tabs.indexOf(tab)) {
+                    tabs.forEachIndexed { i, t ->
+                        Tab(selected = tab == t, onClick = { go(i) }, text = { Text(t.label, maxLines = 1, style = MaterialTheme.typography.labelMedium, softWrap = false) })
+                    }
                 }
             }
         },
         bottomBar = {
-            if (tab != PRESETS && tab != SETTINGS) {
+            if (tab != AppTab.PRESETS && tab != AppTab.SETTINGS) {
                 StartBar(
+                    watch = watchAvailable,
                     phoneOn = phonePlaying,
                     watchOn = watchPlaying,
                     onStart = { vm.startWith(it) },
@@ -143,20 +143,20 @@ fun App(vm: MainViewModel) {
         HorizontalPager(
             state = pager,
             userScrollEnabled = false,
-            modifier = Modifier.padding(inner).fillMaxSize().swipeToChangeTab(pages = PAGES, current = { pager.currentPage }, go = ::go),
+            modifier = Modifier.padding(inner).fillMaxSize().swipeToChangeTab(pages = tabs.size, current = { pager.currentPage }, go = { go(it) }),
         ) { page ->
-          when (page) {
-            EDITOR -> EditorScreen(
+          when (tabs[page]) {
+            AppTab.METRONOME -> EditorScreen(
                 vm, current, if (phonePlaying) beat else -1,
                 if (flashSettings.lightUpDots) flash else null, flashSettings, body,
             )
-            WATCH -> WatchScreen(vm, current, link, devices, states, selected, body)
-            SETTINGS -> SettingsScreen(vm, flashSettings, backup, body)
+            AppTab.WATCH -> WatchScreen(vm, current, link, devices, states, selected, body)
+            AppTab.SETTINGS -> SettingsScreen(vm, flashSettings, backup, body)
             else -> PresetsScreen(
                 presets = presets,
                 backup = backup,
-                onLoad = { vm.load(it); scope.launch { pager.animateScrollToPage(EDITOR) } },
-                onSend = { vm.sendPreset(it) },
+                onLoad = { vm.load(it); scope.launch { pager.animateScrollToPage(tabs.indexOf(AppTab.METRONOME)) } },
+                onSend = if (watchAvailable) { name -> vm.sendPreset(name) } else null,
                 onShare = backup.sharePreset,
                 onRename = { dialog = Dialog.Rename(it) },
                 onDelete = { dialog = Dialog.Delete(it) },

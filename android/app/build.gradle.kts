@@ -25,6 +25,11 @@ android {
             buildConfigField("boolean", "TETHERED", "false")
             isMinifyEnabled = false
         }
+        // The watch features show only when the watch add-on is installed. ./gradlew assembleDebug -Pwatch=true
+        // shows them anyway, for developing the watch link until the add-on exists. Off by default.
+        all {
+            buildConfigField("boolean", "WATCH_BUILT_IN", (findProperty("watch") == "true").toString())
+        }
     }
     buildFeatures {
         compose = true

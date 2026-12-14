@@ -35,7 +35,7 @@ fun PresetsScreen(
     presets: List<Preset>,
     backup: BackupActions,
     onLoad: (String) -> Unit,
-    onSend: (String) -> Unit,
+    onSend: ((String) -> Unit)?,
     onShare: (String) -> Unit,
     onRename: (String) -> Unit,
     onDelete: (String) -> Unit,
@@ -70,7 +70,7 @@ fun PresetsScreen(
 private fun PresetRow(
     p: Preset,
     onLoad: (String) -> Unit,
-    onSend: (String) -> Unit,
+    onSend: ((String) -> Unit)?,
     onShare: (String) -> Unit,
     onRename: (String) -> Unit,
     onDelete: (String) -> Unit,
@@ -85,7 +85,9 @@ private fun PresetRow(
             Text(p.name, style = MaterialTheme.typography.titleMedium)
             Text(presetSummary(p), style = MaterialTheme.typography.bodyMedium)
         }
-        IconButton(onClick = { onSend(p.name) }) { Icon(painterResource(R.drawable.ic_send), contentDescription = "Send to watch") }
+        if (onSend != null) {
+            IconButton(onClick = { onSend(p.name) }) { Icon(painterResource(R.drawable.ic_send), contentDescription = "Send to watch") }
+        }
         Box {
             IconButton(onClick = { menu = true }) { Icon(painterResource(R.drawable.ic_more), contentDescription = "More") }
             DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {

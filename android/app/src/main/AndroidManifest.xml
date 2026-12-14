@@ -11,6 +11,7 @@
     <!-- Android 11 and later hide other apps unless they are declared here. -->
     <queries>
         <package android:name="com.garmin.android.apps.connectmobile" />
+        <package android:name="com.k1monfared.metronome.garmin" />
     </queries>
 
     <application

@@ -47,6 +47,7 @@ import com.k1monfared.metronome.noTargetReason
  */
 @Composable
 fun StartBar(
+    watch: Boolean,
     phoneOn: Boolean,
     watchOn: Boolean,
     onStart: (StartTarget) -> Unit,
@@ -58,18 +59,23 @@ fun StartBar(
     Column(modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             PlayButton(StartTarget.PHONE, phoneOn, "Phone", Modifier.weight(1f), onStart, onStop)
-            PlayButton(StartTarget.WATCH, watchOn, "Watch", Modifier.weight(1f), onStart, onStop)
-            PlayButton(StartTarget.BOTH, phoneOn && watchOn, "Phone and watch", Modifier.weight(1f), onStart, onStop)
+            // Without the watch add-on there is only the phone, so one wide button.
+            if (watch) {
+                PlayButton(StartTarget.WATCH, watchOn, "Watch", Modifier.weight(1f), onStart, onStop)
+                PlayButton(StartTarget.BOTH, phoneOn && watchOn, "Phone and watch", Modifier.weight(1f), onStart, onStop)
+            }
         }
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text(
-                "Play here, on the watch, or both",
+                if (watch) "Play here, on the watch, or both" else "Play on this phone",
                 style = MaterialTheme.typography.bodySmall,
                 modifier = Modifier.weight(1f),
             )
-            TextButton(onClick = onSend, Modifier.semantics { contentDescription = "Send to watch" }) {
-                WatchIcon(color = LocalContentColor.current, size = 18.dp)
-                Text("  Send")
+            if (watch) {
+                TextButton(onClick = onSend, Modifier.semantics { contentDescription = "Send to watch" }) {
+                    WatchIcon(color = LocalContentColor.current, size = 18.dp)
+                    Text("  Send")
+                }
             }
             TextButton(onClick = onSave, Modifier.semantics { contentDescription = "Save preset" }) {
                 SaveIcon(color = LocalContentColor.current, size = 18.dp)

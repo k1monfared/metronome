@@ -35,8 +35,17 @@ class MainViewModel(
     private val selectionStore: SelectionStore = MemorySelectionStore(),
     private val flash: FlashStore = FlashStore(),
     scope: CoroutineScope? = null,
+    /** Whether the watch add-on is installed. The activity passes the real check, the default suits the tests. */
+    private val watchAddonInstalled: () -> Boolean = { true },
 ) : ViewModel() {
     private val scope: CoroutineScope = scope ?: viewModelScope
+
+    /** The watch tab, the watch buttons and sending only show when this is true. See [tabsFor]. */
+    private val _watchAvailable = MutableStateFlow(watchAddonInstalled())
+    val watchAvailable: StateFlow<Boolean> = _watchAvailable
+
+    /** Looks again, for when the user comes back from installing or removing the add-on. */
+    fun refreshWatchAvailable() { _watchAvailable.value = watchAddonInstalled() }
 
     // What is playing wins, else what was being edited last time, saved or not.
     private val _current = MutableStateFlow(if (player.playing.value) player.live.value else store.loadDraft() ?: Preset.default())
@@ -268,8 +277,10 @@ class MainViewModel(
         if (running.value) stopAll() else startWith(StartTarget.PHONE)
     }
 
-    fun startWith(target: StartTarget) {
+    fun startWith(requested: StartTarget) {
         val p = _current.value
+        // Without the add-on there is no watch, so Both is just the phone and Watch does nothing.
+        val target = if (_watchAvailable.value) requested else if (requested == StartTarget.WATCH) return else StartTarget.PHONE
         when (target) {
             StartTarget.PHONE -> player.start(p)
             StartTarget.WATCH -> scope.launch { startOnWatches(p) }
@@ -311,15 +322,16 @@ class MainViewModel(
 
     // Sending a preset
 
-    fun sendCurrent() = sendPresetData(_current.value)
+    fun sendCurrent() { if (_watchAvailable.value) sendPresetData(_current.value) }
 
     fun sendPreset(name: String) {
+        if (!_watchAvailable.value) return
         val p = _presets.value.firstOrNull { it.name == name } ?: return
         sendPresetData(p)
     }
 
     private suspend fun followSend(p: Preset) {
-        if (!p.isValid()) return
+        if (!_watchAvailable.value || !p.isValid()) return
         val reason = noTargetReason(link.value, devices.value, selected.value)
         if (reason != null) return
         val targets = targetsFor(devices.value, selected.value)
