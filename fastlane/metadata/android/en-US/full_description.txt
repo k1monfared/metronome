@@ -1,0 +1,23 @@
+A metronome that keeps steady time on your phone, and keeps playing when you leave the app or turn the screen off. Set the tempo, shape every beat of the bar, and feel the beat in whatever way suits the room.
+
+Set the tempo
+- A big readout with a slider and buttons for fine steps of 1, 5 and 10.
+- The tempo and beats are shared across the app, so presets load exactly as saved.
+
+Shape the bar
+- From 1 to 16 beats per bar.
+- Tap a beat to make it an accent, a normal beat or silent.
+
+Feel the beat
+- Ten built in tones, with a separate sound for the accent and for normal beats.
+- Four strengths of vibration.
+- Circles that light up, a full screen flash, and the camera light, each with its own colors and length.
+- Land on the beat: while it plays, nudge every following click earlier or later to fall on the beat of another song.
+
+Presets
+- Save everything as a named preset and load it later.
+- Import, export or share presets as files.
+
+Made for musicians who want a plain, reliable metronome. It has no ads and no tracking, and it asks for no internet access.
+
+Garmin watch owners can add a free watch add-on, a separate app, to send presets to the watch and start it from the phone. It is separate because Garmin's code in it is not free software, so this app stays fully free software.

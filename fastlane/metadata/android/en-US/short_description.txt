@@ -1,0 +1,1 @@
+A metronome with sound, vibration, light and presets. Keeps playing in the background.
