@@ -1,6 +1,5 @@
 package com.k1monfared.metronome
 
-import com.garmin.android.connectiq.ConnectIQ.IQMessageStatus
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -62,15 +61,6 @@ class WatchLinkTest {
         assertTrue(w(1, installed = null).canReceive)
         assertTrue(w(1, installed = false).canReceive)
         assertTrue(!w(1, connected = false).canReceive)
-    }
-
-    @Test fun failureReasonsAreSentences() {
-        for (s in IQMessageStatus.entries) {
-            if (s == IQMessageStatus.SUCCESS) continue
-            val r = failureReason(s)
-            assertTrue("empty reason for $s", r.isNotBlank() && r.endsWith("."))
-        }
-        assertEquals("The watch is not connected.", failureReason(IQMessageStatus.FAILURE_DEVICE_NOT_CONNECTED))
     }
 
     @Test fun appIdMatchesWatchManifest() {

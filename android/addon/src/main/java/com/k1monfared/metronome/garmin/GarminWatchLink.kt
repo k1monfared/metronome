@@ -1,4 +1,13 @@
-package com.k1monfared.metronome
+package com.k1monfared.metronome.garmin
+
+import com.k1monfared.metronome.LinkStatus
+import com.k1monfared.metronome.SendResult
+import com.k1monfared.metronome.WATCH_APP_ID
+import com.k1monfared.metronome.WatchDevice
+import com.k1monfared.metronome.WatchLink
+import com.k1monfared.metronome.WatchState
+import com.k1monfared.metronome.confirms
+import com.k1monfared.metronome.parseState
 
 import android.content.Context
 import com.garmin.android.connectiq.ConnectIQ

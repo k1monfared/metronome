@@ -1,7 +1,12 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
 }
+
+// One version for the phone app and the watch add-on, read from version.properties.
+val appVersion = Properties().apply { file("../version.properties").inputStream().use { load(it) } }
 
 android {
     namespace = "com.k1monfared.metronome"
@@ -11,24 +16,28 @@ android {
         applicationId = "com.k1monfared.metronome"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = appVersion.getProperty("versionCode").toInt()
+        versionName = appVersion.getProperty("versionName")
+    }
+
+    // The release key comes from the k1pp key scheme, as environment variables set by release.sh. Without them
+    // a release build is simply unsigned, so nothing about signing is stored in the repo.
+    val keystore = System.getenv("K1_KEYSTORE")
+    if (keystore != null) {
+        signingConfigs {
+            create("k1") {
+                storeFile = file(keystore)
+                storePassword = System.getenv("K1_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("K1_KEY_ALIAS")
+                keyPassword = System.getenv("K1_KEYSTORE_PASSWORD")
+            }
+        }
     }
 
     buildTypes {
-        debug {
-            // ./gradlew assembleDebug -Ptethered=true talks to the Connect IQ simulator over ADB
-            // instead of Garmin Connect Mobile (see android/README.md). Off by default.
-            buildConfigField("boolean", "TETHERED", (findProperty("tethered") == "true").toString())
-        }
         release {
-            buildConfigField("boolean", "TETHERED", "false")
             isMinifyEnabled = false
-        }
-        // The watch features show only when the watch add-on is installed. ./gradlew assembleDebug -Pwatch=true
-        // shows them anyway, for developing the watch link until the add-on exists. Off by default.
-        all {
-            buildConfigField("boolean", "WATCH_BUILT_IN", (findProperty("watch") == "true").toString())
+            if (keystore != null) signingConfig = signingConfigs.getByName("k1")
         }
     }
     buildFeatures {
@@ -42,6 +51,8 @@ android {
 }
 
 dependencies {
+    // The phone app has no Garmin code. The watch add-on has it, see ../addon.
+    api(project(":link"))
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)
     implementation(libs.compose.material3)
@@ -49,7 +60,6 @@ dependencies {
     implementation(libs.activity.compose)
     implementation(libs.lifecycle.viewmodel.compose)
     implementation(libs.lifecycle.runtime.compose)
-    implementation(libs.connectiq)
 
     testImplementation(libs.junit)
     testImplementation(libs.org.json)

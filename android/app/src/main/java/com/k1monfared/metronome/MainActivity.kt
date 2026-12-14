@@ -23,7 +23,7 @@ import com.k1monfared.metronome.ui.MetronomeTheme
 import java.io.File
 
 class MainActivity : ComponentActivity() {
-    private val link by lazy { GarminWatchLink(applicationContext) }
+    private val link by lazy { AddonWatchLink(applicationContext) }
 
     private val vm: MainViewModel by viewModels {
         object : ViewModelProvider.Factory {

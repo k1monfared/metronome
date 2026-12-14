@@ -17,6 +17,8 @@ matrix/
 # Android
 android/build/
 android/app/build/
+android/link/build/
+android/addon/build/
 android/.gradle/
 android/.kotlin/
 android/local.properties

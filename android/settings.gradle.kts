@@ -13,4 +13,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "metronome-companion"
-include(":app")
+include(":app", ":link", ":addon")

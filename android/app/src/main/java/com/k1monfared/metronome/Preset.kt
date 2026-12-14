@@ -115,12 +115,6 @@ fun Preset.withBeatCycled(i: Int): Preset {
     return copy(pattern = pattern.toMutableList().also { it[i] = next })
 }
 
-object Msg {
-    const val PRESET = 1
-    const val START = 2
-    const val STOP = 3
-    const val STATE = 4
-}
 
 /** The flat dictionary the watch understands, with the watch sound. Values are Int or a list of Int only. */
 fun Preset.toWire(): Map<String, Any> = mapOf(
