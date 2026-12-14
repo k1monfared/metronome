@@ -44,28 +44,51 @@ The first release is not out yet. When it is:
 
 To use it with a watch you also need Garmin Connect on the phone, your watch paired, and the [watch app](../metronome/README.md) on the watch, see the [project page](https://k1monfared.com/metronome/). The watch needs a build that can receive messages, which is every file offered there now.
 
-## Watch add-on (planned)
+## Watch add-on
 
-Today the link to the watch is built into this app, through Garmin's Connect IQ Mobile SDK, which is not free software. The plan is to move it into a small second app, the watch add-on, so that this app contains no Garmin code, stays fully free software and can go on F-Droid. Until the add-on is installed this app shows no watch features at all: no Watch tab, no watch play buttons, no send buttons. A debug build made with `-Pwatch=true` shows them anyway, for developing the link. The two apps would be signed with the same key and talk only to each other. The add-on would be on GitHub and in a separate F-Droid repository. Until then the watch link works as described here. The decision and its reasons are in [`decisions.log`](decisions.log).
+The link to Garmin watches lives in a second small app, the watch add-on (`com.k1monfared.metronome.garmin`), because Garmin's Connect IQ library is not free software. This app contains no Garmin code, stays fully free software and can go on F-Droid.
+
+- Until the add-on is installed this app shows no watch features at all: no Watch tab, no watch play buttons, no send buttons. Settings has a Garmin watch section with a button to the add-on's download page.
+- The add-on has no screen. Its icon opens this app. This app binds to the add-on's service, which only an app with the same signing key may do (a signature permission both apps declare).
+- Both apps are built from this repo with one version (`version.properties`) and signed with one key, and released together on GitHub. The add-on is not on F-Droid, since it holds the Garmin library.
+- It needs Garmin Connect on the phone, a paired watch and the [watch app](../metronome/README.md) on the watch.
+
+How it is built: three Gradle modules. `link` is the shared protocol with no Garmin code, `app` is this app and depends on `link`, and `addon` holds the Connect IQ library and the link service. The text that travels between the apps is in `link/src/main/java/com/k1monfared/metronome/Wire.kt`, and `AddonLinkCore` in the app is the phone side of it, with tests.
 
 ## Build
 
 You need a JDK 21 (with `javac`) and the Android SDK. From this folder:
 
 ```bash
-./gradlew test            # unit tests
-./gradlew assembleDebug   # app/build/outputs/apk/debug/app-debug.apk
+./gradlew testDebugUnitTest :link:testDebugUnitTest :addon:testDebugUnitTest   # unit tests
+./gradlew assembleDebug :addon:assembleDebug   # the phone app and the add-on
 adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb install -r addon/build/outputs/apk/debug/addon-debug.apk
+```
+
+The same commands run on GitHub for every push (`.github/workflows/build.yml`), which also checks that the phone app holds no Garmin code.
+
+### Releasing
+
+Signing happens on your machine and never on GitHub. With the [k1pp kit](https://github.com/k1monfared/k1pp) next to this repo:
+
+```bash
+k1pp=~/public/k1pp/scripts
+$k1pp/keys.sh create metronome                 # once, the password goes into pass
+$k1pp/keys.sh pin metronome k1pp.app.env       # once, writes the key's fingerprint into k1pp.app.env
+git commit -am "Pin the release key"
+$k1pp/release.sh                               # dry run: builds both APKs, signs, verifies, shows the notes
+$k1pp/release.sh --publish                     # tags, pushes the tag, creates the GitHub release
 ```
 
 Set the SDK path in `local.properties` (`sdk.dir=...`, git ignored) and, if the system Java has no compiler, `org.gradle.java.home` in `~/.gradle/gradle.properties`.
 
 ### Trying it without a watch
 
-A debug build can talk to the Connect IQ simulator instead of Garmin Connect Mobile:
+A debug build of the add-on can talk to the Connect IQ simulator instead of Garmin Connect Mobile:
 
 ```bash
-./gradlew assembleDebug -Ptethered=true
+./gradlew :addon:assembleDebug -Ptethered=true
 adb forward tcp:7381 tcp:7381
 ```
 
@@ -89,7 +112,7 @@ Every choice and the reason for it is in [`decisions.log`](decisions.log), with 
 This has not been run against a real watch yet. To check it:
 
 1. Sideload the metronome `.prg` for your model from the project page, and open it on the watch.
-2. Build and install the debug APK with `./gradlew assembleDebug -Pwatch=true` (it shows the watch features without the add-on), open the app and look at the Watch tab. It should say "Connected to" and your watch name.
+2. Install both debug APKs (see Build), open the app and look at the Watch tab. It should say "Connected to" and your watch name.
 3. Press **Send to watch** with a new tempo. The watch screen should change to it.
 4. Press the **Watch** start button. The watch should tick. Press it again to stop.
 5. Press the **Both** start button, then stop.

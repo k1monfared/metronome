@@ -77,18 +77,18 @@
 <!-- Watch add-on -->
 <section class="k1-panel" id="addon" role="tabpanel" aria-labelledby="tab-addon">
   <h2 class="k1-panel-title">Watch add-on</h2>
-  <p class="k1-status">Planned. The phone app already hides every watch feature until the add-on is installed.</p>
+  <p class="k1-status">Built, and released together with the phone app. The phone app hides every watch feature until the add-on is installed.</p>
   <p>The add-on is a small second Android app that connects the phone app to your watch: sending presets, starting and stopping the watch, and opening the watch app from the phone.</p>
 
   <h2 id="addon-why">Why it is separate</h2>
   <p>Talking to a Garmin watch needs a code library from Garmin, and that library is not free software. Keeping it in its own small app means the phone app itself stays completely free and open, and can be offered on F-Droid. If you have no Garmin watch you never need the add-on.</p>
 
-  <h2 id="addon-plan">How it will work</h2>
+  <h2 id="addon-plan">How it works</h2>
   <ul>
     <li>Until the add-on is installed, the phone app shows no watch features at all: no Watch tab, no watch play buttons, no send buttons. Installing the add-on makes them appear.</li>
-    <li>The add-on will be on <a href="https://github.com/k1monfared/metronome/releases">GitHub</a>, and in a separate F-Droid repository that you can add to the F-Droid app.</li>
-    <li>Both apps are signed with the same key, and only they can talk to each other.</li>
-    <li>You will still need the Garmin Connect app, a paired watch and the <a href="#watch">watch app</a>.</li>
+    <li>The add-on is on <a href="https://github.com/k1monfared/metronome/releases">GitHub</a> next to the phone app, as a second APK. Settings in the phone app has a button that opens that page. A separate F-Droid repository for it may follow.</li>
+    <li>Both apps are signed with the same key, and only they can talk to each other. The add-on has no screen, its icon just opens the phone app.</li>
+    <li>You also need the Garmin Connect app, a paired watch and the <a href="#watch">watch app</a>.</li>
   </ul>
 </section>
 

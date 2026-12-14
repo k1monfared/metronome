@@ -1,0 +1,1 @@
+First release. A phone metronome with sound, vibration, circles, screen flash and camera light, presets, and a background notification. An optional watch add-on controls a Garmin watch.
