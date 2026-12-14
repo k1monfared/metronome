@@ -151,7 +151,8 @@ fun App(vm: MainViewModel) {
                 if (flashSettings.lightUpDots) flash else null, flashSettings, body,
             )
             AppTab.WATCH -> WatchScreen(vm, current, link, devices, states, selected, body)
-            AppTab.SETTINGS -> SettingsScreen(vm, flashSettings, backup, body)
+            // These two pages have no bottom bar, so they stop above the navigation bar themselves.
+            AppTab.SETTINGS -> SettingsScreen(vm, flashSettings, backup, body.navigationBarsPadding())
             else -> PresetsScreen(
                 presets = presets,
                 backup = backup,
@@ -160,7 +161,7 @@ fun App(vm: MainViewModel) {
                 onShare = backup.sharePreset,
                 onRename = { dialog = Dialog.Rename(it) },
                 onDelete = { dialog = Dialog.Delete(it) },
-                modifier = body,
+                modifier = body.navigationBarsPadding(),
             )
           }
         }

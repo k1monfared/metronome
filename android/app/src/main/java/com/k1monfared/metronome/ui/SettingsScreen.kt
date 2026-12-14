@@ -19,6 +19,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import k1pp.K1AboutSection
+import k1pp.K1SupportSection
 import com.k1monfared.metronome.AppSettings
 import com.k1monfared.metronome.BuildConfig
 import com.k1monfared.metronome.FlashSettings
@@ -35,10 +37,7 @@ fun SettingsScreen(vm: MainViewModel, flash: FlashSettings, backup: BackupAction
         modifier.verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(20.dp),
     ) {
-        Section("About") {
-            Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleMedium)
-            Text("Version ${BuildConfig.VERSION_NAME}", style = MaterialTheme.typography.bodyMedium)
-        }
+        K1AboutSection(stringResource(R.string.app_name), BuildConfig.VERSION_NAME, "metronome")
         Section("Vibration") {
             val context = LocalContext.current
             val app = remember { AppSettings(context) }
@@ -77,6 +76,31 @@ fun SettingsScreen(vm: MainViewModel, flash: FlashSettings, backup: BackupAction
                 OutlinedButton(onClick = backup.exportSettings) { Text("Export settings") }
                 OutlinedButton(onClick = backup.importSettings) { Text("Import settings") }
             }
+        }
+        WatchAddonSection(vm)
+        K1SupportSection(stringResource(R.string.app_name))
+    }
+}
+
+private const val ADDON_URL = "https://github.com/k1monfared/metronome/releases"
+
+/** Tells people with a Garmin watch how to get the watch add-on, and that it is there once they have. */
+@Composable
+private fun WatchAddonSection(vm: MainViewModel) {
+    val available by vm.watchAvailable.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    Section("Garmin watch") {
+        if (available) {
+            Text("The watch add-on is installed. The Watch tab controls your watch.", style = MaterialTheme.typography.bodySmall)
+        } else {
+            Text(
+                "Have a Garmin watch? A free add-on app lets this app send presets to the watch and start it. " +
+                    "It is a separate app because Garmin's code in it is not free software.",
+                style = MaterialTheme.typography.bodySmall,
+            )
+            OutlinedButton(onClick = {
+                runCatching { context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(ADDON_URL))) }
+            }) { Text("Get the watch add-on") }
         }
     }
 }

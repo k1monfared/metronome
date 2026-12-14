@@ -40,6 +40,9 @@ android {
             if (keystore != null) signingConfig = signingConfigs.getByName("k1")
         }
     }
+    // The shared About and Support sections, synced from the k1pp kit into the repo.
+    sourceSets.getByName("main").kotlin.directories.add("../../k1pp/android/compose")
+
     buildFeatures {
         compose = true
         buildConfig = true
