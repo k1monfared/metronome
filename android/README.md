@@ -4,7 +4,7 @@
 
 A metronome for Android that works on its own, and that can also send presets to the [Garmin metronome watch app](../metronome/README.md) and start or stop it, on one watch or several. The watch app stays a complete app on its own, and so does this one.
 
-**Project page: <https://k1monfared.com/garmin_apps/>**
+**Project page: <https://k1monfared.com/metronome/>**
 
 ## What it does
 
@@ -35,7 +35,7 @@ The name and the phone sound stay on the phone, the watch gets the watch sound. 
 ## Install
 
 1. Install Garmin Connect on the phone and pair your watch.
-2. Put the metronome on the watch, see the [project page](https://k1monfared.com/garmin_apps/). The watch needs the build from this version or later, which can receive messages.
+2. Put the metronome on the watch, see the [project page](https://k1monfared.com/metronome/). The watch needs the build from this version or later, which can receive messages.
 3. Build and install this app, see below. It is not on the Play Store.
 
 ## Build

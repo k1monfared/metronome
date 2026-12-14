@@ -1,8 +1,9 @@
 - Project Status
-    - Last Updated: 2026-12-13
+    - Last Updated: 2026-12-14
     - Development Mode: Claude Code
     - Stage: Minimum Viable Product (MVP), metronome app
     - Next Milestone: Real watch checks of the touch and button builds and of the Android companion (send, start, stop, remote launch), publish the metronome-v1 release files
+    - Split: this repo was split out of garmin_apps on 2026-12-14 with full history, and is renamed metronome. Family plans live in docs/superpowers/specs/2026-12-14-k1-app-family-design.log
 
 - Development Stages
     - [x] Initial Setup

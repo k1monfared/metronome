@@ -2,7 +2,7 @@
 
 # Metronome for Garmin watches
 
-**Project page, usage guide and downloads: <https://k1monfared.com/garmin_apps/>**
+**Project page, usage guide and downloads: <https://k1monfared.com/metronome/>**
 
 A musical metronome for 134 Garmin watches, touch and button models. Set a tempo and the number of beats in the bar, choose how each beat sounds, and the watch ticks with a beep, a vibration, or both.
 
@@ -15,7 +15,7 @@ A musical metronome for 134 Garmin watches, touch and button models. Set a tempo
 ## Install
 
 The quickest way is the project page, which has a download for each model and step by step install instructions:
-<https://k1monfared.com/garmin_apps/>
+<https://k1monfared.com/metronome/>
 
 In short: download the `.prg` for your watch, connect it to a computer over USB, and copy the file into `GARMIN/Apps/` on the watch. The app is sideloaded and is not in the Connect IQ Store.
 

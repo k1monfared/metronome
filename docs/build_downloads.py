@@ -6,7 +6,7 @@ Run from the repo root: python3 docs/build_downloads.py
 import html, json, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-RELEASE = 'https://github.com/k1monfared/garmin_apps/releases/download/metronome-v1/'
+RELEASE = 'https://github.com/k1monfared/metronome/releases/download/metronome-v1/'
 START, END = '<!-- downloads:start -->', '<!-- downloads:end -->'
 TESTED = {'real watch': 'touch controls tested on a real watch'}
 

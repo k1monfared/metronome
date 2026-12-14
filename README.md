@@ -1,45 +1,25 @@
-# Garmin Apps
+**Status**: 🟡 MVP | **Mode**: 🤖 Claude Code | **Updated**: 2026-12-14
 
-Custom watch faces and apps for Garmin smartwatches, built with the [Connect IQ](https://developer.garmin.com/connect-iq/sdk/) platform and Monkey C.
+# Metronome
 
-## Motivation
+A musical metronome for the phone and for Garmin watches. Set a tempo and the number of beats in the bar, choose how each beat sounds, and it ticks with a beep, a vibration, a light, the screen, or the circles.
 
-Write personal watch faces and utility apps that can be sideloaded directly onto a Garmin watch, without depending on the Connect IQ Store ecosystem.
+Project page, usage guide and downloads: <https://k1monfared.com/metronome/>
 
-## Planned Apps
+## What is in this repo
 
-| App | Description | Status |
-|-----|-------------|--------|
-| Analog Watch Face | Simple, elegant watch face with hands | Planned |
-| Lap Counter | One-button counter for laps, reps, etc. | Planned |
-| Motion Logger | Record accelerometer/GPS data for swim stroke analysis | Planned |
-| Metronome (`metronome/`) | Tempo, beats per bar and a per beat primary/secondary/off pattern with beep, vibrate, or both | MVP, fenix 8, tested on a fenix 8 Solar 51mm. [Web page](https://k1monfared.com/garmin_apps/) with screenshots, guide and downloads |
+| Folder | What it is |
+|--------|------------|
+| `android/` | The phone app (Kotlin, Jetpack Compose). It is a full metronome on its own and can also send presets to the watch and start and stop it. See `android/README.md`. |
+| `metronome/` | The watch app (Monkey C, Connect IQ), built for 134 Garmin models. It is sideloaded, it is not in the Connect IQ Store yet. See `metronome/README.md`. |
+| `docs/` | The project page, served with GitHub Pages from the `docs` folder of the `master` branch. |
 
-## Platform Notes
+## Platform notes
 
-- **Language:** Monkey C (object-oriented, influenced by C/Java/JavaScript/Python)
-- **SDK:** Free Connect IQ SDK with VS Code extension
-- **Sideloading:** Build produces a `.prg` file that can be copied to `/GARMIN/APPS/` on the watch via USB -- no store account required
-- **Signing:** Apps must be signed with a self-generated RSA 4096-bit key
-- **Limitation:** Sideloaded apps cannot use Connect IQ app settings (settings require the Store)
-
-## Getting Started
-
-1. Install the [Connect IQ SDK](https://developer.garmin.com/connect-iq/sdk/)
-2. Install the Monkey C extension for VS Code
-3. Generate a developer key (RSA 4096-bit)
-4. Build the app (`monkeyc` or via VS Code)
-5. Connect your watch via USB and copy the `.prg` file to `/GARMIN/APPS/`
-
-## References
-
-- [Connect IQ SDK](https://developer.garmin.com/connect-iq/sdk/)
-- [Connect IQ Basics](https://developer.garmin.com/connect-iq/connect-iq-basics/)
-- [Monkey C Language Reference](https://developer.garmin.com/connect-iq/monkey-c/)
-
-## Web page
-
-The metronome has a project page with screenshots, a usage guide and downloads in `docs/`. It is served with GitHub Pages from the `docs` folder of the `master` branch, at https://k1monfared.com/garmin_apps/.
+- **Watch language:** Monkey C, with the free [Connect IQ SDK](https://developer.garmin.com/connect-iq/sdk/)
+- **Sideloading:** a build produces a `.prg` file that is copied to `GARMIN/APPS/` on the watch over USB
+- **Signing:** watch apps are signed with a self generated RSA 4096 bit developer key, which is never committed
+- **Limitation:** sideloaded watch apps cannot use Connect IQ app settings, those need the Store
 
 ## License
 
@@ -47,4 +27,6 @@ GNU General Public License, version 3. See `LICENSE`.
 
 ## Status
 
-The metronome is at the MVP stage. See `readme.log` for the research notes and `metronome/readme.log` for the app.
+The metronome is at the MVP stage. See `STATUS.log` for the current status, `readme.log` for the research notes, `metronome/readme.log` for the watch app and `android/decisions.log` for the phone app decisions.
+
+This repo was split out of `garmin_apps` on 2026-12-14, with its full history.
