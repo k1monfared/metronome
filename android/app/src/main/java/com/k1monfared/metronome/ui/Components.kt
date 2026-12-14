@@ -52,6 +52,9 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.k1monfared.metronome.FlashSettings
 import com.k1monfared.metronome.Limits
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.height
 import com.k1monfared.metronome.MainViewModel
 import com.k1monfared.metronome.Side
 import com.k1monfared.metronome.Preset
@@ -68,9 +71,11 @@ fun Section(title: String, content: @Composable () -> Unit) {
 
 @Composable
 fun Choice(labels: List<String>, selected: Int, onSelect: (Int) -> Unit) {
-    SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+    // Equal height buttons, so a label that wraps to two lines does not leave the others misdrawn.
+    SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
         labels.forEachIndexed { i, label ->
             SegmentedButton(
+                modifier = Modifier.fillMaxHeight(),
                 selected = i == selected,
                 onClick = { onSelect(i) },
                 shape = SegmentedButtonDefaults.itemShape(i, labels.size),
