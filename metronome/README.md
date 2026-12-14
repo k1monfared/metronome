@@ -1,10 +1,10 @@
-**Status**: 🟡 MVP | **Mode**: 🤖 Claude Code | **Updated**: 2026-12-13
+**Status**: 🟡 MVP | **Mode**: 🤖 Claude Code | **Updated**: 2026-12-14
 
 # Metronome for Garmin watches
 
-**Project page, usage guide and downloads: <https://k1monfared.com/metronome/>**
+**Project page, usage guide and downloads: <https://k1monfared.com/metronome/>** | **Source: <https://github.com/k1monfared/metronome>**
 
-A musical metronome for 134 Garmin watches, touch and button models. Set a tempo and the number of beats in the bar, choose how each beat sounds, and the watch ticks with a beep, a vibration, or both.
+A musical metronome for 134 Garmin watches in the fēnix, epix, Forerunner, Instinct, Venu, vívoactive, MARQ, Enduro, Descent, Approach and D2 families, touch and button models. Set a tempo and the number of beats in the bar, choose how each beat sounds, and the watch ticks with a beep, a vibration, both, or nothing but the circles.
 
 <p align="center">
   <img src="../docs/images/screen-dots.png" width="230" alt="Eight beats with one off" />
@@ -19,7 +19,7 @@ The quickest way is the project page, which has a download for each model and st
 
 In short: download the `.prg` for your watch, connect it to a computer over USB, and copy the file into `GARMIN/Apps/` on the watch. The app is sideloaded and is not in the Connect IQ Store.
 
-Every model needs its own file. The project page lists them in folds by Garmin series, then model. The five fenix 8 files are in [`../docs/downloads/`](../docs/downloads/) and the rest are attached to the GitHub release `metronome-v1`. [`../docs/models.json`](../docs/models.json) is the list the page is generated from, and `../docs/build_downloads.py` regenerates the folds.
+Every model needs its own file. The project page lists them in folds by Garmin series, then model. The five fēnix 8 files are in [`../docs/downloads/`](../docs/downloads/) and the rest are attached to the GitHub release `metronome-v1`, which is not published yet. [`../docs/models.json`](../docs/models.json) is the list the page is generated from, and `../docs/build_downloads.py` regenerates the folds.
 
 ## What it does
 
@@ -27,7 +27,7 @@ Every model needs its own file. The project page lists them in folds by Garmin s
 - **Tempo:** 2 to 500 BPM. Drag down to raise the tempo and drag up to lower it. A flick keeps coasting and slows to a stop. The UP and DOWN buttons change it by a step you choose.
 - **Dots:** one per beat, large enough for a fingertip. Tap a dot to cycle it between primary (filled orange), secondary (half filled) and off (empty outline). A ring marks the beat that just played.
 - **Layout:** the dots are split into two even groups with a small gap, so 6 is 3 + 3 and 8 is 4 + 4. More than 8 beats wrap into two even rows.
-- **Feedback:** beep, vibrate, or both. Primary and secondary beats can use different tones, and the secondary vibration is half the strength of the primary.
+- **Feedback:** beep, vibrate, both, or silent where only the circles move. Primary and secondary beats can use different tones, and the secondary vibration is half the strength of the primary.
 - **Memory:** each beat count remembers its own pattern, and all settings are saved on the watch.
 
 ## Controls
@@ -48,17 +48,17 @@ One build covers both kinds of watch. It checks at runtime whether the watch has
 
 ### Watches without a touch screen
 
-UP and DOWN move a focus box between the items on screen: beats, tempo, settings icon, the dots, and a Start label at the bottom. START enters the focused item, and then UP and DOWN change it. Inside the dots, each dot is focusable and START cycles it. BACK steps out one level. While the metronome runs, UP and DOWN only change the tempo (UP faster) and START stops it.
+UP and DOWN move a focus box between the items on screen: beats, tempo, settings icon, the dots, and a Start label at the bottom. START enters the focused item, and then UP and DOWN change it. Inside the dots, each dot is focusable and START cycles it. BACK steps out one level. While the metronome runs, UP and DOWN only change the tempo (UP faster) and START stops it. While the tempo is being adjusted or the beat runs, holding UP or DOWN for 450 ms steps the tempo by 10 every 250 ms until let go.
 
 ## Phone companion
 
-An optional Android app, [`../android/`](../android/README.md), sends presets to the watch and starts or stops it from the phone. The watch checks every preset it receives and ignores anything invalid. Without the phone app nothing changes: the watch app is complete on its own.
+An optional Android app, [`../android/`](../android/README.md), is a full metronome on its own and can also send presets to the watch and start or stop it from the phone. The watch checks every preset it receives and ignores anything invalid. Without the phone app nothing changes: the watch app is complete on its own. A small watch add-on for the phone is planned, see the phone app's README.
 
 ## Settings
 
 | Setting | Choices |
 |---------|---------|
-| Feedback | Beep, Vibrate, Both |
+| Feedback | Beep, Vibrate, Both, Silent |
 | Primary beep | Beep, Start, Stop, Interval (default Beep) |
 | Secondary beep | Beep, Start, Stop, Interval (default Interval) |
 | Vibration strength | 25, 50, 75, 100 percent (default 100) |

@@ -2,17 +2,19 @@
 
 # Metronome
 
-A musical metronome for the phone and for Garmin watches. Set a tempo and the number of beats in the bar, choose how each beat sounds, and it ticks with a beep, a vibration, a light, the screen, or the circles.
+A free metronome for your Android phone and for most Garmin watches. Set a tempo and the number of beats in the bar, choose how each beat sounds, and it ticks with a beep, a vibration, a light, the screen, or the circles.
 
 Project page, usage guide and downloads: <https://k1monfared.com/metronome/>
 
-## What is in this repo
+## The three parts
 
-| Folder | What it is |
-|--------|------------|
-| `android/` | The phone app (Kotlin, Jetpack Compose). It is a full metronome on its own and can also send presets to the watch and start and stop it. See `android/README.md`. |
-| `metronome/` | The watch app (Monkey C, Connect IQ), built for 134 Garmin models. It is sideloaded, it is not in the Connect IQ Store yet. See `metronome/README.md`. |
-| `docs/` | The project page, served with GitHub Pages from the `docs` folder of the `master` branch. |
+| Part | What it is | Where |
+|------|------------|-------|
+| Phone app | A full Android metronome on its own, written in Kotlin with Jetpack Compose. With a watch it can also send presets and start and stop it. First release not out yet. | `android/`, see `android/README.md` |
+| Watch add-on | Planned. A small second Android app that holds the link to the watch, so the phone app contains no Garmin code and can go on F-Droid. Until it exists the link is built into the phone app. | Described in `android/README.md` |
+| Watch app | Monkey C, Connect IQ, built for 134 Garmin models. Sideloaded over USB, not in the Connect IQ Store yet. | `metronome/`, see `metronome/README.md` |
+
+Other folders: `docs/` is the project page, served with GitHub Pages from the `docs` folder of the `master` branch. Its look comes from the shared kit [k1pp](https://github.com/k1monfared/k1pp), copied into `docs/k1/` and `k1pp/` by its sync script, so do not edit those by hand.
 
 ## Platform notes
 

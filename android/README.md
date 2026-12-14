@@ -1,18 +1,20 @@
-**Status**: 🟡 MVP | **Mode**: 🤖 Claude Code | **Updated**: 2026-12-13
+**Status**: 🟡 MVP | **Mode**: 🤖 Claude Code | **Updated**: 2026-12-14
 
-# Metronome Presets, an Android companion for the Garmin metronome
+# Metronome, the Android app
 
-A metronome for Android that works on its own, and that can also send presets to the [Garmin metronome watch app](../metronome/README.md) and start or stop it, on one watch or several. The watch app stays a complete app on its own, and so does this one.
+A full metronome for Android that works on its own, with or without a watch. If you have a Garmin watch it can also send presets to the [watch app](../metronome/README.md), start and stop it, and play on phone and watch together. The watch app is a complete app on its own, and so is this one.
 
-**Project page: <https://k1monfared.com/metronome/>**
+**Project page: <https://k1monfared.com/metronome/>** | **Source: <https://github.com/k1monfared/metronome>** | Version 1.0, first release not out yet
 
 ## What it does
 
-- **Metronome tab:** tempo (2 to 500 BPM) with a slider and fine buttons, beats per bar (1 to 16), a circle for each beat to set accent, normal or silent, and how the phone sounds: beep, vibrate or both, the two beeps, the vibration strength. A ring follows the beat while it plays.
-- **Start:** a tap starts the metronome on the phone and the button becomes Stop. It keeps playing with the screen off and the app in the background, with a notification that has a Stop button. **Hold Start** to choose phone only, watch only, or phone and watch together.
-- **Watch tab:** your paired watches, the sound on the watch (it can differ from the phone, for example the phone beeps and the watch vibrates), the tempo step of the watch buttons, and **Send to watch**. The same send button, with a watch logo, is in the bottom bar.
-- **Several watches:** with one watch there is nothing to choose, it gets everything. With more, tick the ones to use or press All watches. The choice is remembered.
-- **Presets:** save everything as a named preset, load it again, send it to the watches, rename, delete.
+- **Metronome tab:** tempo (2 to 500 BPM) with a slider, fine buttons and a typed value, beats per bar (1 to 16), and a circle for each beat to set accent, normal or silent. A ring follows the beat while it plays.
+- **Five ways to feel the beat:** sound (ten built in tones), vibration (four strengths), circles, a full screen flash and the camera light. Each is a button that switches on or off, and the options that belong to it appear in a tinted block under it.
+- **Start buttons:** three, for phone, watch, and both. A button that is playing is its own stop button. It keeps playing with the screen off and the app in the background, and the notification shows the pattern with play and stop buttons.
+- **Land on the beat:** while the phone plays, four buttons move every following click earlier or later in small steps, to fall on the beat of another song.
+- **Watch tab:** your paired watches, the sound on the watch (it can differ from the phone), the tempo step of the watch buttons, a switch to make the watch follow every change, and **Send to watch**.
+- **Presets tab:** save everything as a named preset, load it again, send it to the watches, rename, delete, and import, export or share them. The app reopens on the preset you were editing.
+- **Settings tab:** the app name and version, how the phone is asked to vibrate, keeping the screen on (never, only while playing, always, normal or dimmed), and the beat colors.
 
 ## How a preset travels
 
@@ -25,7 +27,7 @@ A preset is plain data with one set of rules, checked on both sides. The phone s
 | `bpm` | 2 to 500 |
 | `beats` | 1 to 16 |
 | `pattern` | One number per beat, 2 accent, 1 normal, 0 silent, length equals `beats` |
-| `feedback` | 0 beep, 1 vibrate, 2 both |
+| `feedback` | 0 beep, 1 vibrate, 2 both, 3 silent |
 | `primaryTone`, `secondaryTone` | 0 to 3: Beep, Start, Stop, Interval |
 | `vibration` | 25, 50, 75 or 100 |
 | `step` | 1, 2, 5, 10 or 20 |
@@ -34,9 +36,17 @@ The name and the phone sound stay on the phone, the watch gets the watch sound. 
 
 ## Install
 
-1. Install Garmin Connect on the phone and pair your watch.
-2. Put the metronome on the watch, see the [project page](https://k1monfared.com/metronome/). The watch needs the build from this version or later, which can receive messages.
-3. Build and install this app, see below. It is not on the Play Store.
+The first release is not out yet. When it is:
+
+- **GitHub:** the APK will be on the [releases page](https://github.com/k1monfared/metronome/releases).
+- **F-Droid:** planned.
+- **From source:** see Build below.
+
+To use it with a watch you also need Garmin Connect on the phone, your watch paired, and the [watch app](../metronome/README.md) on the watch, see the [project page](https://k1monfared.com/metronome/). The watch needs a build that can receive messages, which is every file offered there now.
+
+## Watch add-on (planned)
+
+Today the link to the watch is built into this app, through Garmin's Connect IQ Mobile SDK, which is not free software. The plan is to move it into a small second app, the watch add-on, so that this app contains no Garmin code, stays fully free software and can go on F-Droid. This app would show a Garmin watch row in its settings with a button to the add-on's download page, and the two apps would be signed with the same key and talk only to each other. The add-on would be on GitHub and in a separate F-Droid repository. Until then the watch link works as described here. The decision and its reasons are in [`decisions.log`](decisions.log).
 
 ## Build
 
@@ -81,15 +91,19 @@ This has not been run against a real watch yet. To check it:
 1. Sideload the metronome `.prg` for your model from the project page, and open it on the watch.
 2. Install the debug APK, open the app and look at the Watch tab. It should say "Connected to" and your watch name.
 3. Press **Send to watch** with a new tempo. The watch screen should change to it.
-4. Hold **Start** and choose **Watch only**. The watch should tick. Press **Stop**.
-5. Hold **Start** and choose **Phone and watch together**, then Stop.
+4. Press the **Watch** start button. The watch should tick. Press it again to stop.
+5. Press the **Both** start button, then stop.
 6. Close the metronome on the watch and press **Send to watch** again. The phone should ask the watch to open the app and then deliver the preset.
 
 If you have two watches, tick one, then both, and repeat steps 3 to 5. Please report what happens at each step.
 
 ## Tested on
 
-- **Unit tests:** 86 on the phone side (presets and storage, tick timing and click synthesis, message parsing, watch selection, view model, labels) and 88 on the watch side, all 134 watch models. All pass.
-- **Android emulator (Android 15, 1080 by 2400):** the three tabs, saving a preset, starting the metronome (the audio stream and the foreground service were running, the beat ring moved), the long press menu with the watch options disabled when Garmin Connect is missing.
-- **Connect IQ simulator:** the new watch app starts and shows its normal screen, with the message receiver registered.
-- **Not tested:** the sound by ear (the emulator has no speaker here), a real phone with Garmin Connect, a real watch, more than one watch, remote launch of the watch app, the tethered debug mode, how closely phone and watch line up when started together.
+- **Unit tests:** presets and storage, tick timing and click synthesis, message parsing, watch selection, view model, labels, beat shifting and option motion timings. Run `./gradlew test`, all pass.
+- **Android emulator (Android 15, 1080 by 2400):** the four tabs, saving a preset, starting the metronome (the audio stream and the foreground service were running), the grouped options under the Sound button.
+- **Connect IQ simulator:** the watch app starts and shows its normal screen, with the message receiver registered.
+- **Not tested:** the sound by ear (the emulator has no speaker here), a real phone with Garmin Connect, a real watch, more than one watch, remote launch of the watch app, the tethered debug mode, how closely phone and watch line up when started together, the motion with the phone's Remove animations setting on.
+
+## License
+
+GNU General Public License, version 3. See [`../LICENSE`](../LICENSE).
