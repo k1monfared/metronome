@@ -8,6 +8,9 @@ plugins {
 // One version for the phone app and the watch add-on, read from version.properties.
 val appVersion = Properties().apply { file("../version.properties").inputStream().use { load(it) } }
 
+// The file name of the APK, so a release has metronome-release.apk and not app-release.apk.
+base.archivesName.set("metronome")
+
 android {
     namespace = "com.k1monfared.metronome"
     compileSdk { version = release(37) { minorApiLevel = 1 } }

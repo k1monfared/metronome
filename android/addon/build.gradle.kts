@@ -8,6 +8,9 @@ plugins {
 // that the phone app itself has none. Its only screen is a launcher that opens the phone app.
 val appVersion = Properties().apply { file("../version.properties").inputStream().use { load(it) } }
 
+// The file name of the APK, so a release has metronome-release.apk and not app-release.apk.
+base.archivesName.set("metronome-watch-addon")
+
 android {
     namespace = "com.k1monfared.metronome.garmin"
     compileSdk { version = release(37) { minorApiLevel = 1 } }
