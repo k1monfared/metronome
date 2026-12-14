@@ -1,0 +1,1 @@
+Settings now explains the two watch downloads. Search for your watch model and download the watch app file that fits it. The add-on downloads straight from the newest release. The phone app no longer asks for internet access.
