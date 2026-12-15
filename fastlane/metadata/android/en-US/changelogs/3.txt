@@ -1,0 +1,1 @@
+Fixes the build for F-Droid: no extra signing block in the APK. Nothing changes in the app.

@@ -15,6 +15,12 @@ android {
     namespace = "com.k1monfared.metronome"
     compileSdk { version = release(37) { minorApiLevel = 1 } }
 
+    // F-Droid rejects the extra signing block that Android Gradle adds to list dependencies for Google Play.
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
+
     defaultConfig {
         applicationId = "com.k1monfared.metronome"
         minSdk = 26
