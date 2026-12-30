@@ -61,9 +61,88 @@ module EdgeRing {
         return (h / 2 + Math.sqrt(rin * rin - halfW * halfW) - halfH).toNumber();
     }
 
+    // Colour of a primary beat, for its dot and its lit piece. Black and white watches (see
+    // monkey.jungle) draw orange as black, so they use white and tell the beats apart by shape.
+    (:colorPrimary)
+    function primaryColor() as Graphics.ColorType {
+        return Graphics.COLOR_ORANGE;
+    }
+
+    (:monoPrimary)
+    function primaryColor() as Graphics.ColorType {
+        return Graphics.COLOR_WHITE;
+    }
+
     // Colour of a lit piece follows its dot: primary orange, secondary white, off grey.
     function litColor(state as Number) as Graphics.ColorType {
-        return state == 2 ? Graphics.COLOR_ORANGE : (state == 1 ? Graphics.COLOR_WHITE : Graphics.COLOR_LT_GRAY);
+        return state == 2 ? primaryColor() : (state == 1 ? Graphics.COLOR_WHITE : Graphics.COLOR_LT_GRAY);
+    }
+
+    // Degrees into 0 to 360 for comparing angles, kept as a Float.
+    function mod360(d as Float) as Float {
+        var r = d - 360.0 * Math.floor(d / 360.0);
+        return r;
+    }
+
+    function deg(rad as Float) as Float {
+        return rad * 180.0 / Math.PI;
+    }
+
+    // Watches with a small round window in the screen (the Instinct 2's top right): where the ring
+    // would run under the window, it goes around the window's edge instead.
+    // The ring is centred at (cx, cy) with radius r; the detour circle is centred at (wx, wy) with
+    // radius wr. Returns null when the ring misses it, else [h0, h1, g0, g1]: the stretch of the ring
+    // that the detour replaces, in the Dc's degrees with h0 < h1, and the angles around the detour
+    // circle that it runs between. g0 meets the ring at h0 and g1 at h1, and g1 is unwrapped so that
+    // going from g0 to g1 passes the side of the window that faces the middle of the screen.
+    function detour(cx as Number, cy as Number, r as Number, wx as Number, wy as Number, wr as Number) as Array<Float>? {
+        var dx = (wx - cx).toFloat();
+        var dy = (cy - wy).toFloat();
+        var d = Math.sqrt(dx * dx + dy * dy);
+        if (d == 0 || d >= r + wr || d <= (r - wr).abs()) { return null; }
+        var a = deg(Math.atan2(dy, dx));
+        var b = deg(Math.acos((r * r + d * d - wr * wr) / (2.0 * r * d)));
+        var h0 = a - b;
+        var h1 = a + b;
+        var g0 = aroundWindow(cx, cy, r, h0, wx, wy);
+        var g1 = aroundWindow(cx, cy, r, h1, wx, wy);
+        var sweep = mod360(g1 - g0);
+        if (mod360(a + 180.0 - g0) < sweep) {
+            g1 = g0 + sweep;
+        } else {
+            g1 = g0 - (360.0 - sweep);
+        }
+        return [h0, h1, g0, g1];
+    }
+
+    // The angle, seen from (wx, wy), of the point at angle t on the ring.
+    function aroundWindow(cx as Number, cy as Number, r as Number, t as Float, wx as Number, wy as Number) as Float {
+        var rad = t * Math.PI / 180.0;
+        var px = cx + r * Math.cos(rad);
+        var py = cy - r * Math.sin(rad);
+        return deg(Math.atan2(wy - py, px - wx));
+    }
+
+    // One piece of a round ring that runs clockwise from s down to e (unwrapped Dc degrees),
+    // split around a detour from detour(). Returns [arcs, around]: arcs are the [from, to] stretches
+    // still drawn on the ring, clockwise, and around is [from, to] on the detour circle, or null.
+    function split(s as Float, e as Float, det as Array<Float>?) as Array {
+        if (det == null) { return [[[s, e]], null]; }
+        for (var shift = 0; shift < 2; shift++) {
+            var h0 = det[0] - 360.0 * shift;
+            var h1 = det[1] - 360.0 * shift;
+            var lo = e > h0 ? e : h0;
+            var hi = s < h1 ? s : h1;
+            if (lo < hi) {
+                var arcs = [];
+                if (s > hi) { arcs.add([s, hi]); }
+                if (lo > e) { arcs.add([lo, e]); }
+                var span = h1 - h0;
+                var g = det[3] - det[2];
+                return [arcs, [det[2] + g * (hi - h0) / span, det[2] + g * (lo - h0) / span]];
+            }
+        }
+        return [[[s, e]], null];
     }
 
     // Wrap an angle in degrees into 0 to 359.
@@ -132,24 +211,46 @@ module EdgeRing {
     }
 
     // Draw the whole ring. lit is the index of the lit piece, or -1 for none.
-    function draw(dc as Dc, pattern as Array<Number>, lit as Number, round as Boolean) as Void {
+    // win is the bounding box of a small round window in the screen, or null.
+    function draw(dc as Dc, pattern as Array<Number>, lit as Number, round as Boolean, win) as Void {
         var w = dc.getWidth();
         var h = dc.getHeight();
         var n = pattern.size();
         var ins = inset(w);
         var r = (w < h ? w : h) / 2 - ins;
         var gapDeg = gapDegrees(gapPx(w), r);
+        var det = null;
+        var wx = 0;
+        var wy = 0;
+        var wr = 0;
+        if (round && win != null) {
+            // The detour keeps the lit piece just outside the window and its rim.
+            wx = win.x + win.width / 2;
+            wy = win.y + win.height / 2;
+            wr = win.width / 2 + thickness(w) / 2 + 3;
+            det = detour(w / 2, h / 2, r, wx, wy, wr);
+        }
         for (var k = 0; k < n; k++) {
             var on = k == lit;
             dc.setColor(on ? litColor(pattern[k]) : dimColor(), Graphics.COLOR_TRANSPARENT);
             var pen = on ? thickness(w) : dimThickness(w);
             if (round) {
                 dc.setPenWidth(pen);
-                if (n == 1) {
+                if (n == 1 && det == null) {
                     dc.drawCircle(w / 2, h / 2, r);
                 } else {
-                    var a = arc(k, n, gapDeg);
-                    dc.drawArc(w / 2, h / 2, r, Graphics.ARC_CLOCKWISE, a[0], a[1]);
+                    var span = 360.0 / n;
+                    var half = n > 1 ? gapDeg / 2.0 : 0.0;
+                    var parts = split(90.0 - k * span - half, 90.0 - (k + 1) * span + half, det);
+                    var arcs = parts[0];
+                    for (var i = 0; i < arcs.size(); i++) {
+                        dc.drawArc(w / 2, h / 2, r, Graphics.ARC_CLOCKWISE, wrap(arcs[i][0]), wrap(arcs[i][1]));
+                    }
+                    var around = parts[1];
+                    if (around != null && wrap(around[0]) != wrap(around[1])) {
+                        var dir = around[1] > around[0] ? Graphics.ARC_COUNTER_CLOCKWISE : Graphics.ARC_CLOCKWISE;
+                        dc.drawArc(wx, wy, wr, dir, wrap(around[0]), wrap(around[1]));
+                    }
                 }
             } else {
                 // Each side is drawn as a filled bar, which also fills the corners where the path turns.
@@ -240,6 +341,43 @@ function testEdgeClearYRect(logger as Logger) as Boolean {
 
 (:test)
 function testEdgeLitColorFollowsDot(logger as Logger) as Boolean {
-    return EdgeRing.litColor(2) == Graphics.COLOR_ORANGE && EdgeRing.litColor(1) == Graphics.COLOR_WHITE
+    return EdgeRing.litColor(2) == EdgeRing.primaryColor() && EdgeRing.litColor(1) == Graphics.COLOR_WHITE
         && EdgeRing.litColor(0) == Graphics.COLOR_LT_GRAY;
+}
+
+(:test)
+function testEdgeDetourMissesWhenNoWindowNearby(logger as Logger) as Boolean {
+    // A window in the middle of the screen, far inside the ring, does not touch it.
+    return EdgeRing.detour(88, 88, 84, 88, 88, 20) == null;
+}
+
+(:test)
+function testEdgeDetourAroundTopRightWindow(logger as Logger) as Boolean {
+    // The ring of a 176 screen and a window centred at (144, 31): the ring passes under it at
+    // about 1:30, and the detour goes round the window's lower left side.
+    var d = EdgeRing.detour(88, 88, 84, 144, 31, 38);
+    if (d == null) { return false; }
+    var mid = (d[0] + d[1]) / 2.0;
+    var gmid = (d[2] + d[3]) / 2.0;
+    return edgeNear(mid, 45.5, 1.0) && d[1] - d[0] > 40 && d[1] - d[0] < 70
+        && edgeNear(EdgeRing.mod360(gmid), 225.5, 5.0);
+}
+
+(:test)
+function testEdgeSplitPieceAcrossWindow(logger as Logger) as Boolean {
+    // A piece from 90 down to 0 with the window between 20 and 70: two stretches stay on the
+    // ring and the middle goes round the window, from where it meets the ring at 70 to 20.
+    var parts = EdgeRing.split(90.0, 0.0, [20.0, 70.0, -50.0, -220.0]);
+    var arcs = parts[0];
+    var around = parts[1];
+    return arcs.size() == 2 && edgeNear(arcs[0][0], 90, 0.01) && edgeNear(arcs[0][1], 70, 0.01)
+        && edgeNear(arcs[1][0], 20, 0.01) && edgeNear(arcs[1][1], 0, 0.01)
+        && edgeNear(around[0], -220, 0.01) && edgeNear(around[1], -50, 0.01);
+}
+
+(:test)
+function testEdgeSplitPieceClearOfWindow(logger as Logger) as Boolean {
+    // A piece on the far side, from -90 down to -180, keeps its whole arc and has no detour.
+    var parts = EdgeRing.split(-90.0, -180.0, [20.0, 70.0, -50.0, -220.0]);
+    return parts[0].size() == 1 && parts[1] == null;
 }

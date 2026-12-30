@@ -1,14 +1,16 @@
 project.manifest = manifest.xml
 
-# Watches with only a few colours draw dark grey as black, so the edge ring's dim outlines
-# use white there (EdgeRing.dimColor). Every other watch builds the dark grey version.
-base.excludeAnnotations = lowColor
-fr55.excludeAnnotations = richColor
-descentg1.excludeAnnotations = richColor
-instinct2.excludeAnnotations = richColor
-instinct2s.excludeAnnotations = richColor
-instinct2x.excludeAnnotations = richColor
-instinct3solar45mm.excludeAnnotations = richColor
-instinctcrossover.excludeAnnotations = richColor
-instincte40mm.excludeAnnotations = richColor
-instincte45mm.excludeAnnotations = richColor
+# Colours on watches with few of them, picked at build time with annotations:
+# - lowColor: dark grey draws as black, so the edge ring's dim outlines are white (EdgeRing.dimColor).
+# - monoPrimary: black and white only, orange draws as black, so primary beats are white (EdgeRing.primaryColor).
+# Every other watch builds richColor and colorPrimary.
+base.excludeAnnotations = lowColor;monoPrimary
+fr55.excludeAnnotations = richColor;monoPrimary
+descentg1.excludeAnnotations = richColor;colorPrimary
+instinct2.excludeAnnotations = richColor;colorPrimary
+instinct2s.excludeAnnotations = richColor;colorPrimary
+instinct2x.excludeAnnotations = richColor;colorPrimary
+instinct3solar45mm.excludeAnnotations = richColor;colorPrimary
+instinctcrossover.excludeAnnotations = richColor;colorPrimary
+instincte40mm.excludeAnnotations = richColor;colorPrimary
+instincte45mm.excludeAnnotations = richColor;colorPrimary
