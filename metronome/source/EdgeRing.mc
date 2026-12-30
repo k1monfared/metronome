@@ -1,0 +1,207 @@
+import Toybox.Graphics;
+import Toybox.Lang;
+import Toybox.Math;
+import Toybox.Test;
+
+// Beat display modes for the "Beat display" setting, stored as an index.
+const BEAT_DOTS = 0;
+const BEAT_EDGE = 1;
+const BEAT_BOTH = 2;
+
+// The edge ring: the edge of the screen split into one equal piece per beat, starting at
+// the top (12 o'clock) and going clockwise. While the beat runs, the piece of the beat
+// that just played is lit and the others show as thin dim outlines.
+// Round screens use arcs. Rectangular screens trace the screen's edge, split by length.
+module EdgeRing {
+    // Width of the lit piece, in pixels.
+    function thickness(w as Number) as Number {
+        var t = (w * 0.03).toNumber();
+        return t < 4 ? 4 : t;
+    }
+
+    // Width of the dim outline of the pieces that are not lit.
+    function dimThickness(w as Number) as Number {
+        return w >= 360 ? 3 : 2;
+    }
+
+    // Space between neighbouring pieces, measured along the edge, in pixels.
+    function gapPx(w as Number) as Number {
+        var g = (w * 0.025).toNumber();
+        return g < 4 ? 4 : g;
+    }
+
+    // Distance from the screen edge to the middle of the ring, so the lit piece just touches the edge.
+    function inset(w as Number) as Number {
+        return thickness(w) / 2 + 1;
+    }
+
+    // Colour of a lit piece follows its dot: primary orange, secondary white, off grey.
+    function litColor(state as Number) as Graphics.ColorType {
+        return state == 2 ? Graphics.COLOR_ORANGE : (state == 1 ? Graphics.COLOR_WHITE : Graphics.COLOR_LT_GRAY);
+    }
+
+    // Wrap an angle in degrees into 0 to 359.
+    function wrap(d as Float) as Number {
+        var r = Math.round(d).toNumber() % 360;
+        return r < 0 ? r + 360 : r;
+    }
+
+    // Round screens: piece k of n as [start, end] in the Dc's degrees (0 at 3 o'clock,
+    // counter-clockwise), to draw with ARC_CLOCKWISE from start to end.
+    // Piece 0 starts at 12 o'clock. gapDeg is the space between neighbouring pieces.
+    function arc(k as Number, n as Number, gapDeg as Float) as Array<Number> {
+        var span = 360.0 / n;
+        var half = n > 1 ? gapDeg / 2.0 : 0.0;
+        return [wrap(90.0 - k * span - half), wrap(90.0 - (k + 1) * span + half)];
+    }
+
+    // The gap in pixels turned into degrees on a circle of radius r.
+    function gapDegrees(gap as Number, r as Number) as Float {
+        return gap * 180.0 / (Math.PI * r);
+    }
+
+    // Rectangular screens: the path runs along a rectangle inset from the screen edge,
+    // from the top middle, clockwise, back to the top middle. Returns the distances
+    // along the path where it turns: [0, top right, bottom right, bottom left, top left, end].
+    function corners(w as Number, h as Number, ins as Number) as Array<Float> {
+        var width = (w - 1 - 2 * ins).toFloat();
+        var height = (h - 1 - 2 * ins).toFloat();
+        var half = width / 2.0;
+        return [0.0, half, half + height, half + height + width, half + 2 * height + width, 2 * (width + height)];
+    }
+
+    // The point at distance s along the rectangle path, as [x, y].
+    function pointAt(s as Float, w as Number, h as Number, ins as Number, c as Array<Float>) as Array<Float> {
+        var left = ins.toFloat();
+        var top = ins.toFloat();
+        var right = (w - 1 - ins).toFloat();
+        var bottom = (h - 1 - ins).toFloat();
+        var mid = (left + right) / 2.0;
+        if (s <= c[1]) { return [mid + s, top]; }
+        if (s <= c[2]) { return [right, top + (s - c[1])]; }
+        if (s <= c[3]) { return [right - (s - c[2]), bottom]; }
+        if (s <= c[4]) { return [left, bottom - (s - c[3])]; }
+        return [left + (s - c[4]), top];
+    }
+
+    // Rectangular screens: piece k of n as straight lines [x0, y0, x1, y1], one for each side of
+    // the screen the piece covers. gap is the space between neighbouring pieces along the path.
+    function rectPiece(k as Number, n as Number, w as Number, h as Number, ins as Number, gap as Number) as Array {
+        var c = corners(w, h, ins);
+        var total = c[5];
+        var half = n > 1 ? gap / 2.0 : 0.0;
+        var s0 = total * k / n + half;
+        var s1 = total * (k + 1) / n - half;
+        var lines = [];
+        for (var j = 0; j < 5; j++) {
+            var lo = s0 > c[j] ? s0 : c[j];
+            var hi = s1 < c[j + 1] ? s1 : c[j + 1];
+            if (lo < hi) {
+                var a = pointAt(lo, w, h, ins, c);
+                var b = pointAt(hi, w, h, ins, c);
+                lines.add([a[0], a[1], b[0], b[1]]);
+            }
+        }
+        return lines;
+    }
+
+    // Draw the whole ring. lit is the index of the lit piece, or -1 for none.
+    function draw(dc as Dc, pattern as Array<Number>, lit as Number, round as Boolean) as Void {
+        var w = dc.getWidth();
+        var h = dc.getHeight();
+        var n = pattern.size();
+        var ins = inset(w);
+        var r = (w < h ? w : h) / 2 - ins;
+        var gapDeg = gapDegrees(gapPx(w), r);
+        for (var k = 0; k < n; k++) {
+            var on = k == lit;
+            dc.setColor(on ? litColor(pattern[k]) : Graphics.COLOR_DK_GRAY, Graphics.COLOR_TRANSPARENT);
+            var pen = on ? thickness(w) : dimThickness(w);
+            if (round) {
+                dc.setPenWidth(pen);
+                if (n == 1) {
+                    dc.drawCircle(w / 2, h / 2, r);
+                } else {
+                    var a = arc(k, n, gapDeg);
+                    dc.drawArc(w / 2, h / 2, r, Graphics.ARC_CLOCKWISE, a[0], a[1]);
+                }
+            } else {
+                // Each side is drawn as a filled bar, which also fills the corners where the path turns.
+                // The bars reach pen / 2 past their ends, so the gap is widened by the pen to look the same.
+                var lines = rectPiece(k, n, w, h, ins, gapPx(w) + pen);
+                for (var i = 0; i < lines.size(); i++) {
+                    var l = lines[i];
+                    var x0 = l[0] < l[2] ? l[0] : l[2];
+                    var y0 = l[1] < l[3] ? l[1] : l[3];
+                    var x1 = l[0] < l[2] ? l[2] : l[0];
+                    var y1 = l[1] < l[3] ? l[3] : l[1];
+                    dc.fillRectangle((x0 - pen / 2).toNumber(), (y0 - pen / 2).toNumber(),
+                        (x1 - x0).toNumber() + pen, (y1 - y0).toNumber() + pen);
+                }
+            }
+        }
+        dc.setPenWidth(1);
+    }
+}
+
+function edgeNear(a, b, tol) as Boolean {
+    return (a - b).abs() <= tol;
+}
+
+(:test)
+function testEdgeArcFourStartsAtTopClockwise(logger as Logger) as Boolean {
+    // No gap: piece 0 runs from 12 o'clock to 3 o'clock, piece 1 from 3 to 6.
+    var a0 = EdgeRing.arc(0, 4, 0.0);
+    var a1 = EdgeRing.arc(1, 4, 0.0);
+    var a3 = EdgeRing.arc(3, 4, 0.0);
+    return arraysEqual(a0, [90, 0]) && arraysEqual(a1, [0, 270]) && arraysEqual(a3, [180, 90]);
+}
+
+(:test)
+function testEdgeArcSevenSplitsEvenly(logger as Logger) as Boolean {
+    // The last piece ends back at 12 o'clock, and the gap is shared by both neighbours.
+    var first = EdgeRing.arc(0, 7, 4.0);
+    var last = EdgeRing.arc(6, 7, 4.0);
+    return first[0] == 88 && last[1] == 92 && EdgeRing.arc(3, 7, 0.0)[0] == EdgeRing.wrap(90.0 - 3 * 360.0 / 7);
+}
+
+(:test)
+function testEdgeWrap(logger as Logger) as Boolean {
+    return EdgeRing.wrap(-90.0) == 270 && EdgeRing.wrap(360.0) == 0 && EdgeRing.wrap(450.4) == 90;
+}
+
+(:test)
+function testEdgeRectFourCoversQuarters(logger as Logger) as Boolean {
+    // A 241 by 241 screen with no inset and no gap: the path is a 240 square, 960 long.
+    // Piece 0 goes from the top middle to the top right corner, then down to the middle of the right side.
+    var p = EdgeRing.rectPiece(0, 4, 241, 241, 0, 0);
+    if (p.size() != 2) { return false; }
+    return edgeNear(p[0][0], 120, 0.01) && edgeNear(p[0][1], 0, 0.01) && edgeNear(p[0][2], 240, 0.01)
+        && edgeNear(p[1][0], 240, 0.01) && edgeNear(p[1][1], 0, 0.01) && edgeNear(p[1][3], 120, 0.01);
+}
+
+(:test)
+function testEdgeRectLastPieceEndsAtTop(logger as Logger) as Boolean {
+    // Seven pieces on a tall screen: the last one ends at the top middle, short of it by half the gap.
+    var p = EdgeRing.rectPiece(6, 7, 321, 361, 0, 10);
+    var l = p[p.size() - 1];
+    return edgeNear(l[1], 0, 0.01) && edgeNear(l[3], 0, 0.01) && edgeNear(l[2], 155, 0.01);
+}
+
+(:test)
+function testEdgeRectGapBetweenPieces(logger as Logger) as Boolean {
+    // Three pieces on a 240 square path with a 6 pixel gap: piece 0 stops 3 short of a third
+    // of the way (on the right side) and piece 1 starts 3 past it.
+    var p0 = EdgeRing.rectPiece(0, 3, 241, 241, 0, 6);
+    var p1 = EdgeRing.rectPiece(1, 3, 241, 241, 0, 6);
+    var end0 = p0[p0.size() - 1];
+    var start1 = p1[0];
+    return edgeNear(end0[2], 240, 0.01) && edgeNear(end0[3], 197, 0.01)
+        && edgeNear(start1[0], 240, 0.01) && edgeNear(start1[1], 203, 0.01);
+}
+
+(:test)
+function testEdgeLitColorFollowsDot(logger as Logger) as Boolean {
+    return EdgeRing.litColor(2) == Graphics.COLOR_ORANGE && EdgeRing.litColor(1) == Graphics.COLOR_WHITE
+        && EdgeRing.litColor(0) == Graphics.COLOR_LT_GRAY;
+}

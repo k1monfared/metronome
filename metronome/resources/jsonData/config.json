@@ -5,6 +5,7 @@
     "feedback": { "default": 2 },
     "primaryTone": { "default": 0 },
     "secondaryTone": { "default": 3 },
+    "beatDisplay": { "default": 0 },
     "vibration": { "default": 100, "options": [25, 50, 75, 100] },
     "drag": {
         "pixelsPerBpm": 6.0,

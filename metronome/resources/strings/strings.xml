@@ -23,4 +23,8 @@
     <string id="FeedbackVibrate">Vibrate</string>
     <string id="FeedbackBoth">Both</string>
     <string id="FeedbackNone">Silent</string>
+    <string id="MenuBeatDisplay">Beat display</string>
+    <string id="BeatDots">Dots</string>
+    <string id="BeatEdge">Edge</string>
+    <string id="BeatBoth">Both</string>
 </strings>
