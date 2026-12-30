@@ -93,7 +93,7 @@ module EdgeRing {
     // the covered area is a circle centred at (wx, wy) with radius wr. Returns null when the ring
     // misses it, else [c0, c1]: where the covered stretch starts and ends, in degrees clockwise
     // from 12 o'clock, with c0 < c1 (c0 is below 0 when the window sits over 12 o'clock).
-    function hidden(cx as Number, cy as Number, r as Number, wx as Number, wy as Number, wr as Number) as Array<Float>? {
+    function coveredByWindow(cx as Number, cy as Number, r as Number, wx as Number, wy as Number, wr as Number) as Array<Float>? {
         var dx = (wx - cx).toFloat();
         var dy = (cy - wy).toFloat();
         var d = Math.sqrt(dx * dx + dy * dy);
@@ -110,7 +110,7 @@ module EdgeRing {
     // draw clockwise from start to end. Without a window that is one arc. With one, the pieces share
     // out only the part of the ring that can be seen: they still start at 12 o'clock and go
     // clockwise in equal lengths, and a piece that reaches the window jumps over it.
-    // gapDeg is the space between neighbouring pieces; cover is from hidden(), or null.
+    // gapDeg is the space between neighbouring pieces; cover is from coveredByWindow(), or null.
     function visibleArcs(k as Number, n as Number, gapDeg as Float, cover as Array<Float>?) as Array {
         var half = n > 1 ? gapDeg / 2.0 : 0.0;
         // start: where the ring starts, in degrees clockwise from 12 o'clock.
@@ -144,6 +144,71 @@ module EdgeRing {
         return arcs;
     }
 
+    // Wrap an angle in degrees into 0 to 359.
+    function wrap(d as Float) as Number {
+        var r = Math.round(d).toNumber() % 360;
+        return r < 0 ? r + 360 : r;
+    }
+
+    // Round screens: piece k of n as [start, end] in the Dc's degrees (0 at 3 o'clock,
+    // counter-clockwise), to draw with ARC_CLOCKWISE from start to end.
+    // Piece 0 starts at 12 o'clock. gapDeg is the space between neighbouring pieces.
+    function arc(k as Number, n as Number, gapDeg as Float) as Array<Number> {
+        var span = 360.0 / n;
+        var half = n > 1 ? gapDeg / 2.0 : 0.0;
+        return [wrap(90.0 - k * span - half), wrap(90.0 - (k + 1) * span + half)];
+    }
+
+    // The gap in pixels turned into degrees on a circle of radius r.
+    function gapDegrees(gap as Number, r as Number) as Float {
+        return gap * 180.0 / (Math.PI * r);
+    }
+
+    // Rectangular screens: the path runs along a rectangle inset from the screen edge,
+    // from the top middle, clockwise, back to the top middle. Returns the distances
+    // along the path where it turns: [0, top right, bottom right, bottom left, top left, end].
+    function corners(w as Number, h as Number, ins as Number) as Array<Float> {
+        var width = (w - 1 - 2 * ins).toFloat();
+        var height = (h - 1 - 2 * ins).toFloat();
+        var half = width / 2.0;
+        return [0.0, half, half + height, half + height + width, half + 2 * height + width, 2 * (width + height)];
+    }
+
+    // The point at distance s along the rectangle path, as [x, y].
+    function pointAt(s as Float, w as Number, h as Number, ins as Number, c as Array<Float>) as Array<Float> {
+        var left = ins.toFloat();
+        var top = ins.toFloat();
+        var right = (w - 1 - ins).toFloat();
+        var bottom = (h - 1 - ins).toFloat();
+        var mid = (left + right) / 2.0;
+        if (s <= c[1]) { return [mid + s, top]; }
+        if (s <= c[2]) { return [right, top + (s - c[1])]; }
+        if (s <= c[3]) { return [right - (s - c[2]), bottom]; }
+        if (s <= c[4]) { return [left, bottom - (s - c[3])]; }
+        return [left + (s - c[4]), top];
+    }
+
+    // Rectangular screens: piece k of n as straight lines [x0, y0, x1, y1], one for each side of
+    // the screen the piece covers. gap is the space between neighbouring pieces along the path.
+    function rectPiece(k as Number, n as Number, w as Number, h as Number, ins as Number, gap as Number) as Array {
+        var c = corners(w, h, ins);
+        var total = c[5];
+        var half = n > 1 ? gap / 2.0 : 0.0;
+        var s0 = total * k / n + half;
+        var s1 = total * (k + 1) / n - half;
+        var lines = [];
+        for (var j = 0; j < 5; j++) {
+            var lo = s0 > c[j] ? s0 : c[j];
+            var hi = s1 < c[j + 1] ? s1 : c[j + 1];
+            if (lo < hi) {
+                var a = pointAt(lo, w, h, ins, c);
+                var b = pointAt(hi, w, h, ins, c);
+                lines.add([a[0], a[1], b[0], b[1]]);
+            }
+        }
+        return lines;
+    }
+
     // Draw the whole ring. lit is the index of the lit piece, or -1 for none.
     // win is the bounding box of a small round window in the screen, or null.
     function draw(dc as Dc, pattern as Array<Number>, lit as Number, round as Boolean, win) as Void {
@@ -157,7 +222,7 @@ module EdgeRing {
         if (round && win != null) {
             // The ring keeps clear of the window and its rim, plus half the lit piece's width.
             var wr = win.width / 2 + windowRim(win) + thickness(w) / 2 + 1;
-            cover = hidden(w / 2, h / 2, r, win.x + win.width / 2, win.y + win.height / 2, wr);
+            cover = coveredByWindow(w / 2, h / 2, r, win.x + win.width / 2, win.y + win.height / 2, wr);
         }
         for (var k = 0; k < n; k++) {
             var on = k == lit;
@@ -273,14 +338,14 @@ function testEdgeLitColorFollowsDot(logger as Logger) as Boolean {
 (:test)
 function testEdgeHiddenMissesWhenNoWindowNearby(logger as Logger) as Boolean {
     // A window in the middle of the screen, far inside the ring, does not touch it.
-    return EdgeRing.hidden(88, 88, 84, 88, 88, 20) == null;
+    return EdgeRing.coveredByWindow(88, 88, 84, 88, 88, 20) == null;
 }
 
 (:test)
 function testEdgeHiddenTopRightWindow(logger as Logger) as Boolean {
     // The ring of a 176 screen and a window with its rim, centred at (145, 31) with radius 47:
     // the covered stretch is centred near 1:30 (45 degrees from 12 o'clock).
-    var c = EdgeRing.hidden(88, 88, 84, 145, 31, 47);
+    var c = EdgeRing.coveredByWindow(88, 88, 84, 145, 31, 47);
     if (c == null) { return false; }
     return edgeNear((c[0] + c[1]) / 2.0, 45.0, 1.0) && c[0] > 0 && c[1] < 90 && c[1] - c[0] > 50;
 }
