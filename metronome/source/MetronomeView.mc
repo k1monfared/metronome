@@ -22,10 +22,15 @@ class MetronomeView extends WatchUi.View {
         var touch = m.usesTouch();
         var edge = m.beatDisplay != BEAT_DOTS;
         var round = System.getDeviceSettings().screenShape != System.SCREEN_SHAPE_RECTANGLE;
+        // A small round window in the screen, such as the Instinct 2's top right, or null.
+        var win = null;
+        if (WatchUi has :getSubscreen) {
+            win = WatchUi.getSubscreen();
+        }
 
         // The edge ring goes first so everything else is drawn on top of it.
         if (edge) {
-            EdgeRing.draw(dc, m.pattern, m.running ? m.beat : -1, round);
+            EdgeRing.draw(dc, m.pattern, m.running ? m.beat : -1, round, win);
             dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         }
 
@@ -47,6 +52,11 @@ class MetronomeView extends WatchUi.View {
         var cw = dc.getTextWidthInPixels(countText, Graphics.FONT_MEDIUM);
         var bw = dc.getTextWidthInPixels(beats, Graphics.FONT_XTINY);
         var cx0 = (w - (cw + 8 + bw)) / 2;
+        // Keep the count and its label out from under the small window, if the screen has one.
+        if (win != null && cy - dc.getFontHeight(Graphics.FONT_MEDIUM) / 2 < win.y + win.height
+                && cx0 + cw + 8 + bw > win.x - 4) {
+            cx0 = win.x - 4 - (cw + 8 + bw);
+        }
         dc.drawText(cx0, cy, Graphics.FONT_MEDIUM, countText, Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
         dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
         dc.drawText(cx0 + cw + 8, cy + h * 0.015, Graphics.FONT_XTINY, beats, Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
@@ -82,7 +92,7 @@ class MetronomeView extends WatchUi.View {
             var y = pts[i][1];
             var state = m.pattern[i];
             if (state == 2) {
-                dc.setColor(Graphics.COLOR_ORANGE, Graphics.COLOR_BLACK);
+                dc.setColor(EdgeRing.primaryColor(), Graphics.COLOR_BLACK);
                 dc.fillCircle(x, y, r);
             } else if (state == 1) {
                 dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
