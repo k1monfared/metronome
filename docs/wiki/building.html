@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build from source: Metronome documentation</title>
+<link rel="icon" type="image/png" href="../images/icon.png">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+<header>
+  <a class="name" href="../index.html"><img src="../images/icon.png" alt="">Metronome</a>
+  <a href="../index.html#phone-get">Install</a>
+  <a href="https://github.com/k1monfared/metronome">Source</a>
+</header>
+<div class="layout">
+<nav aria-label="Documentation">
+  <input type="checkbox" id="menu">
+  <label for="menu">All pages</label>
+  <ul><li><a href="index.html">Getting started</a></li><li><a href="tempo-beats.html">Tempo and beats</a></li><li><a href="feel.html">Feel the beat</a></li><li><a href="play.html">Play, and land on the beat</a></li><li><a href="presets.html">Presets</a></li><li><a href="settings.html">Phone settings</a></li><li><a href="watch.html">The watch app</a></li><li><a href="together.html">Phone and watch together</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="building.html" aria-current="page">Build from source</a></li></ul>
+</nav>
+<main>
+<h1>Build from source</h1>
+<h2>The phone app and the add-on</h2>
+<p>You need a JDK 21 (with <code>javac</code>) and the Android SDK. From <code>android/</code>:</p>
+<h2>Commands</h2>
+<pre>./gradlew testDebugUnitTest :link:testDebugUnitTest :addon:testDebugUnitTest
+./gradlew assembleDebug :addon:assembleDebug
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb install -r addon/build/outputs/apk/debug/addon-debug.apk</pre>
+<h2>The watch app</h2>
+<p>You need the <a href="https://developer.garmin.com/connect-iq/sdk/">Connect IQ SDK</a> and a developer key. The commands are in the <a href="https://github.com/k1monfared/metronome/blob/master/metronome/README.md#build-from-source">watch app README</a>.</p>
+<h2>More</h2>
+<p>The <a href="https://github.com/k1monfared/metronome/blob/master/android/README.md">phone app README</a> covers releasing, signing, and trying the add-on with the simulator instead of a watch.</p>
+<p class="steps"><a href="privacy.html">Previous: Privacy</a></p>
+</main>
+</div>
+</body>
+</html>

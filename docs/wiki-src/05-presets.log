@@ -1,0 +1,11 @@
+- Presets
+    - Save a preset
+        - Tap Save in the bottom bar and give it a name. A preset keeps everything: the tempo, the beats, each beat's accent, and the sound and vibration.
+        - The app reopens on the preset you were last editing.
+    - Use your presets
+        - The Presets tab lists them by name, with their tempo and beats.
+        - Tap More on a preset to load it into the editor, share it, rename it or delete it. With the watch add-on, the send button beside it sends it to the watch.
+        - ![The Presets tab](../images/phone-presets.png)
+    - Import, export and share
+        - At the top of the Presets tab, Import reads presets from a file, Export writes all of them to a file, and Share sends them to another app.
+        - Lights and vibration settings are backed up separately, from [Settings](settings.html).

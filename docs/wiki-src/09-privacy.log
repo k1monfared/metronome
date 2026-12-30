@@ -1,0 +1,7 @@
+- Privacy
+    - Nothing leaves your phone
+        - The phone app asks for no internet access. It has no account, no ads and no tracking. Presets and settings stay in the app's own storage until you export them.
+    - The watch add-on
+        - The add-on talks only to Garmin Connect on the same phone, to reach your watch. Only an app signed with the same key, which is Metronome, can use it.
+    - Free software
+        - The phone app and the watch app are free software under the GPL-3.0. The [source code](https://github.com/k1monfared/metronome) is on GitHub.

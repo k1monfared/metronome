@@ -1,0 +1,20 @@
+- Phone settings
+    - About
+        - Settings opens with the app's name and version, a link to the source code and where to report a problem.
+    - Vibration
+        - "How the phone is asked to vibrate" changes how the buzz is labelled to Android, because some phones only let some kinds through.
+        - Alarm works on most phones, even when touch feedback is off. Media follows the phone's media vibration strength. Touch needs touch vibration on in the phone's sound settings. Plain uses no label, and some phones only vibrate this way.
+        - Test vibration buzzes once. Vibration help reads what the phone says about vibration, such as silent mode or no vibration motor, and explains what may be blocking it. It changes nothing.
+    - Screen
+        - Keep the screen on: Never, Only when playing, or Always. Never leaves it to the phone's own screen timeout.
+        - While it is kept on, the screen can stay at normal brightness or be dimmed.
+    - Lights
+        - Choose the color for accent beats and for normal beats, from ten colors. Orange and blue are the defaults.
+        - Choose how long the screen flash lasts: 200, 400, 700 or 1000 ms. Picking a length shows it once.
+    - Backup
+        - Export settings saves the lights and vibration settings to a file, and Import settings loads them. Presets are exported from the Presets tab.
+    - Garmin watch
+        - Without the add-on, this section explains the two downloads for a Garmin watch and has a Get the add-on button. See [Phone and watch together](together.html).
+        - It also has a search for your watch model. Pick it and download the one watch app file that fits it.
+    - Support
+        - At the bottom are ways to support the app.

@@ -6,6 +6,8 @@ A free metronome for your Android phone and for most Garmin watches. Set a tempo
 
 Project page, usage guide and downloads: <https://k1monfared.com/metronome/>
 
+User guide: <https://k1monfared.com/metronome/wiki/>, written in `docs/wiki-src/` and built with `python3 docs/build_wiki.py`.
+
 ## The three parts
 
 | Part | What it is | Where |
