@@ -21,10 +21,10 @@ class MetronomeView extends WatchUi.View {
 
         var touch = m.usesTouch();
         var edge = m.beatDisplay != BEAT_DOTS;
+        var round = System.getDeviceSettings().screenShape != System.SCREEN_SHAPE_RECTANGLE;
 
         // The edge ring goes first so everything else is drawn on top of it.
         if (edge) {
-            var round = System.getDeviceSettings().screenShape != System.SCREEN_SHAPE_RECTANGLE;
             EdgeRing.draw(dc, m.pattern, m.running ? m.beat : -1, round);
             dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         }
@@ -99,26 +99,35 @@ class MetronomeView extends WatchUi.View {
             }
         }
 
-        // The status text sits low enough to cross the edge ring on small round screens,
-        // so with the ring on it gets a black background and the ring passes behind it.
-        var textBg = edge ? Graphics.COLOR_BLACK : Graphics.COLOR_TRANSPARENT;
-        dc.setColor(Graphics.COLOR_LT_GRAY, textBg);
+        // With the edge ring on, the status text moves up just enough to stay clear of the ring.
+        // It is placed for the wider of its two labels, so it does not jump when the beat starts or stops.
+        var font = touch ? Graphics.FONT_XTINY : Graphics.FONT_SMALL;
+        var labels = touch ? [Rez.Strings.Running, Rez.Strings.Stopped] : [Rez.Strings.Start, Rez.Strings.Stop];
+        var sy = Layout.statusY(h);
+        if (edge) {
+            var tw0 = dc.getTextWidthInPixels(WatchUi.loadResource(labels[0]) as String, font);
+            var tw1 = dc.getTextWidthInPixels(WatchUi.loadResource(labels[1]) as String, font);
+            var y = EdgeRing.clearY(w, h, (tw0 > tw1 ? tw0 : tw1) / 2, dc.getFontHeight(font) / 2, round);
+            if (y < sy) { sy = y; }
+        }
+        dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
         if (touch) {
-            var status = m.running ? Rez.Strings.Running : Rez.Strings.Stopped;
-            dc.drawText(w / 2, Layout.statusY(h), Graphics.FONT_XTINY, WatchUi.loadResource(status), center);
+            var status = m.running ? labels[0] : labels[1];
+            dc.drawText(w / 2, sy, font, WatchUi.loadResource(status), center);
         } else {
             // The START item: its label says what pressing START will do.
-            dc.setColor(Graphics.COLOR_WHITE, textBg);
-            var label = m.running ? Rez.Strings.Stop : Rez.Strings.Start;
-            dc.drawText(w / 2, Layout.statusY(h), Graphics.FONT_SMALL, WatchUi.loadResource(label), center);
-            drawFocus(dc, m, w, h);
+            dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+            var label = m.running ? labels[1] : labels[0];
+            dc.drawText(w / 2, sy, font, WatchUi.loadResource(label), center);
+            drawFocus(dc, m, w, h, sy - Layout.statusY(h));
         }
     }
 
     // Without a touch screen: a box on the focused item, thicker while it is being adjusted.
     // Inside the dots, a heavy ring on the dot picked.
     // While the beat runs the only item is START.
-    private function drawFocus(dc as Dc, m as Metronome, w as Number, h as Number) as Void {
+    // shift moves the box on the START item up with its label when the edge ring needs the room.
+    private function drawFocus(dc as Dc, m as Metronome, w as Number, h as Number, shift as Number) as Void {
         var nav = m.nav;
         var item = m.running ? NAV_START : nav.focus;
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
@@ -128,6 +137,7 @@ class MetronomeView extends WatchUi.View {
             dc.drawCircle(p[0], p[1], Layout.dotRadius(w, h) + 7);
         } else {
             var r = Layout.focusRect(item, m.numerator, w, h);
+            if (item == NAV_START) { r[1] = r[1] + shift; }
             dc.setPenWidth(!m.running && nav.mode == NAV_ADJUST ? 4 : 2);
             dc.drawRoundedRectangle(r[0], r[1], r[2], r[3], 6);
         }

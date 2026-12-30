@@ -35,6 +35,32 @@ module EdgeRing {
         return thickness(w) / 2 + 1;
     }
 
+    // Colour of the thin outline of the pieces that are not lit. Watches with only a few colours
+    // (see monkey.jungle) draw dark grey as black, so they get white there and rely on the lit
+    // piece being thicker.
+    (:richColor)
+    function dimColor() as Graphics.ColorType {
+        return Graphics.COLOR_DK_GRAY;
+    }
+
+    (:lowColor)
+    function dimColor() as Graphics.ColorType {
+        return Graphics.COLOR_WHITE;
+    }
+
+    // The lowest y for the middle of a line of text halfW wide and halfH high (both halves)
+    // centred across the screen, that keeps the text clear of the ring at the bottom.
+    function clearY(w as Number, h as Number, halfW as Number, halfH as Number, round as Boolean) as Number {
+        var ins = inset(w);
+        var margin = 2;
+        if (!round) {
+            return h - 1 - ins - thickness(w) / 2 - margin - halfH;
+        }
+        var rin = (w < h ? w : h) / 2 - ins - thickness(w) / 2 - margin;
+        if (halfW >= rin) { return h / 2; }
+        return (h / 2 + Math.sqrt(rin * rin - halfW * halfW) - halfH).toNumber();
+    }
+
     // Colour of a lit piece follows its dot: primary orange, secondary white, off grey.
     function litColor(state as Number) as Graphics.ColorType {
         return state == 2 ? Graphics.COLOR_ORANGE : (state == 1 ? Graphics.COLOR_WHITE : Graphics.COLOR_LT_GRAY);
@@ -115,7 +141,7 @@ module EdgeRing {
         var gapDeg = gapDegrees(gapPx(w), r);
         for (var k = 0; k < n; k++) {
             var on = k == lit;
-            dc.setColor(on ? litColor(pattern[k]) : Graphics.COLOR_DK_GRAY, Graphics.COLOR_TRANSPARENT);
+            dc.setColor(on ? litColor(pattern[k]) : dimColor(), Graphics.COLOR_TRANSPARENT);
             var pen = on ? thickness(w) : dimThickness(w);
             if (round) {
                 dc.setPenWidth(pen);
@@ -198,6 +224,18 @@ function testEdgeRectGapBetweenPieces(logger as Logger) as Boolean {
     var start1 = p1[0];
     return edgeNear(end0[2], 240, 0.01) && edgeNear(end0[3], 197, 0.01)
         && edgeNear(start1[0], 240, 0.01) && edgeNear(start1[1], 203, 0.01);
+}
+
+(:test)
+function testEdgeClearYRound(logger as Logger) as Boolean {
+    // 208 round: ring middle at radius 100, its inner edge at 97, text kept 2 more inside, so 95.
+    return EdgeRing.clearY(208, 208, 0, 10, true) == 189 && EdgeRing.clearY(208, 208, 50, 10, true) == 174;
+}
+
+(:test)
+function testEdgeClearYRect(logger as Logger) as Boolean {
+    // 240 square: inner edge of the ring at 239 - 4 - 3 = 232, less the 2 pixel margin.
+    return EdgeRing.clearY(240, 240, 60, 10, false) == 220;
 }
 
 (:test)
