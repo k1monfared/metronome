@@ -52,10 +52,15 @@ class MetronomeView extends WatchUi.View {
         var cw = dc.getTextWidthInPixels(countText, Graphics.FONT_MEDIUM);
         var bw = dc.getTextWidthInPixels(beats, Graphics.FONT_XTINY);
         var cx0 = (w - (cw + 8 + bw)) / 2;
-        // Keep the count and its label out from under the small window, if the screen has one.
-        if (win != null && cy - dc.getFontHeight(Graphics.FONT_MEDIUM) / 2 < win.y + win.height
-                && cx0 + cw + 8 + bw > win.x - 4) {
-            cx0 = win.x - 4 - (cw + 8 + bw);
+        // Keep the count and its label clear of the small window and its rim, if the screen has one.
+        // countBox is then where they are, so the focus box can follow: [left, width].
+        var countBox = null;
+        if (win != null && cy - dc.getFontHeight(Graphics.FONT_MEDIUM) / 2 < win.y + win.height + EdgeRing.windowRim(win)) {
+            var limit = win.x - EdgeRing.windowRim(win) - 2;
+            if (cx0 + cw + 8 + bw > limit) {
+                cx0 = limit - (cw + 8 + bw);
+                countBox = [cx0, cw + 8 + bw];
+            }
         }
         dc.drawText(cx0, cy, Graphics.FONT_MEDIUM, countText, Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
         dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
@@ -129,7 +134,7 @@ class MetronomeView extends WatchUi.View {
             dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
             var label = m.running ? labels[1] : labels[0];
             dc.drawText(w / 2, sy, font, WatchUi.loadResource(label), center);
-            drawFocus(dc, m, w, h, sy - Layout.statusY(h));
+            drawFocus(dc, m, w, h, sy - Layout.statusY(h), countBox);
         }
     }
 
@@ -137,7 +142,8 @@ class MetronomeView extends WatchUi.View {
     // Inside the dots, a heavy ring on the dot picked.
     // While the beat runs the only item is START.
     // shift moves the box on the START item up with its label when the edge ring needs the room.
-    private function drawFocus(dc as Dc, m as Metronome, w as Number, h as Number, shift as Number) as Void {
+    // countBox, when the count moved aside for a window, is where it went: [left, width].
+    private function drawFocus(dc as Dc, m as Metronome, w as Number, h as Number, shift as Number, countBox) as Void {
         var nav = m.nav;
         var item = m.running ? NAV_START : nav.focus;
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
@@ -148,6 +154,10 @@ class MetronomeView extends WatchUi.View {
         } else {
             var r = Layout.focusRect(item, m.numerator, w, h);
             if (item == NAV_START) { r[1] = r[1] + shift; }
+            if (item == NAV_BEATS && countBox != null) {
+                r[0] = countBox[0] - 8;
+                r[2] = countBox[1] + 10;
+            }
             dc.setPenWidth(!m.running && nav.mode == NAV_ADJUST ? 4 : 2);
             dc.drawRoundedRectangle(r[0], r[1], r[2], r[3], 6);
         }
