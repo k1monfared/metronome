@@ -56,7 +56,7 @@ class MetronomeView extends WatchUi.View {
         // countBox is then where they are, so the focus box can follow: [left, width].
         var countBox = null;
         if (win != null && cy - dc.getFontHeight(Graphics.FONT_MEDIUM) / 2 < win.y + win.height + EdgeRing.windowRim(win)) {
-            var limit = win.x - EdgeRing.windowRim(win) - 2;
+            var limit = win.x - EdgeRing.windowRim(win) - 4;
             if (cx0 + cw + 8 + bw > limit) {
                 cx0 = limit - (cw + 8 + bw);
                 countBox = [cx0, cw + 8 + bw];
@@ -155,8 +155,10 @@ class MetronomeView extends WatchUi.View {
             var r = Layout.focusRect(item, m.numerator, w, h);
             if (item == NAV_START) { r[1] = r[1] + shift; }
             if (item == NAV_BEATS && countBox != null) {
-                r[0] = countBox[0] - 8;
-                r[2] = countBox[1] + 10;
+                // Even space round the text (its glyphs start 2 pixels in), and room under the digits.
+                r[0] = countBox[0] - 2;
+                r[2] = countBox[1] + 6;
+                r[3] = r[3] + 3;
             }
             dc.setPenWidth(!m.running && nav.mode == NAV_ADJUST ? 4 : 2);
             dc.drawRoundedRectangle(r[0], r[1], r[2], r[3], 6);
