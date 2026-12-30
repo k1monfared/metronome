@@ -22,6 +22,8 @@ class Metronome {
     var vibration;
     var primaryTone;
     var secondaryTone;
+    // How the beat shows on screen: a ring on the dot, the edge ring, or both. See EdgeRing.
+    var beatDisplay;
     // Under water the touch screen reads droplets as taps, so it is ignored and the buttons do everything.
     var water = false;
     var running = false;
@@ -43,6 +45,7 @@ class Metronome {
         vibration = load("vibration", section("vibration")["default"]);
         primaryTone = Bar.safeToneIndex(load("tonePrimary", null), section("primaryTone")["default"]);
         secondaryTone = Bar.safeToneIndex(load("toneSecondary", null), section("secondaryTone")["default"]);
+        beatDisplay = safeBeatDisplay(load("beatDisplay", null), section("beatDisplay")["default"]);
         var stored = Application.Storage.getValue(Bar.storageKey(numerator));
         pattern = Bar.isValid(stored, numerator) ? stored : Bar.defaultPattern(numerator);
         _timer = new Timer.Timer();
@@ -68,6 +71,7 @@ class Metronome {
         Application.Storage.setValue("vibration", vibration);
         Application.Storage.setValue("tonePrimary", primaryTone);
         Application.Storage.setValue("toneSecondary", secondaryTone);
+        Application.Storage.setValue("beatDisplay", beatDisplay);
         Application.Storage.setValue(Bar.storageKey(numerator), pattern);
     }
 
@@ -172,6 +176,16 @@ class Metronome {
     function cycleSecondaryTone() {
         secondaryTone = (secondaryTone + 1) % Bar.toneCount();
         save();
+    }
+
+    function cycleBeatDisplay() {
+        beatDisplay = (beatDisplay + 1) % 3;
+        save();
+    }
+
+    // A stored beat display that is missing or out of range falls back to the default.
+    function safeBeatDisplay(v, fallback as Number) as Number {
+        return (v instanceof Number && v >= BEAT_DOTS && v <= BEAT_BOTH) ? v : fallback;
     }
 
     function cycleVibration() {
@@ -385,6 +399,28 @@ function testFeedbackCyclesThroughSilent(logger as Logger) as Boolean {
     var d = m.feedback;
     Application.Storage.clearValues();
     return a == 1 && b == 2 && c == 3 && d == 0;
+}
+
+(:test)
+function testBeatDisplayCyclesDotsEdgeBoth(logger as Logger) as Boolean {
+    var m = new Metronome();
+    m.beatDisplay = BEAT_DOTS;
+    m.cycleBeatDisplay();
+    var a = m.beatDisplay;
+    m.cycleBeatDisplay();
+    var b = m.beatDisplay;
+    m.cycleBeatDisplay();
+    var c = m.beatDisplay;
+    Application.Storage.clearValues();
+    return a == BEAT_EDGE && b == BEAT_BOTH && c == BEAT_DOTS;
+}
+
+(:test)
+function testBeatDisplayDefaultsAndRejectsBadValues(logger as Logger) as Boolean {
+    var m = new Metronome();
+    return m.section("beatDisplay")["default"] == BEAT_DOTS
+        && m.safeBeatDisplay(null, 0) == 0 && m.safeBeatDisplay(7, 0) == 0
+        && m.safeBeatDisplay("1", 0) == 0 && m.safeBeatDisplay(2, 0) == 2;
 }
 
 (:test)

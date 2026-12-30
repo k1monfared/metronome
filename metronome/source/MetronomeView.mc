@@ -20,6 +20,14 @@ class MetronomeView extends WatchUi.View {
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
 
         var touch = m.usesTouch();
+        var edge = m.beatDisplay != BEAT_DOTS;
+
+        // The edge ring goes first so everything else is drawn on top of it.
+        if (edge) {
+            var round = System.getDeviceSettings().screenShape != System.SCREEN_SHAPE_RECTANGLE;
+            EdgeRing.draw(dc, m.pattern, m.running ? m.beat : -1, round);
+            dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+        }
 
         // Menu icon, three short lines level with the UP button. Tap it, or hold UP, for Settings.
         // Without a touch screen it is one of the items the focus can rest on.
@@ -85,19 +93,22 @@ class MetronomeView extends WatchUi.View {
                 dc.drawCircle(x, y, r);
             }
             // Ring around the beat that just played.
-            if (m.running && i == m.beat) {
+            if (m.running && i == m.beat && m.beatDisplay != BEAT_EDGE) {
                 dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
                 dc.drawCircle(x, y, r + 4);
             }
         }
 
-        dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
+        // The status text sits low enough to cross the edge ring on small round screens,
+        // so with the ring on it gets a black background and the ring passes behind it.
+        var textBg = edge ? Graphics.COLOR_BLACK : Graphics.COLOR_TRANSPARENT;
+        dc.setColor(Graphics.COLOR_LT_GRAY, textBg);
         if (touch) {
             var status = m.running ? Rez.Strings.Running : Rez.Strings.Stopped;
             dc.drawText(w / 2, Layout.statusY(h), Graphics.FONT_XTINY, WatchUi.loadResource(status), center);
         } else {
             // The START item: its label says what pressing START will do.
-            dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+            dc.setColor(Graphics.COLOR_WHITE, textBg);
             var label = m.running ? Rez.Strings.Stop : Rez.Strings.Start;
             dc.drawText(w / 2, Layout.statusY(h), Graphics.FONT_SMALL, WatchUi.loadResource(label), center);
             drawFocus(dc, m, w, h);
