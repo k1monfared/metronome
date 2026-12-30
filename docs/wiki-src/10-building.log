@@ -4,8 +4,8 @@
     - Commands
         - `./gradlew testDebugUnitTest :link:testDebugUnitTest :addon:testDebugUnitTest`
         - `./gradlew assembleDebug :addon:assembleDebug`
-        - `adb install -r app/build/outputs/apk/debug/app-debug.apk`
-        - `adb install -r addon/build/outputs/apk/debug/addon-debug.apk`
+        - `adb install -r app/build/outputs/apk/debug/metronome-debug.apk`
+        - `adb install -r addon/build/outputs/apk/debug/metronome-watch-addon-debug.apk`
     - The watch app
         - You need the [Connect IQ SDK](https://developer.garmin.com/connect-iq/sdk/) and a developer key. The commands are in the [watch app README](https://github.com/k1monfared/metronome/blob/master/metronome/README.md#build-from-source).
     - More
