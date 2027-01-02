@@ -26,6 +26,7 @@ Every model needs its own file. The project page lists them in folds by Garmin s
 - **Beats per bar:** 1 to 16. Tap the left half of the beat count to lower it and the right half to raise it.
 - **Tempo:** 2 to 500 BPM. Drag down to raise the tempo and drag up to lower it. A flick keeps coasting and slows to a stop. The UP and DOWN buttons change it by a step you choose.
 - **Dots:** one per beat, large enough for a fingertip. Tap a dot to cycle it between primary (filled orange), secondary (half filled) and off (empty outline). A ring marks the beat that just played.
+- **Edge ring:** an optional second way to see the beat. The edge of the screen is split into one equal piece per beat, starting at the top and going clockwise, so 7 beats make 7 pieces. While the beat runs, the piece of the beat that just played lights up in its dot's colour and the others stay as thin grey outlines. Round screens get arcs, rectangular screens get pieces that follow the screen's edge. On watches with only a few colours the outlines are white, since dark grey shows as black there. With the ring on, the bottom status text moves up just enough to stay clear of it. Choose Dots, Edge or Both under Beat display in Settings.
 - **Layout:** the dots are split into two even groups with a small gap, so 6 is 3 + 3 and 8 is 4 + 4. More than 8 beats wrap into two even rows.
 - **Feedback:** beep, vibrate, both, or silent where only the circles move. Primary and secondary beats can use different tones, and the secondary vibration is half the strength of the primary.
 - **Memory:** each beat count remembers its own pattern, and all settings are saved on the watch.
@@ -61,6 +62,7 @@ An optional Android app, [`../android/`](../android/README.md), is a full metron
 | Feedback | Beep, Vibrate, Both, Silent |
 | Primary beep | Beep, Start, Stop, Interval (default Beep) |
 | Secondary beep | Beep, Start, Stop, Interval (default Interval) |
+| Beat display | Dots, Edge, Both (default Dots) |
 | Vibration strength | 25, 50, 75, 100 percent (default 100) |
 | Tempo step | 1, 2, 5, 10, 20 BPM for the UP and DOWN buttons |
 
@@ -107,6 +109,7 @@ Supported devices are listed in `manifest.xml`.
 |------|----------|
 | `source/Bar.mc` | Beat count, pattern and sound rules, with tests |
 | `source/DragDial.mc` | Weighted tempo dial, with tests |
+| `source/EdgeRing.mc` | The edge ring: one piece of the screen edge per beat, with tests |
 | `source/Layout.mc` | Screen geometry and tap targets, with tests |
 | `source/Metronome.mc` | Engine, timer and storage |
 | `source/MetronomeView.mc` | Drawing |

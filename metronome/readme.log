@@ -4,6 +4,7 @@
         - Top: the number of beats with a small beats label, then the BPM number with a small BPM label, then the dots with the rest of the screen to themselves
         - Dots: primary is filled orange, secondary is half filled, off is an empty outline
         - A ring marks the beat that just played
+        - Optional edge ring (Settings, Beat display: Dots, Edge, Both): the screen edge split into one equal piece per beat from 12 o'clock clockwise, the piece of the beat that just played lit in its dot's colour, the others thin grey outlines; arcs on round screens, the screen's edge on rectangular ones
         - More than 8 beats wrap into two even rows, and every row is split into two even groups with a small spacer, so 6 is 3 + 3, 8 is 4 + 4, 12 is 3 + 3 over 3 + 3
         - A small three line menu icon on the left edge, level with the UP button, hold that button to open Settings
         - Tempo range is 2 to 500 BPM, the dots are large with no dead gaps, the nearest dot to your finger is the one that changes

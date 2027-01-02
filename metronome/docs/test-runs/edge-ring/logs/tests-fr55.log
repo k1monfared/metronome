@@ -1,0 +1,432 @@
+Picked up JAVA_TOOL_OPTIONS: -Xmx256m
+------------------------------------------------------------------------------
+Executing test testDefaultPattern...
+PASS
+------------------------------------------------------------------------------
+Executing test testNextState...
+PASS
+------------------------------------------------------------------------------
+Executing test testResizeKeeps...
+PASS
+------------------------------------------------------------------------------
+Executing test testIsValid...
+PASS
+------------------------------------------------------------------------------
+Executing test testStorageKey...
+PASS
+------------------------------------------------------------------------------
+Executing test testIntervalMs...
+PASS
+------------------------------------------------------------------------------
+Executing test testSoundFor...
+PASS
+------------------------------------------------------------------------------
+Executing test testClampBpm...
+PASS
+------------------------------------------------------------------------------
+Executing test testNextInRange...
+PASS
+------------------------------------------------------------------------------
+Executing test testNextDelay...
+PASS
+------------------------------------------------------------------------------
+Executing test testScaledStrength...
+PASS
+------------------------------------------------------------------------------
+Executing test testStepClampedStopsAtTheEnds...
+PASS
+------------------------------------------------------------------------------
+Executing test testSoftVibrationIsHalfOfHard...
+PASS
+------------------------------------------------------------------------------
+Executing test testTonePoolHasNoDoubleBeepsOrKey...
+PASS
+------------------------------------------------------------------------------
+Executing test testSavedToneIndexFromAnOlderListFallsBack...
+PASS
+------------------------------------------------------------------------------
+Executing test testWrapIndexBothWays...
+PASS
+------------------------------------------------------------------------------
+Executing test testDragDownRaises...
+PASS
+------------------------------------------------------------------------------
+Executing test testDragUpLowers...
+PASS
+------------------------------------------------------------------------------
+Executing test testRemainderCarries...
+PASS
+------------------------------------------------------------------------------
+Executing test testCoastDecays...
+PASS
+------------------------------------------------------------------------------
+Executing test testSlowReleaseDoesNotCoast...
+PASS
+------------------------------------------------------------------------------
+Executing test testStopCancels...
+PASS
+------------------------------------------------------------------------------
+Executing test testJitterBelowSlopIsIgnored...
+PASS
+------------------------------------------------------------------------------
+Executing test testDragPastSlopThenSteps...
+PASS
+------------------------------------------------------------------------------
+Executing test testTapSuppressedAfterRealDrag...
+PASS
+------------------------------------------------------------------------------
+Executing test testFlickAfterSlopCoasts...
+PASS
+------------------------------------------------------------------------------
+Executing test testSlowDragEndDoesNotCoast...
+PASS
+------------------------------------------------------------------------------
+Executing test testEdgeArcFourStartsAtTopClockwise...
+PASS
+------------------------------------------------------------------------------
+Executing test testEdgeArcSevenSplitsEvenly...
+PASS
+------------------------------------------------------------------------------
+Executing test testEdgeWrap...
+PASS
+------------------------------------------------------------------------------
+Executing test testEdgeRectFourCoversQuarters...
+PASS
+------------------------------------------------------------------------------
+Executing test testEdgeRectLastPieceEndsAtTop...
+PASS
+------------------------------------------------------------------------------
+Executing test testEdgeRectGapBetweenPieces...
+PASS
+------------------------------------------------------------------------------
+Executing test testEdgeClearYRound...
+PASS
+------------------------------------------------------------------------------
+Executing test testEdgeClearYRect...
+PASS
+------------------------------------------------------------------------------
+Executing test testEdgeLitColorFollowsDot...
+PASS
+------------------------------------------------------------------------------
+Executing test testEdgeHiddenMissesWhenNoWindowNearby...
+PASS
+------------------------------------------------------------------------------
+Executing test testEdgeHiddenTopRightWindow...
+PASS
+------------------------------------------------------------------------------
+Executing test testEdgeVisibleArcsNoWindow...
+PASS
+------------------------------------------------------------------------------
+Executing test testEdgeVisibleArcsJumpTheWindow...
+PASS
+------------------------------------------------------------------------------
+Executing test testDotCenters7...
+PASS
+------------------------------------------------------------------------------
+Executing test testDotCenters16...
+PASS
+------------------------------------------------------------------------------
+Executing test testHitEveryDot16...
+PASS
+------------------------------------------------------------------------------
+Executing test testHitFractionAndNone...
+PASS
+------------------------------------------------------------------------------
+Executing test testSixteenDotsFitOnRealScreens...
+PASS
+------------------------------------------------------------------------------
+Executing test testEveryDotHitOnRealScreens...
+PASS
+------------------------------------------------------------------------------
+Executing test testTapBetweenDotsPicksNearest...
+PASS
+------------------------------------------------------------------------------
+Executing test testDotsAreBiggerThanBefore...
+PASS
+------------------------------------------------------------------------------
+Executing test testSixIsThreeAndThree...
+PASS
+------------------------------------------------------------------------------
+Executing test testEightIsFourAndFour...
+PASS
+------------------------------------------------------------------------------
+Executing test testSevenIsFourAndThree...
+PASS
+------------------------------------------------------------------------------
+Executing test testTwelveIsTwoRowsOfThreeAndThree...
+PASS
+------------------------------------------------------------------------------
+Executing test testSingleDotIsCentered...
+PASS
+------------------------------------------------------------------------------
+Executing test testRowsStayCentered...
+PASS
+------------------------------------------------------------------------------
+Executing test testMenuIconStaysClearOfDots...
+PASS
+------------------------------------------------------------------------------
+Executing test testGroupGapIsSubtle...
+PASS
+------------------------------------------------------------------------------
+Executing test testTapOnMenuIconOpensMenu...
+PASS
+------------------------------------------------------------------------------
+Executing test testFocusBoxesStayOnScreen...
+PASS
+------------------------------------------------------------------------------
+Executing test testFocusBoxesNeverOverlap...
+PASS
+------------------------------------------------------------------------------
+Executing test testOffBeatAdvances...
+PASS
+------------------------------------------------------------------------------
+Executing test testChangeBpmAtLimitChangesNothing...
+PASS
+------------------------------------------------------------------------------
+Executing test testChangeBpmWithoutPersistDoesNotWrite...
+PASS
+------------------------------------------------------------------------------
+Executing test testStepOptionsOfferOneFiveTen...
+PASS
+------------------------------------------------------------------------------
+Executing test testCycleWrapsAroundOptions...
+PASS
+------------------------------------------------------------------------------
+Executing test testVibrationLevelsOfferQuarterSteps...
+PASS
+------------------------------------------------------------------------------
+Executing test testBeepDefaultsAreBeepAndInterval...
+PASS
+------------------------------------------------------------------------------
+Executing test testApplyChangesSettings...
+PASS
+------------------------------------------------------------------------------
+Executing test testApplyInvalidKeepsSettings...
+PASS
+------------------------------------------------------------------------------
+Executing test testApplyWhileRunningWithFewerBeatsDoesNotCrash...
+PASS
+------------------------------------------------------------------------------
+Executing test testApplyDoesNotShareTheMessageArray...
+PASS
+------------------------------------------------------------------------------
+Executing test testFeedbackCyclesThroughSilent...
+PASS
+------------------------------------------------------------------------------
+Executing test testBeatDisplayCyclesDotsEdgeBoth...
+PASS
+------------------------------------------------------------------------------
+Executing test testBeatDisplayDefaultsAndRejectsBadValues...
+PASS
+------------------------------------------------------------------------------
+Executing test testWaterModeTurnsTouchOff...
+PASS
+------------------------------------------------------------------------------
+Executing test testNavStartsOnStart...
+PASS
+------------------------------------------------------------------------------
+Executing test testNavMovesUpAndDownAndWraps...
+PASS
+------------------------------------------------------------------------------
+Executing test testNavFocusOrderTopToBottom...
+PASS
+------------------------------------------------------------------------------
+Executing test testNavAdjustBeatsUpRaisesDownLowers...
+PASS
+------------------------------------------------------------------------------
+Executing test testNavAdjustBeatsStopsAtTheEnds...
+PASS
+------------------------------------------------------------------------------
+Executing test testNavAdjustTempoUsesTheStep...
+PASS
+------------------------------------------------------------------------------
+Executing test testNavDotsGoInMoveCycleAndComeOut...
+PASS
+------------------------------------------------------------------------------
+Executing test testNavBackExitsOnlyFromTheTop...
+PASS
+------------------------------------------------------------------------------
+Executing test testNavSettingsAsksToOpen...
+PASS
+------------------------------------------------------------------------------
+Executing test testNavStartTogglesTheBeat...
+PASS
+------------------------------------------------------------------------------
+Executing test testNavCursorStaysInsideWhenBeatsShrink...
+PASS
+------------------------------------------------------------------------------
+Executing test testNavUpDownWhileRunningOnlyChangeTempo...
+PASS
+------------------------------------------------------------------------------
+Executing test testNavStartWhileRunningStopsFromAnyFocus...
+PASS
+------------------------------------------------------------------------------
+Executing test testNavBackWhileRunningExits...
+PASS
+------------------------------------------------------------------------------
+Executing test testHandleStartStarts...
+PASS
+------------------------------------------------------------------------------
+Executing test testHandleStartWhenRunningIsIgnored...
+PASS
+------------------------------------------------------------------------------
+Executing test testHandleStopStops...
+PASS
+------------------------------------------------------------------------------
+Executing test testHandleStopWhenStoppedIsFine...
+PASS
+------------------------------------------------------------------------------
+Executing test testHandleUnknownCodeIgnored...
+PASS
+------------------------------------------------------------------------------
+Executing test testHandleNonDictionaryIgnored...
+PASS
+------------------------------------------------------------------------------
+Executing test testHandleDictionaryWithoutCodeIgnored...
+PASS
+------------------------------------------------------------------------------
+Executing test testHandlePresetApplies...
+PASS
+------------------------------------------------------------------------------
+Executing test testHandleBadPresetKeepsSettings...
+PASS
+------------------------------------------------------------------------------
+Executing test testStateMessageFields...
+PASS
+------------------------------------------------------------------------------
+Executing test testPresetValidAccepts...
+PASS
+------------------------------------------------------------------------------
+Executing test testPresetRejectsWrongVersion...
+PASS
+------------------------------------------------------------------------------
+Executing test testPresetRejectsPatternLengthMismatch...
+PASS
+------------------------------------------------------------------------------
+Executing test testPresetRejectsOutOfRange...
+PASS
+------------------------------------------------------------------------------
+Executing test testPresetRejectsWrongTypes...
+PASS
+------------------------------------------------------------------------------
+Executing test testPresetRejectsMissingField...
+PASS
+------------------------------------------------------------------------------
+Executing test testPresetRejectsNotADictionary...
+PASS
+------------------------------------------------------------------------------
+Executing test testPresetAcceptsSilentFeedback...
+PASS
+
+==============================================================================
+RESULTS
+Test:                                           Status:
+testDefaultPattern                              PASS
+testNextState                                   PASS
+testResizeKeeps                                 PASS
+testIsValid                                     PASS
+testStorageKey                                  PASS
+testIntervalMs                                  PASS
+testSoundFor                                    PASS
+testClampBpm                                    PASS
+testNextInRange                                 PASS
+testNextDelay                                   PASS
+testScaledStrength                              PASS
+testStepClampedStopsAtTheEnds                   PASS
+testSoftVibrationIsHalfOfHard                   PASS
+testTonePoolHasNoDoubleBeepsOrKey               PASS
+testSavedToneIndexFromAnOlderListFallsBack      PASS
+testWrapIndexBothWays                           PASS
+testDragDownRaises                              PASS
+testDragUpLowers                                PASS
+testRemainderCarries                            PASS
+testCoastDecays                                 PASS
+testSlowReleaseDoesNotCoast                     PASS
+testStopCancels                                 PASS
+testJitterBelowSlopIsIgnored                    PASS
+testDragPastSlopThenSteps                       PASS
+testTapSuppressedAfterRealDrag                  PASS
+testFlickAfterSlopCoasts                        PASS
+testSlowDragEndDoesNotCoast                     PASS
+testEdgeArcFourStartsAtTopClockwise             PASS
+testEdgeArcSevenSplitsEvenly                    PASS
+testEdgeWrap                                    PASS
+testEdgeRectFourCoversQuarters                  PASS
+testEdgeRectLastPieceEndsAtTop                  PASS
+testEdgeRectGapBetweenPieces                    PASS
+testEdgeClearYRound                             PASS
+testEdgeClearYRect                              PASS
+testEdgeLitColorFollowsDot                      PASS
+testEdgeHiddenMissesWhenNoWindowNearby          PASS
+testEdgeHiddenTopRightWindow                    PASS
+testEdgeVisibleArcsNoWindow                     PASS
+testEdgeVisibleArcsJumpTheWindow                PASS
+testDotCenters7                                 PASS
+testDotCenters16                                PASS
+testHitEveryDot16                               PASS
+testHitFractionAndNone                          PASS
+testSixteenDotsFitOnRealScreens                 PASS
+testEveryDotHitOnRealScreens                    PASS
+testTapBetweenDotsPicksNearest                  PASS
+testDotsAreBiggerThanBefore                     PASS
+testSixIsThreeAndThree                          PASS
+testEightIsFourAndFour                          PASS
+testSevenIsFourAndThree                         PASS
+testTwelveIsTwoRowsOfThreeAndThree              PASS
+testSingleDotIsCentered                         PASS
+testRowsStayCentered                            PASS
+testMenuIconStaysClearOfDots                    PASS
+testGroupGapIsSubtle                            PASS
+testTapOnMenuIconOpensMenu                      PASS
+testFocusBoxesStayOnScreen                      PASS
+testFocusBoxesNeverOverlap                      PASS
+testOffBeatAdvances                             PASS
+testChangeBpmAtLimitChangesNothing              PASS
+testChangeBpmWithoutPersistDoesNotWrite         PASS
+testStepOptionsOfferOneFiveTen                  PASS
+testCycleWrapsAroundOptions                     PASS
+testVibrationLevelsOfferQuarterSteps            PASS
+testBeepDefaultsAreBeepAndInterval              PASS
+testApplyChangesSettings                        PASS
+testApplyInvalidKeepsSettings                   PASS
+testApplyWhileRunningWithFewerBeatsDoesNotCrash PASS
+testApplyDoesNotShareTheMessageArray            PASS
+testFeedbackCyclesThroughSilent                 PASS
+testBeatDisplayCyclesDotsEdgeBoth               PASS
+testBeatDisplayDefaultsAndRejectsBadValues      PASS
+testWaterModeTurnsTouchOff                      PASS
+testNavStartsOnStart                            PASS
+testNavMovesUpAndDownAndWraps                   PASS
+testNavFocusOrderTopToBottom                    PASS
+testNavAdjustBeatsUpRaisesDownLowers            PASS
+testNavAdjustBeatsStopsAtTheEnds                PASS
+testNavAdjustTempoUsesTheStep                   PASS
+testNavDotsGoInMoveCycleAndComeOut              PASS
+testNavBackExitsOnlyFromTheTop                  PASS
+testNavSettingsAsksToOpen                       PASS
+testNavStartTogglesTheBeat                      PASS
+testNavCursorStaysInsideWhenBeatsShrink         PASS
+testNavUpDownWhileRunningOnlyChangeTempo        PASS
+testNavStartWhileRunningStopsFromAnyFocus       PASS
+testNavBackWhileRunningExits                    PASS
+testHandleStartStarts                           PASS
+testHandleStartWhenRunningIsIgnored             PASS
+testHandleStopStops                             PASS
+testHandleStopWhenStoppedIsFine                 PASS
+testHandleUnknownCodeIgnored                    PASS
+testHandleNonDictionaryIgnored                  PASS
+testHandleDictionaryWithoutCodeIgnored          PASS
+testHandlePresetApplies                         PASS
+testHandleBadPresetKeepsSettings                PASS
+testStateMessageFields                          PASS
+testPresetValidAccepts                          PASS
+testPresetRejectsWrongVersion                   PASS
+testPresetRejectsPatternLengthMismatch          PASS
+testPresetRejectsOutOfRange                     PASS
+testPresetRejectsWrongTypes                     PASS
+testPresetRejectsMissingField                   PASS
+testPresetRejectsNotADictionary                 PASS
+testPresetAcceptsSilentFeedback                 PASS
+Ran 106 tests
+
+PASSED (passed=106, failed=0, errors=0)

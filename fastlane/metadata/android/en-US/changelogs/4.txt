@@ -1,0 +1,4 @@
+Vibration, lights and the beat dots now land with the beep instead of ahead of it.
+New Beep loudness setting (100% to 300%) to make the beeps louder than the phone's maximum volume.
+Dimmed now waits for the phone's own screen timeout without a touch, and a touch brings the brightness back.
+Lock screen and Quick Settings player with Start, Stop, Sound, Vibration and Lights (Android 11 and later). Headset play and pause buttons start and stop the metronome.

@@ -231,6 +231,7 @@ class MetronomeDelegate extends WatchUi.BehaviorDelegate {
         menu.addItem(new WatchUi.MenuItem(WatchUi.loadResource(Rez.Strings.MenuFeedback), feedbackLabel(m.feedback), :feedback, {}));
         menu.addItem(new WatchUi.MenuItem(WatchUi.loadResource(Rez.Strings.MenuPrimary), toneLabel(m.primaryTone), :primaryTone, {}));
         menu.addItem(new WatchUi.MenuItem(WatchUi.loadResource(Rez.Strings.MenuSecondary), toneLabel(m.secondaryTone), :secondaryTone, {}));
+        menu.addItem(new WatchUi.MenuItem(WatchUi.loadResource(Rez.Strings.MenuBeatDisplay), beatDisplayLabel(m.beatDisplay), :beatDisplay, {}));
         menu.addItem(new WatchUi.MenuItem(WatchUi.loadResource(Rez.Strings.MenuVibration), m.vibration.toString() + "%", :vibration, {}));
         menu.addItem(new WatchUi.MenuItem(WatchUi.loadResource(Rez.Strings.MenuStep), m.step.toString(), :step, {}));
         menu.addItem(new WatchUi.MenuItem(WatchUi.loadResource(Rez.Strings.MenuWater), waterLabel(m.water), :water, {}));
@@ -242,6 +243,11 @@ class MetronomeDelegate extends WatchUi.BehaviorDelegate {
 function toneLabel(index) {
     var ids = [Rez.Strings.Tone0, Rez.Strings.Tone1, Rez.Strings.Tone2, Rez.Strings.Tone3];
     return WatchUi.loadResource(ids[index]);
+}
+
+function beatDisplayLabel(mode) {
+    var ids = [Rez.Strings.BeatDots, Rez.Strings.BeatEdge, Rez.Strings.BeatBoth];
+    return WatchUi.loadResource(ids[mode]);
 }
 
 function waterLabel(on) {
@@ -270,6 +276,9 @@ class MetronomeMenuDelegate extends WatchUi.Menu2InputDelegate {
         } else if (id == :secondaryTone) {
             m.cycleSecondaryTone();
             item.setSubLabel(toneLabel(m.secondaryTone));
+        } else if (id == :beatDisplay) {
+            m.cycleBeatDisplay();
+            item.setSubLabel(beatDisplayLabel(m.beatDisplay));
         } else if (id == :vibration) {
             m.cycleVibration();
             item.setSubLabel(m.vibration.toString() + "%");

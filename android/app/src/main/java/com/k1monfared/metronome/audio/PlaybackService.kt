@@ -7,6 +7,12 @@ import android.app.PendingIntent
 import android.app.Service
 import android.content.Intent
 import android.content.pm.ServiceInfo
+import android.graphics.drawable.Icon
+import android.media.MediaMetadata
+import android.media.session.MediaSession
+import android.media.session.PlaybackState
+import android.os.Bundle
+import android.util.Log
 import android.os.Build
 import android.os.IBinder
 import android.widget.RemoteViews
@@ -33,6 +39,11 @@ import kotlinx.coroutines.launch
  * [AudioPlayer]. The notification shows the tempo and beats, has icon buttons for play and stop, sound, vibration and lights,
  * and when expanded shows the beat dots with a ring that follows the beat as well as the system allows. After Stop it stays as an ordinary
  * notification that can be swiped away, so Start is still there.
+ *
+ * On Android 11 and later it also runs a media session with its own media notification, which the system shows
+ * as a player on the lock screen and in Quick Settings: start and stop, and the sound, vibration and lights
+ * buttons. The session also takes headset and Bluetooth play and pause buttons. Both notifications are public,
+ * so the lock screen shows them in full.
  */
 class PlaybackService : Service() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
@@ -75,9 +86,20 @@ class PlaybackService : Service() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        when (intent?.action) {
+        if (!handle(intent?.action)) return START_NOT_STICKY
+        // A service started for the foreground must call startForeground soon, so do it now.
+        if (!foreground && player.playing.value) show(Shown(true, player.beat.value, player.live.value, flashStore.settings.value))
+        return START_NOT_STICKY
+    }
+
+    /**
+     * Does what a button asked, from the notification, the lock screen player or a headset, and shows the
+     * change at once instead of waiting for the flows to catch up. False when the notification was dismissed.
+     */
+    private fun handle(act: String?): Boolean {
+        when (act) {
             ACTION_STOP -> player.stop()
-            ACTION_START -> player.start(player.live.value)
+            ACTION_START -> if (!player.playing.value) player.start(player.live.value)
             ACTION_SOUND -> player.update(player.live.value.let { it.copy(phone = it.phone.with(!it.phone.beeps, it.phone.vibrates)) })
             ACTION_VIBRATE -> player.update(player.live.value.let { it.copy(phone = it.phone.with(it.phone.beeps, !it.phone.vibrates)) })
             ACTION_LIGHTS -> flashStore.update {
@@ -85,38 +107,139 @@ class PlaybackService : Service() {
                 else it.copy(lightUpDots = true, flashScreen = true, torch = TorchMode.ACCENT)
             }
             ACTION_DISMISS -> {
+                // A media notification swiped away while playing leaves the metronome playing in its own notification.
+                if (player.playing.value) return true
                 scope.cancel()
                 getSystemService(NotificationManager::class.java).cancel(ID)
+                getSystemService(NotificationManager::class.java).cancel(MEDIA_ID)
+                releaseSession()
                 stopForeground(STOP_FOREGROUND_REMOVE)
                 stopSelf()
-                return START_NOT_STICKY
+                return false
             }
         }
-        // Show the change at once instead of waiting for the flows to catch up.
-        if (intent?.action in setOf(ACTION_SOUND, ACTION_VIBRATE, ACTION_LIGHTS, ACTION_STOP, ACTION_START)) {
+        if (act in setOf(ACTION_SOUND, ACTION_VIBRATE, ACTION_LIGHTS, ACTION_STOP, ACTION_START)) {
             show(Shown(player.playing.value, if (player.playing.value) player.beat.value else -1, player.live.value, flashStore.settings.value))
         }
-        // A service started for the foreground must call startForeground soon, so do it now.
-        if (!foreground && player.playing.value) show(Shown(true, player.beat.value, player.live.value, flashStore.settings.value))
-        return START_NOT_STICKY
+        return true
     }
 
     override fun onDestroy() {
         scope.cancel()
+        releaseSession()
         super.onDestroy()
     }
+
+    private var session: MediaSession? = null
+
+    /** What the media notification shows, it is only rebuilt when this changes, never on every beat. */
+    private data class MediaShown(val playing: Boolean, val live: Preset, val lights: Boolean)
+    private var mediaShown: MediaShown? = null
+
+    private fun mediaSession(): MediaSession = session ?: MediaSession(this, "metronome").also { s ->
+        s.setCallback(object : MediaSession.Callback() {
+            override fun onPlay() { handle(ACTION_START) }
+            override fun onPause() { handle(ACTION_STOP) }
+            override fun onStop() { handle(ACTION_STOP) }
+            override fun onCustomAction(action: String, extras: Bundle?) {
+                if (action in setOf(ACTION_SOUND, ACTION_VIBRATE, ACTION_LIGHTS)) handle(action)
+            }
+        })
+        s.isActive = true
+        session = s
+    }
+
+    private fun releaseSession() {
+        session?.let { it.isActive = false; it.release() }
+        session = null
+        mediaShown = null
+    }
+
+    /**
+     * The lock screen player. Android 13 and later draw it from the session's state and custom actions,
+     * Android 11 and 12 from the notification's actions, so both are given.
+     */
+    private fun showMedia(now: Shown) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return
+        val key = MediaShown(now.playing, now.live, now.lights.anyLight)
+        if (key == mediaShown) return
+        mediaShown = key
+        val p = now.live
+        val s = mediaSession()
+        val subtitle = "${beatsText(p.beats)}, ${if (now.playing) "playing" else "stopped"}"
+        s.setMetadata(
+            MediaMetadata.Builder()
+                .putString(MediaMetadata.METADATA_KEY_TITLE, "${p.bpm} BPM")
+                .putString(MediaMetadata.METADATA_KEY_ARTIST, subtitle)
+                .build(),
+        )
+        val sound = Toggle(ACTION_SOUND, R.string.sound, p.phone.beeps, R.drawable.ic_sound, R.drawable.ic_sound_off)
+        val vibrate = Toggle(ACTION_VIBRATE, R.string.vibration, p.phone.vibrates, R.drawable.ic_vibrate, R.drawable.ic_vibrate_off)
+        val lights = Toggle(ACTION_LIGHTS, R.string.lights, now.lights.anyLight, R.drawable.ic_light, R.drawable.ic_light_off)
+        val toggles = listOf(sound, vibrate, lights)
+        s.setPlaybackState(
+            PlaybackState.Builder()
+                .setActions(PlaybackState.ACTION_PLAY or PlaybackState.ACTION_PAUSE or PlaybackState.ACTION_PLAY_PAUSE or PlaybackState.ACTION_STOP)
+                .setState(
+                    if (now.playing) PlaybackState.STATE_PLAYING else PlaybackState.STATE_PAUSED,
+                    PlaybackState.PLAYBACK_POSITION_UNKNOWN,
+                    if (now.playing) 1f else 0f,
+                )
+                .also { b -> toggles.forEach { b.addCustomAction(it.customAction()) } }
+                .build(),
+        )
+        val open = PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
+        val play = Notification.Action.Builder(
+            Icon.createWithResource(this, if (now.playing) R.drawable.ic_stop else R.drawable.ic_play),
+            getString(if (now.playing) R.string.stop else R.string.start),
+            action(if (now.playing) ACTION_STOP else ACTION_START, 11),
+        ).build()
+        val n = Notification.Builder(this, CHANNEL)
+            .setSmallIcon(R.drawable.ic_launcher_foreground)
+            .setContentTitle("${p.bpm} BPM")
+            .setContentText(subtitle)
+            .setContentIntent(open)
+            .setDeleteIntent(action(ACTION_DISMISS, 10))
+            .setVisibility(Notification.VISIBILITY_PUBLIC)
+            .setOngoing(now.playing)
+            .setLocalOnly(true)
+            .setOnlyAlertOnce(true)
+            .setShowWhen(false)
+            .addAction(play)
+            .also { b -> toggles.forEachIndexed { i, t -> b.addAction(t.notificationAction(12 + i)) } }
+            .setStyle(Notification.MediaStyle().setMediaSession(s.sessionToken).setShowActionsInCompactView(0, 1, 2))
+            .build()
+        getSystemService(NotificationManager::class.java).notify(MEDIA_ID, n)
+    }
+
+    /** A sound, vibration or lights button for the lock screen player. The label says what it is, the icon whether it is on. */
+    private inner class Toggle(val act: String, val label: Int, val on: Boolean, val onIcon: Int, val offIcon: Int) {
+        val text: String get() = getString(label) + if (on) " on" else " off"
+        fun customAction(): PlaybackState.CustomAction =
+            PlaybackState.CustomAction.Builder(act, text, if (on) onIcon else offIcon).build()
+        fun notificationAction(code: Int): Notification.Action =
+            Notification.Action.Builder(Icon.createWithResource(this@PlaybackService, if (on) onIcon else offIcon), text, action(act, code)).build()
+    }
+
+    private fun beatsText(beats: Int) = "$beats ${if (beats == 1) "beat" else "beats"}"
 
     private fun show(now: Shown) {
         val n = build(now)
         val manager = getSystemService(NotificationManager::class.java)
         if (now.playing) {
             if (!foreground) {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                    startForeground(ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK)
-                } else {
-                    startForeground(ID, n)
+                try {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                        startForeground(ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK)
+                    } else {
+                        startForeground(ID, n)
+                    }
+                    foreground = true
+                } catch (e: Exception) {
+                    // Android 12 and later can refuse when started from the background, keep the notification anyway.
+                    Log.w("metronome", "could not go to the foreground", e)
+                    manager.notify(ID, n)
                 }
-                foreground = true
             } else {
                 manager.notify(ID, n)
             }
@@ -128,6 +251,7 @@ class PlaybackService : Service() {
             }
             manager.notify(ID, n)
         }
+        showMedia(now)
     }
 
     /** Both views have the same round icon buttons. The icons are tinted: teal when on, grey when off. */
@@ -191,6 +315,8 @@ class PlaybackService : Service() {
             .setLocalOnly(true)
             .setOnlyAlertOnce(true)
             .setSilent(true)
+            // Shown in full on the lock screen, it holds nothing private.
+            .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .build()
     }
 
@@ -202,6 +328,7 @@ class PlaybackService : Service() {
     private companion object {
         const val CHANNEL = "playing"
         const val ID = 1
+        const val MEDIA_ID = 2
         const val MIN_GAP_MS = 120L
         const val SETTLE_MS = 900L
         const val ON = 0xFF139E80.toInt()
