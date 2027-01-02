@@ -1,0 +1,23 @@
+- The watch app
+    - A metronome on your wrist
+        - The watch app is a complete metronome. It runs on 134 Garmin models in the fēnix, epix, Forerunner, Instinct, Venu, vívoactive, MARQ, Enduro, Descent, Approach and D2 families, with or without a touch screen. It needs no phone.
+        - ![Eight beats in a bar](../images/screen-dots.png) ![Running, with a ring on the beat](../images/screen-running.png) ![Fourteen beats in two rows](../images/screen-two-rows.png)
+    - On a touch screen
+        - Tap anywhere, or press START, to start and stop.
+        - Drag down to raise the tempo and up to lower it, from 2 to 500 BPM. A flick keeps coasting and slows to a stop, like a weighted dial. UP and DOWN change the tempo by the tempo step.
+        - Tap the left or right half of the beat count for one beat fewer or more, from 1 to 16.
+        - Tap a dot to cycle it between primary (filled), secondary (half filled) and off (outline). A ring marks the beat that just played.
+        - Tap the menu icon, hold UP or press the menu button to open Settings. BACK leaves the app, which stops the beat.
+    - With buttons only
+        - UP and DOWN move a focus box between the beats, the tempo, the settings icon, the dots and Start. START enters the focused item, then UP and DOWN change it. BACK steps out.
+        - While it runs, UP and DOWN change the tempo and START stops it. Hold UP or DOWN to step the tempo by 10.
+    - Watch settings
+        - Feedback: Beep, Vibrate, Both, or Silent, where only the circles move.
+        - Primary beep and Secondary beep: the watch's own tones, Beep, Start, Stop and Interval.
+        - Vibration strength: 25, 50, 75 or 100 percent. Secondary beats vibrate at half strength.
+        - Tempo step: 1, 2, 5, 10 or 20 BPM for each press of UP or DOWN.
+        - Water mode: the screen ignores touches, so water drops do not count as taps, and the buttons do everything.
+        - Tap a setting to step through its values. The tempo, beats, each beat count's pattern and all settings are saved on the watch.
+    - Good to know
+        - The beeps follow the watch's volume, and need the watch's Sounds setting to be on.
+        - A Connect IQ app cannot tick in the background, so leaving the app stops the beat.

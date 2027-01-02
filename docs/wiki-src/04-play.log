@@ -1,0 +1,11 @@
+- Play, and land on the beat
+    - Start and stop
+        - Tap the play button in the bar at the bottom to start, and tap it again to stop.
+        - With the watch add-on there are three play buttons: Phone, Watch, and Phone and watch. A button that is playing is its own stop button.
+    - Keep playing
+        - The phone keeps playing when you leave the app or turn the screen off. The notification shows the pattern, with play and stop buttons.
+        - To keep the screen on while you practice, see Screen in [Settings](settings.html).
+    - Land on the beat
+        - Starting with another song already playing? While the phone plays, Land on the beat appears under the feedback.
+        - Its four buttons, -20 ms, -5 ms, +5 ms and +20 ms, move every following click earlier or later. Tap until the clicks fall on the song's beat. Later holds the next click back, and earlier brings it forward.
+        - This works on the phone only.

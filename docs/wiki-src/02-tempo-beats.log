@@ -1,0 +1,12 @@
+- Tempo and beats
+    - Set the tempo
+        - The tempo goes from 2 to 500 BPM. Drag the slider, or use the buttons under it to step by 1, 5 or 10.
+        - Tap the big number to type an exact tempo.
+    - Beats in a bar
+        - Use the minus and plus buttons beside the count to have from 1 to 16 beats in a bar.
+        - Up to eight beats sit in one row. From nine on they wrap into two rows.
+    - Shape each beat
+        - Every beat is a circle. Tap a circle to change it: filled is an accent, half filled is a normal beat, and empty is silent.
+        - A silent beat still counts, so the bar keeps its shape. While it plays, a ring follows the beat.
+    - Odd meters
+        - Accents let you group a bar any way you like. For 7/8 as 3+2+2, set seven beats and make the first, fourth and sixth accents.

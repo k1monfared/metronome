@@ -25,7 +25,7 @@ jobs:
           name: debug-apks
           path: |
             android/app/build/outputs/apk/debug/metronome-debug.apk
-            android/addon/build/outputs/apk/debug/addon-debug.apk
+            android/addon/build/outputs/apk/debug/metronome-watch-addon-debug.apk
   page:
     runs-on: ubuntu-latest
     steps:
