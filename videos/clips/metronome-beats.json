@@ -1,0 +1,88 @@
+{
+  "id": "metronome-beats",
+  "app": "metronome",
+  "title": "Beats per bar",
+  "summary": "Tap a circle to make it an accent, a normal beat or a silent one. Plus and minus set how many beats a bar has, up to 16, so odd meters like 7/8 are easy.",
+  "source": "videos/sources/metronome-beats/metronome-beats.mp4",
+  "taps": "videos/sources/metronome-beats/taps.json",
+  "beats": [
+    {
+      "at": 0.0,
+      "say": "Each beat of the bar is a circle. Tap one to change it.",
+      "caption": {
+        "text": "Tap a beat",
+        "near": [
+          477,
+          1168
+        ],
+        "place": "above"
+      },
+      "hold_at": 1.6
+    },
+    {
+      "at": 1.6,
+      "say": "Half full is a normal beat, empty is silent, and full is the accent. Each tap goes on to the next.",
+      "caption": {
+        "text": "Normal, silent, accent",
+        "near": [
+          477,
+          1168
+        ],
+        "place": "above"
+      }
+    },
+    {
+      "at": 5.5,
+      "say": "Plus adds beats. From nine on, the circles sit in two rows, up to sixteen.",
+      "caption": {
+        "text": "Add beats",
+        "near": [
+          962,
+          1029
+        ],
+        "place": "above"
+      }
+    },
+    {
+      "at": 10.0,
+      "say": "Minus takes them away. Let's go down to seven.",
+      "caption": {
+        "text": "Remove beats",
+        "near": [
+          118,
+          1029
+        ],
+        "place": "above"
+      }
+    },
+    {
+      "at": 12.4,
+      "say": "Now make beats two, three, five and seven silent.",
+      "caption": {
+        "text": "Silent: 2, 3, 5 and 7",
+        "near": [
+          600,
+          1168
+        ],
+        "place": "above"
+      }
+    },
+    {
+      "at": 16.9,
+      "say": "Play it, and you hear seven eight, grouped as three, two, two. The beat falls on one, four and six.",
+      "caption": {
+        "text": "7/8 as 3 + 2 + 2",
+        "near": [
+          540,
+          1168
+        ],
+        "place": "above",
+        "delay": 0.5
+      }
+    },
+    {
+      "at": 25.9,
+      "say": "Tap stop to end."
+    }
+  ]
+}

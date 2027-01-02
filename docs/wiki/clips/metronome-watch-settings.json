@@ -1,0 +1,44 @@
+{
+  "id": "metronome-watch-settings",
+  "title": "Watch settings",
+  "summary": "The watch app's own settings: how you get the beat, the two beep tones, vibration strength, how much one press changes the tempo, and Water mode.",
+  "voice": "af_bella",
+  "speed": 0.95,
+  "duration": 37.918,
+  "size": [
+    720,
+    928
+  ],
+  "narration": [
+    {
+      "from": 0.25,
+      "to": 4.551,
+      "text": "The watch app has its own settings. Tap the menu icon to open them."
+    },
+    {
+      "from": 5.251,
+      "to": 12.082,
+      "text": "Feedback picks how you get the beat. Each tap goes on to the next: beep, vibration, both, or silent."
+    },
+    {
+      "from": 12.782,
+      "to": 21.406,
+      "text": "Slide up for the next row. Primary beep is the tone of the accent, and secondary beep the tone of the other beats. Tap to try another."
+    },
+    {
+      "from": 22.106,
+      "to": 24.999,
+      "text": "Vibration strength sets how hard it buzzes."
+    },
+    {
+      "from": 27.406,
+      "to": 31.795,
+      "text": "Tempo step is how much one press of up or down changes the tempo."
+    },
+    {
+      "from": 32.706,
+      "to": 37.468,
+      "text": "And water mode turns the touch screen off, so drops of water can't press anything."
+    }
+  ]
+}

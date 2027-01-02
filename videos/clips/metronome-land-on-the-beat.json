@@ -1,0 +1,76 @@
+{
+  "id": "metronome-land-on-the-beat",
+  "app": "metronome",
+  "title": "Land on the beat",
+  "summary": "While it plays, nudge the clicks a few milliseconds earlier or later until they fall on the beat of the song you play along with. The tempo stays the same.",
+  "source": "videos/sources/metronome-land-on-the-beat/metronome-land-on-the-beat.mp4",
+  "taps": "videos/sources/metronome-land-on-the-beat/taps.json",
+  "beats": [
+    {
+      "at": 0.0,
+      "say": "Playing along with a song? Start the metronome, and scroll down while it plays.",
+      "caption": {
+        "text": "Play",
+        "near": [
+          540,
+          2037
+        ],
+        "place": "above"
+      },
+      "hold_at": 1.6
+    },
+    {
+      "at": 3.3,
+      "say": "Land on the beat shows up only while it plays. It moves the clicks a little, without changing the tempo.",
+      "caption": {
+        "text": "Land on the beat",
+        "near": [
+          300,
+          1590
+        ],
+        "place": "above",
+        "delay": 0.7
+      }
+    },
+    {
+      "at": 5.7,
+      "say": "Each tap on minus twenty moves the clicks twenty milliseconds earlier.",
+      "caption": {
+        "text": "20 ms earlier",
+        "near": [
+          162,
+          1853
+        ],
+        "place": "above"
+      }
+    },
+    {
+      "at": 10.5,
+      "say": "Minus five takes smaller steps, for fine tuning.",
+      "caption": {
+        "text": "5 ms earlier",
+        "near": [
+          414,
+          1853
+        ],
+        "place": "above"
+      }
+    },
+    {
+      "at": 13.9,
+      "say": "Plus five and plus twenty move them later. Tap until the clicks fall right on the song's beat. Only the sound moves, so the screen stays the same.",
+      "caption": {
+        "text": "Later: 5 or 20 ms",
+        "near": [
+          792,
+          1853
+        ],
+        "place": "above"
+      }
+    },
+    {
+      "at": 20.5,
+      "say": "When you stop, the buttons go away."
+    }
+  ]
+}

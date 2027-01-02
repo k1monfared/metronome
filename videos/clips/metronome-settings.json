@@ -1,0 +1,124 @@
+{
+  "id": "metronome-settings",
+  "app": "metronome",
+  "title": "Settings",
+  "summary": "How the phone vibrates, keeping the screen on, the colors of the lights, a backup of your settings, and the two downloads a Garmin watch needs.",
+  "source": "videos/sources/metronome-settings/metronome-settings.mp4",
+  "taps": "videos/sources/metronome-settings/taps.json",
+  "cuts": [
+    [
+      0.3,
+      3.3
+    ],
+    [
+      23.5,
+      26.5
+    ]
+  ],
+  "beats": [
+    {
+      "at": 0.0,
+      "say": "Open the settings tab.",
+      "caption": {
+        "text": "Settings",
+        "near": [
+          900,
+          191
+        ],
+        "place": "below"
+      },
+      "hold_at": 3.7
+    },
+    {
+      "at": 6.3,
+      "say": "Can't feel the vibration? Phones differ in which method they let through, so try another, then tap test vibration.",
+      "caption": {
+        "text": "How it vibrates",
+        "near": [
+          540,
+          917
+        ],
+        "place": "above"
+      },
+      "hold_at": 8.2
+    },
+    {
+      "at": 9.8,
+      "say": "Vibration help lists what to check on the phone itself.",
+      "caption": {
+        "text": "Vibration help",
+        "near": [
+          540,
+          300
+        ],
+        "place": "above",
+        "delay": 0.3
+      }
+    },
+    {
+      "at": 15.6,
+      "say": "Keep the screen on, always or only while it plays. And it can be dimmed while it's on.",
+      "caption": {
+        "text": "Keep the screen on",
+        "near": [
+          871,
+          744
+        ],
+        "place": "above",
+        "delay": 1.0
+      }
+    },
+    {
+      "at": 21.3,
+      "say": "Under lights, pick a color for the accent, one for the other beats, and how long the screen flash lasts.",
+      "caption": {
+        "text": "Colors of the lights",
+        "near": [
+          540,
+          476
+        ],
+        "place": "above",
+        "delay": 1.2
+      }
+    },
+    {
+      "at": 31.9,
+      "say": "Backup saves these settings to a file, and loads them again.",
+      "caption": {
+        "text": "Backup",
+        "near": [
+          380,
+          625
+        ],
+        "place": "above",
+        "delay": 1.0
+      }
+    },
+    {
+      "at": 34.7,
+      "say": "Garmin watch has the two free downloads a watch needs: the add-on for this phone, and the watch app.",
+      "caption": {
+        "text": "Garmin watch",
+        "near": [
+          300,
+          600
+        ],
+        "place": "above",
+        "delay": 1.0
+      }
+    },
+    {
+      "at": 39.2,
+      "say": "The watch app is one file for each watch model, so search for yours and download that one.",
+      "caption": {
+        "text": "Download for your watch",
+        "near": [
+          540,
+          835
+        ],
+        "place": "below",
+        "delay": 3.6
+      }
+    }
+  ]
+}

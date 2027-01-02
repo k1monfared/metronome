@@ -1,0 +1,16 @@
+- Getting started
+    - What Metronome is
+        - Metronome is a free metronome for your Android phone and for most Garmin watches. Set the tempo, shape every beat of the bar, and feel the beat by sound, vibration, light or the screen. It has no ads, no tracking and no internet access.
+    - The three parts
+        - The phone app, a full metronome on its own.
+        - The watch app, a full metronome on the wrist for 134 Garmin models. It needs no phone.
+        - The watch add-on, a small second phone app that lets the phone send presets to the watch and start it. It is only needed if you want the two to work together.
+    - Install the phone app
+        - Download `metronome-release.apk` from the [latest release](https://github.com/k1monfared/metronome/releases/latest) and open it on your phone. Android may ask you to allow installs from your browser or file manager. It needs Android 8.0 or newer.
+    - Install the watch app
+        - The easiest way is the [Connect IQ Store](https://apps.garmin.com/en-US/apps/3e460f22-c5ab-4cb2-81f8-16b6017d7978).
+        - To install it by hand instead, download the `.prg` file for your model from the [project page](../index.html#download), connect the watch to a computer over USB, and copy the file into `GARMIN/Apps/` on the watch.
+    - Find your way around the phone app
+        - The phone app has three tabs: Metronome, Presets and Settings. Swipe sideways or tap a tab to move between them. With the watch add-on installed, a fourth tab, Watch, appears.
+        - The Metronome tab holds the tempo, the beats of the bar and how the phone gives the beat. The bar at the bottom starts and stops it, sends it to the watch and saves it as a preset.
+        - ![The Metronome tab](../images/phone-metronome.png)

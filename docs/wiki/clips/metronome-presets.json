@@ -1,0 +1,64 @@
+{
+  "id": "metronome-presets",
+  "title": "Presets",
+  "summary": "Save a tempo and its beats under a name, load it again, share it, rename or delete it, and move all your presets in one file.",
+  "voice": "af_bella",
+  "speed": 0.95,
+  "duration": 55.999,
+  "size": [
+    720,
+    1600
+  ],
+  "narration": [
+    {
+      "from": 0.25,
+      "to": 4.78,
+      "text": "Presets keep a tempo and its beats under a name. Tap save, at the bottom."
+    },
+    {
+      "from": 5.481,
+      "to": 7.806,
+      "text": "Give it a name, like warm up, and save it."
+    },
+    {
+      "from": 13.28,
+      "to": 16.694,
+      "text": "The presets tab lists them all, with their tempo and beats."
+    },
+    {
+      "from": 17.394,
+      "to": 23.229,
+      "text": "The menu beside each one has the rest. Load into editor puts it back on the metronome tab."
+    },
+    {
+      "from": 23.929,
+      "to": 25.765,
+      "text": "Share sends one preset to a friend."
+    },
+    {
+      "from": 27.829,
+      "to": 30.366,
+      "text": "Rename gives it a new name. Here, blues."
+    },
+    {
+      "from": 39.729,
+      "to": 42.354,
+      "text": "Delete asks first, because it can't be undone."
+    },
+    {
+      "from": 45.929,
+      "to": 49.546,
+      "text": "Export, at the top, saves all your presets in one file."
+    },
+    {
+      "from": 50.246,
+      "to": 53.203,
+      "text": "Import reads them back, on this phone or a new one."
+    },
+    {
+      "from": 53.903,
+      "to": 55.549,
+      "text": "And share sends them all at once."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+- Phone and watch together
+    - The watch add-on
+        - ![Phone and watch together, narrated: send, play on either or both, and follow the phone](clips/metronome-together.mp4)
+        - The link to a Garmin watch needs a code library from Garmin that is not free software. So it lives in a small second app, the watch add-on, and the phone app itself stays fully free.
+        - Until the add-on is installed, the phone app shows no watch features at all.
+    - Set it up
+        - Download the add-on APK from the [releases page](https://github.com/k1monfared/metronome/releases), next to the phone app, or tap Get the add-on in Settings. Install it. It has no screen of its own; its icon opens Metronome.
+        - You also need the Garmin Connect app on the phone, your watch paired, and the watch app on the watch.
+        - Come back to Metronome and the Watch tab appears.
+    - The Watch tab
+        - Watches lists your paired watches and whether each is connected and running. With more than one, tick the ones to send to, or tap All watches.
+        - Watch follows the phone sends every change to the watch by itself, so the phone becomes a remote control. Turn it off to send by hand with Send.
+        - Sound on the watch can differ from the phone's. The watch plays its own tones, so they cannot be heard on the phone.
+        - Watch buttons sets the tempo step of the watch's UP and DOWN buttons.
+        - The watch uses the tempo and beats from the Metronome tab.
+    - Play on both
+        - Use the Watch, or Phone and watch, play buttons in the bottom bar. Send, in the bar or beside a preset, sends it to the watch.
+        - Phone and watch are started one after the other over Bluetooth, so they are close but not beat synchronised. Land on the beat can line the phone up.
+    - Limits
+        - So far the link has been tried with the Connect IQ simulator and an Android emulator, not yet with a real watch.
+        - Some watches ask you to confirm when the phone opens the watch app. The phone can show "running" for a short while after the app was closed on the watch.

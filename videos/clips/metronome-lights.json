@@ -1,0 +1,75 @@
+{
+  "id": "metronome-lights",
+  "app": "metronome",
+  "title": "See the beat",
+  "summary": "Circles light up with each beat, the whole screen can flash, and the camera light can blink on every beat or on the accent only.",
+  "source": "videos/sources/metronome-lights/metronome-lights.mp4",
+  "taps": "videos/sources/metronome-lights/taps.json",
+  "beats": [
+    {
+      "at": 0.0,
+      "say": "Metronome can show the beat as well as play it. Start it playing.",
+      "caption": {
+        "text": "Play",
+        "near": [
+          540,
+          2037
+        ],
+        "place": "above"
+      },
+      "hold_at": 1.6
+    },
+    {
+      "at": 4.0,
+      "say": "Turn on circles, and the circles light up with each beat.",
+      "caption": {
+        "text": "Circles",
+        "near": [
+          542,
+          1480
+        ],
+        "place": "above"
+      }
+    },
+    {
+      "at": 8.0,
+      "say": "Screen flashes the whole screen too, so you can see the beat from across the room.",
+      "caption": {
+        "text": "Screen",
+        "near": [
+          741,
+          1480
+        ],
+        "place": "above"
+      }
+    },
+    {
+      "at": 12.1,
+      "say": "Light blinks the camera light. One tap, and it blinks on every beat.",
+      "caption": {
+        "text": "Light: every beat",
+        "near": [
+          940,
+          1480
+        ],
+        "place": "above"
+      }
+    },
+    {
+      "at": 15.1,
+      "say": "Tap again for the accent only. A third tap turns it off.",
+      "caption": {
+        "text": "Light: accent only",
+        "near": [
+          940,
+          1480
+        ],
+        "place": "above"
+      }
+    },
+    {
+      "at": 19.9,
+      "say": "Tap screen again to stop the flashing."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{"width":1080,"height":2400,"events":[
+{"t":3.76,"x":540,"y":2037,"what":"tap play"},
+{"t":5.42,"x":273,"y":619,"what":"drag the slider right, start"},
+{"t":6.19,"x":450,"y":619,"what":"drag the slider right, end"},
+{"t":8.18,"x":450,"y":619,"what":"drag the slider left, start"},
+{"t":8.69,"x":309,"y":619,"what":"drag the slider left, end"},
+{"t":10.19,"x":960,"y":766,"what":"tap +10"},
+{"t":11.42,"x":792,"y":766,"what":"tap +5"},
+{"t":12.67,"x":624,"y":766,"what":"tap +1"},
+{"t":13.91,"x":456,"y":766,"what":"tap -1"},
+{"t":15.15,"x":288,"y":766,"what":"tap -5"},
+{"t":16.39,"x":120,"y":766,"what":"tap -10"},
+{"t":18.13,"x":480,"y":447,"what":"tap the number"},
+{"t":20.57,"x":857,"y":1177,"what":"tap the text field"},
+{"t":25.42,"x":821,"y":1044,"what":"tap Set"},
+{"t":28.44,"x":540,"y":2037,"what":"tap stop"}
+]}

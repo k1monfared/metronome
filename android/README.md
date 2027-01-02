@@ -62,8 +62,8 @@ You need a JDK 21 (with `javac`) and the Android SDK. From this folder:
 ```bash
 ./gradlew testDebugUnitTest :link:testDebugUnitTest :addon:testDebugUnitTest   # unit tests
 ./gradlew assembleDebug :addon:assembleDebug   # the phone app and the add-on
-adb install -r app/build/outputs/apk/debug/app-debug.apk
-adb install -r addon/build/outputs/apk/debug/addon-debug.apk
+adb install -r app/build/outputs/apk/debug/metronome-debug.apk
+adb install -r addon/build/outputs/apk/debug/metronome-watch-addon-debug.apk
 ```
 
 The same commands run on GitHub for every push (`.github/workflows/build.yml`), which also checks that the phone app holds no Garmin code.

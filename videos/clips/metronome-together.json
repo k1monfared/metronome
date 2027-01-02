@@ -1,0 +1,99 @@
+{
+  "id": "metronome-together",
+  "app": "metronome",
+  "title": "Phone and watch together",
+  "summary": "With the watch add-on, send a tempo to the watch, start the phone, the watch or both, and let the watch follow every change on the phone.",
+  "source": "videos/sources/metronome-together/metronome-together.mp4",
+  "taps": "videos/sources/metronome-together/taps.json",
+  "width": 1080,
+  "ui": 0.9,
+  "beats": [
+    {
+      "at": 0.0,
+      "say": "With the watch add-on, the phone and the watch work together. Set a tempo on the phone, here one twenty.",
+      "caption": {
+        "text": "120 on the phone",
+        "near": [
+          540,
+          447
+        ],
+        "place": "below",
+        "delay": 2.9
+      }
+    },
+    {
+      "at": 4.4,
+      "say": "Tap send, and the watch changes to one twenty too.",
+      "caption": {
+        "text": "Sent to the watch",
+        "near": [
+          1510,
+          760
+        ],
+        "place": "above",
+        "delay": 0.5
+      }
+    },
+    {
+      "at": 6.3,
+      "say": "The middle button starts the watch from the phone, and stops it again.",
+      "caption": {
+        "text": "Watch only",
+        "near": [
+          539,
+          2037
+        ],
+        "place": "above"
+      }
+    },
+    {
+      "at": 12.1,
+      "say": "The left button plays on the phone only.",
+      "caption": {
+        "text": "Phone only",
+        "near": [
+          199,
+          2037
+        ],
+        "place": "above"
+      }
+    },
+    {
+      "at": 16.9,
+      "say": "And the right one plays on both at once.",
+      "caption": {
+        "text": "Phone and watch",
+        "near": [
+          880,
+          2037
+        ],
+        "place": "above"
+      }
+    },
+    {
+      "at": 23.7,
+      "say": "The watch tab shows the connected watch. Switch on watch follows the phone.",
+      "caption": {
+        "text": "Watch follows the phone",
+        "near": [
+          965,
+          532
+        ],
+        "place": "below"
+      }
+    },
+    {
+      "at": 28.5,
+      "say": "Now every change goes to the watch by itself: the tempo, and the beats.",
+      "caption": {
+        "text": "The watch follows",
+        "near": [
+          1510,
+          760
+        ],
+        "place": "above",
+        "delay": 2.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "id": "metronome-watch-settings",
+  "app": "metronome",
+  "title": "Watch settings",
+  "summary": "The watch app's own settings: how you get the beat, the two beep tones, vibration strength, how much one press changes the tempo, and Water mode.",
+  "source": "videos/sources/metronome-watch-settings/metronome-watch-settings.mp4",
+  "taps": "videos/sources/metronome-watch-settings/taps.json",
+  "beats": [
+    {
+      "at": 0.0,
+      "say": "The watch app has its own settings. Tap the menu icon to open them.",
+      "caption": {
+        "text": "Settings",
+        "near": [
+          171,
+          448
+        ],
+        "place": "below"
+      },
+      "hold_at": 1.8
+    },
+    {
+      "at": 3.6,
+      "say": "Feedback picks how you get the beat. Each tap goes on to the next: beep, vibration, both, or silent.",
+      "caption": {
+        "text": "Feedback",
+        "near": [
+          360,
+          405
+        ],
+        "place": "above"
+      }
+    },
+    {
+      "at": 9.0,
+      "say": "Slide up for the next row. Primary beep is the tone of the accent, and secondary beep the tone of the other beats. Tap to try another.",
+      "caption": {
+        "text": "Beep tones",
+        "near": [
+          360,
+          405
+        ],
+        "place": "above"
+      }
+    },
+    {
+      "at": 18.3,
+      "say": "Vibration strength sets how hard it buzzes.",
+      "caption": {
+        "text": "Vibration strength",
+        "near": [
+          360,
+          405
+        ],
+        "place": "above"
+      }
+    },
+    {
+      "at": 23.6,
+      "say": "Tempo step is how much one press of up or down changes the tempo.",
+      "caption": {
+        "text": "Tempo step",
+        "near": [
+          360,
+          405
+        ],
+        "place": "above"
+      }
+    },
+    {
+      "at": 28.9,
+      "say": "And water mode turns the touch screen off, so drops of water can't press anything.",
+      "caption": {
+        "text": "Water mode",
+        "near": [
+          360,
+          405
+        ],
+        "place": "above"
+      }
+    }
+  ]
+}
