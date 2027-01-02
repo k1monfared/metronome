@@ -1,0 +1,18 @@
+{"width":1080,"height":2400,"events":[
+{"t":1.76,"x":477,"y":1168,"what":"tap the second circle"},
+{"t":2.9,"x":477,"y":1168,"what":"tap it again"},
+{"t":4.13,"x":477,"y":1168,"what":"tap it a third time"},
+{"t":5.66,"x":962,"y":1029,"what":"tap plus"},
+{"t":6.3,"x":962,"y":1029,"what":"tap plus"},
+{"t":7.04,"x":962,"y":1029,"what":"tap plus"},
+{"t":7.79,"x":962,"y":1029,"what":"tap plus"},
+{"t":8.53,"x":962,"y":1029,"what":"tap plus"},
+{"t":10.18,"x":118,"y":1029,"what":"tap minus"},
+{"t":11.0,"x":118,"y":1029,"what":"tap minus"},
+{"t":12.62,"x":295,"y":1168,"what":"tap circle 2"},
+{"t":13.55,"x":416,"y":1168,"what":"tap circle 3"},
+{"t":14.49,"x":658,"y":1168,"what":"tap circle 5"},
+{"t":15.41,"x":903,"y":1168,"what":"tap circle 7"},
+{"t":17.14,"x":540,"y":2037,"what":"tap play"},
+{"t":26.11,"x":540,"y":2037,"what":"tap stop"}
+]}
