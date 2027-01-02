@@ -1,0 +1,84 @@
+{
+  "id": "metronome-sound-vibrate",
+  "app": "metronome",
+  "title": "Sound and vibration",
+  "summary": "Pick a click for the accent and one for the other beats, switch vibration on and set its strength, or turn sound off to feel the beat only.",
+  "source": "videos/sources/metronome-sound-vibrate/metronome-sound-vibrate.mp4",
+  "taps": "videos/sources/metronome-sound-vibrate/taps.json",
+  "beats": [
+    {
+      "at": 0.0,
+      "say": "Under feedback on this phone, you choose how you get the beat. Sound is on to start with.",
+      "caption": {
+        "text": "Sound",
+        "near": [
+          143,
+          1480
+        ],
+        "place": "above"
+      },
+      "hold_at": 5.6
+    },
+    {
+      "at": 5.6,
+      "say": "Tap the accent sound to pick a click for the first beat. You hear it once as the list closes.",
+      "caption": {
+        "text": "Accent sound",
+        "near": [
+          912,
+          1738
+        ],
+        "place": "below"
+      }
+    },
+    {
+      "at": 9.3,
+      "say": "And the same for the normal beats.",
+      "caption": {
+        "text": "Normal sound",
+        "near": [
+          879,
+          1885
+        ],
+        "place": "below"
+      }
+    },
+    {
+      "at": 13.0,
+      "say": "Switch vibrate on, and a row appears for its strength.",
+      "caption": {
+        "text": "Vibrate",
+        "near": [
+          343,
+          1480
+        ],
+        "place": "above"
+      }
+    },
+    {
+      "at": 17.3,
+      "say": "Pick how strong it is, from twenty-five to one hundred percent.",
+      "caption": {
+        "text": "Vibration strength",
+        "near": [
+          540,
+          1832
+        ],
+        "place": "above"
+      }
+    },
+    {
+      "at": 22.8,
+      "say": "Turn sound off and play. Now the phone only vibrates, which is handy when you need quiet.",
+      "caption": {
+        "text": "Vibration only",
+        "near": [
+          540,
+          2037
+        ],
+        "place": "above",
+        "delay": 1.6
+      }
+    }
+  ]
+}

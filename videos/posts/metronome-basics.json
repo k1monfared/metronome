@@ -1,0 +1,7 @@
+{
+  "id": "metronome-basics",
+  "clips": ["metronome-tempo", "metronome-beats", "metronome-lights"],
+  "music": "videos/music/holiznacc0-spring-at-last.mp3",
+  "music_start": 0,
+  "music_level": -20
+}

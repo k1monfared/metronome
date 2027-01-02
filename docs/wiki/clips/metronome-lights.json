@@ -1,0 +1,44 @@
+{
+  "id": "metronome-lights",
+  "title": "See the beat",
+  "summary": "Circles light up with each beat, the whole screen can flash, and the camera light can blink on every beat or on the accent only.",
+  "voice": "af_bella",
+  "speed": 0.95,
+  "duration": 29.949,
+  "size": [
+    720,
+    1600
+  ],
+  "narration": [
+    {
+      "from": 0.25,
+      "to": 3.989,
+      "text": "Metronome can show the beat as well as play it. Start it playing."
+    },
+    {
+      "from": 4.689,
+      "to": 8.053,
+      "text": "Turn on circles, and the circles light up with each beat."
+    },
+    {
+      "from": 8.753,
+      "to": 13.307,
+      "text": "Screen flashes the whole screen too, so you can see the beat from across the room."
+    },
+    {
+      "from": 14.007,
+      "to": 18.232,
+      "text": "Light blinks the camera light. One tap, and it blinks on every beat."
+    },
+    {
+      "from": 18.932,
+      "to": 22.582,
+      "text": "Tap again for the accent only. A third tap turns it off."
+    },
+    {
+      "from": 23.732,
+      "to": 25.737,
+      "text": "Tap screen again to stop the flashing."
+    }
+  ]
+}

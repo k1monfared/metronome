@@ -1,8 +1,10 @@
 - Tempo and beats
     - Set the tempo
+        - ![Setting the tempo, narrated: the slider, the step buttons and an exact number](clips/metronome-tempo.mp4)
         - The tempo goes from 2 to 500 BPM. Drag the slider, or use the buttons under it to step by 1, 5 or 10.
         - Tap the big number to type an exact tempo.
     - Beats in a bar
+        - ![Beats per bar, narrated: accent, normal and silent beats, and 7/8 as 3 + 2 + 2](clips/metronome-beats.mp4)
         - Use the minus and plus buttons beside the count to have from 1 to 16 beats in a bar.
         - Up to eight beats sit in one row. From nine on they wrap into two rows.
     - Shape each beat

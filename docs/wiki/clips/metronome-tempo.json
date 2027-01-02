@@ -1,0 +1,54 @@
+{
+  "id": "metronome-tempo",
+  "title": "Set the tempo",
+  "summary": "Drag the slider for big changes, use the buttons for steps of 10, 5 or 1, or tap the number to type an exact tempo.",
+  "voice": "af_bella",
+  "speed": 0.95,
+  "duration": 34.781,
+  "size": [
+    720,
+    1600
+  ],
+  "narration": [
+    {
+      "from": 0.25,
+      "to": 3.344,
+      "text": "Here's how to set the tempo. Tap play to start the clicks."
+    },
+    {
+      "from": 5.45,
+      "to": 9.01,
+      "text": "Drag the slider to make big changes, up, and back down."
+    },
+    {
+      "from": 10.25,
+      "to": 15.18,
+      "text": "The buttons change it in smaller steps: plus ten, plus five, or plus one."
+    },
+    {
+      "from": 15.88,
+      "to": 17.162,
+      "text": "And the same going down."
+    },
+    {
+      "from": 19.979,
+      "to": 22.111,
+      "text": "For an exact tempo, tap the number."
+    },
+    {
+      "from": 22.811,
+      "to": 28.865,
+      "text": "Type the tempo you want, anything from two to five hundred. Here, ninety-two. Then tap set."
+    },
+    {
+      "from": 29.565,
+      "to": 31.613,
+      "text": "Now it plays at exactly ninety-two."
+    },
+    {
+      "from": 32.465,
+      "to": 33.661,
+      "text": "Tap stop when you're done."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "id": "metronome-land-on-the-beat",
+  "title": "Land on the beat",
+  "summary": "While it plays, nudge the clicks a few milliseconds earlier or later until they fall on the beat of the song you play along with. The tempo stays the same.",
+  "voice": "af_bella",
+  "speed": 0.95,
+  "duration": 33.436,
+  "size": [
+    720,
+    1600
+  ],
+  "narration": [
+    {
+      "from": 0.25,
+      "to": 4.666,
+      "text": "Playing along with a song? Start the metronome, and scroll down while it plays."
+    },
+    {
+      "from": 5.366,
+      "to": 11.52,
+      "text": "Land on the beat shows up only while it plays. It moves the clicks a little, without changing the tempo."
+    },
+    {
+      "from": 12.22,
+      "to": 16.25,
+      "text": "Each tap on minus twenty moves the clicks twenty milliseconds earlier."
+    },
+    {
+      "from": 17.02,
+      "to": 20.187,
+      "text": "Minus five takes smaller steps, for fine tuning."
+    },
+    {
+      "from": 20.887,
+      "to": 30.199,
+      "text": "Plus five and plus twenty move them later. Tap until the clicks fall right on the song's beat. Only the sound moves, so the screen stays the same."
+    },
+    {
+      "from": 30.899,
+      "to": 32.986,
+      "text": "When you stop, the buttons go away."
+    }
+  ]
+}

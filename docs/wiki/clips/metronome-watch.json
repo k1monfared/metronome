@@ -1,0 +1,59 @@
+{
+  "id": "metronome-watch",
+  "title": "On a Garmin watch",
+  "summary": "Start and stop, change the tempo, the beats and each beat by touch, or with the buttons on a watch without a touch screen.",
+  "voice": "af_bella",
+  "speed": 0.95,
+  "duration": 60.487,
+  "size": [
+    720,
+    928
+  ],
+  "narration": [
+    {
+      "from": 0.25,
+      "to": 5.829,
+      "text": "Metronome also runs on Garmin watches. On a touch screen, tap anywhere to start."
+    },
+    {
+      "from": 6.529,
+      "to": 10.064,
+      "text": "The ring around the edge follows the beat. Tap again to stop."
+    },
+    {
+      "from": 12.429,
+      "to": 15.351,
+      "text": "Drag down to raise the tempo, and up to lower it."
+    },
+    {
+      "from": 18.229,
+      "to": 21.379,
+      "text": "Flick it, and the number keeps running after your finger lifts."
+    },
+    {
+      "from": 22.079,
+      "to": 26.866,
+      "text": "Tap the right half of the beat count to add a beat, and the left half to take one away."
+    },
+    {
+      "from": 28.279,
+      "to": 32.768,
+      "text": "Tap a dot to change that beat: silent, accent, and back to normal."
+    },
+    {
+      "from": 33.468,
+      "to": 39.465,
+      "text": "On a watch with buttons only, a box shows what the buttons act on. Start plays, and stops."
+    },
+    {
+      "from": 41.268,
+      "to": 49.27,
+      "text": "Up moves the box to the dots. Start goes into them, down moves to the next dot, and start changes it. Back comes out again."
+    },
+    {
+      "from": 49.97,
+      "to": 56.113,
+      "text": "Up again goes to the tempo. Press start, and now up and down change it. Start again when you're done."
+    }
+  ]
+}

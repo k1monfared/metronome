@@ -1,0 +1,10 @@
+{"width":1080,"height":2400,"events":[
+{"t":1.74,"x":540,"y":2037,"what":"tap play"},
+{"t":4.21,"x":542,"y":1529,"what":"tap Circles"},
+{"t":8.19,"x":741,"y":1529,"what":"tap Screen"},
+{"t":12.28,"x":940,"y":1529,"what":"tap Light"},
+{"t":15.31,"x":940,"y":1529,"what":"tap Light again"},
+{"t":18.34,"x":940,"y":1529,"what":"tap Light a third time"},
+{"t":20.06,"x":741,"y":1529,"what":"tap Screen"},
+{"t":24.1,"x":540,"y":2037,"what":"tap stop"}
+]}

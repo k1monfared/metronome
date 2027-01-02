@@ -1,5 +1,6 @@
 - Phone and watch together
     - The watch add-on
+        - ![Phone and watch together, narrated: send, play on either or both, and follow the phone](clips/metronome-together.mp4)
         - The link to a Garmin watch needs a code library from Garmin that is not free software. So it lives in a small second app, the watch add-on, and the phone app itself stays fully free.
         - Until the add-on is installed, the phone app shows no watch features at all.
     - Set it up

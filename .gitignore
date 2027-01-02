@@ -24,3 +24,6 @@ android/.kotlin/
 android/local.properties
 *.apk
 dist/
+videos/.cache/
+videos/out/
+__pycache__/

@@ -1,0 +1,16 @@
+{"width":1920,"height":2400,"events":[
+{"t":1.8,"x":960,"y":766,"what":"tap +10"},
+{"t":2.85,"x":960,"y":766,"what":"tap +10 again"},
+{"t":4.59,"x":722,"y":2190,"what":"tap Send"},
+{"t":6.5,"x":539,"y":2037,"what":"tap the Watch play button"},
+{"t":10.52,"x":539,"y":2037,"what":"tap it again"},
+{"t":12.26,"x":199,"y":2037,"what":"tap the Phone play button"},
+{"t":15.31,"x":199,"y":2037,"what":"tap it again"},
+{"t":17.08,"x":880,"y":2037,"what":"tap the Phone and watch play button"},
+{"t":21.64,"x":880,"y":2037,"what":"tap it again"},
+{"t":23.9,"x":405,"y":191,"what":"tap the Watch tab"},
+{"t":26.97,"x":965,"y":532,"what":"turn on Watch follows the phone"},
+{"t":28.69,"x":135,"y":191,"what":"tap the Metronome tab"},
+{"t":30.43,"x":120,"y":766,"what":"tap -10"},
+{"t":32.14,"x":962,"y":1029,"what":"tap plus beats"}
+]}

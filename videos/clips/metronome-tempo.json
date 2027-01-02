@@ -1,0 +1,96 @@
+{
+  "id": "metronome-tempo",
+  "app": "metronome",
+  "title": "Set the tempo",
+  "summary": "Drag the slider for big changes, use the buttons for steps of 10, 5 or 1, or tap the number to type an exact tempo.",
+  "source": "videos/sources/metronome-tempo/metronome-tempo.mp4",
+  "taps": "videos/sources/metronome-tempo/taps.json",
+  "beats": [
+    {
+      "at": 0.0,
+      "say": "Here's how to set the tempo. Tap play to start the clicks.",
+      "caption": {
+        "text": "Play",
+        "near": [
+          540,
+          2037
+        ],
+        "place": "above"
+      },
+      "hold_at": 3.6
+    },
+    {
+      "at": 5.2,
+      "say": "Drag the slider to make big changes, up, and back down.",
+      "caption": {
+        "text": "Slider: big steps",
+        "near": [
+          360,
+          619
+        ],
+        "place": "below",
+        "delay": 0.2
+      }
+    },
+    {
+      "at": 10.0,
+      "say": "The buttons change it in smaller steps: plus ten, plus five, or plus one.",
+      "caption": {
+        "text": "Steps of 10, 5 or 1",
+        "near": [
+          792,
+          766
+        ],
+        "place": "below"
+      }
+    },
+    {
+      "at": 13.8,
+      "say": "And the same going down."
+    },
+    {
+      "at": 17.9,
+      "say": "For an exact tempo, tap the number.",
+      "caption": {
+        "text": "Tap the number",
+        "near": [
+          480,
+          447
+        ],
+        "place": "below"
+      },
+      "hold_at": 18.0
+    },
+    {
+      "at": 20.3,
+      "say": "Type the tempo you want, anything from two to five hundred. Here, ninety-two. Then tap set.",
+      "caption": {
+        "text": "Type a tempo",
+        "near": [
+          700,
+          780
+        ],
+        "place": "above",
+        "delay": 2.5
+      },
+      "hold_at": 25.2
+    },
+    {
+      "at": 25.3,
+      "say": "Now it plays at exactly ninety-two.",
+      "caption": {
+        "text": "92 BPM",
+        "near": [
+          540,
+          447
+        ],
+        "place": "below",
+        "delay": 0.3
+      }
+    },
+    {
+      "at": 28.2,
+      "say": "Tap stop when you're done."
+    }
+  ]
+}

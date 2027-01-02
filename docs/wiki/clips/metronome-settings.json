@@ -1,0 +1,54 @@
+{
+  "id": "metronome-settings",
+  "title": "Settings",
+  "summary": "How the phone vibrates, keeping the screen on, the colors of the lights, a backup of your settings, and the two downloads a Garmin watch needs.",
+  "voice": "af_bella",
+  "speed": 0.95,
+  "duration": 48.549,
+  "size": [
+    720,
+    1600
+  ],
+  "narration": [
+    {
+      "from": 0.25,
+      "to": 1.443,
+      "text": "Open the settings tab."
+    },
+    {
+      "from": 3.55,
+      "to": 11.044,
+      "text": "Can't feel the vibration? Phones differ in which method they let through, so try another, then tap test vibration."
+    },
+    {
+      "from": 11.744,
+      "to": 15.144,
+      "text": "Vibration help lists what to check on the phone itself."
+    },
+    {
+      "from": 17.544,
+      "to": 22.752,
+      "text": "Keep the screen on, always or only while it plays. And it can be dimmed while it's on."
+    },
+    {
+      "from": 23.452,
+      "to": 29.521,
+      "text": "Under lights, pick a color for the accent, one for the other beats, and how long the screen flash lasts."
+    },
+    {
+      "from": 31.052,
+      "to": 34.677,
+      "text": "Backup saves these settings to a file, and loads them again."
+    },
+    {
+      "from": 35.377,
+      "to": 41.565,
+      "text": "Garmin watch has the two free downloads a watch needs: the add-on for this phone, and the watch app."
+    },
+    {
+      "from": 42.265,
+      "to": 47.963,
+      "text": "The watch app is one file for each watch model, so search for yours and download that one."
+    }
+  ]
+}

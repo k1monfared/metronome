@@ -1,0 +1,21 @@
+{"width":1080,"height":2400,"events":[
+{"t":3.84,"x":900,"y":191,"what":"tap the Settings tab"},
+{"t":6.51,"x":664,"y":917,"what":"tap Touch"},
+{"t":8.33,"x":217,"y":1274,"what":"tap Test vibration"},
+{"t":9.99,"x":589,"y":1274,"what":"tap Vibration help"},
+{"t":15.81,"x":540,"y":1700,"what":"scroll down, start"},
+{"t":16.57,"x":540,"y":900,"what":"scroll down, end"},
+{"t":18.5,"x":871,"y":744,"what":"tap Always"},
+{"t":20.17,"x":788,"y":1039,"what":"tap Dimmed"},
+{"t":21.55,"x":540,"y":1700,"what":"scroll down, start"},
+{"t":22.32,"x":540,"y":900,"what":"scroll down, end"},
+{"t":27.28,"x":374,"y":476,"what":"tap purple for the accent"},
+{"t":29.02,"x":778,"y":661,"what":"tap green for the normal beats"},
+{"t":30.78,"x":665,"y":864,"what":"tap 700 ms"},
+{"t":32.12,"x":540,"y":1700,"what":"scroll down, start"},
+{"t":32.89,"x":540,"y":900,"what":"scroll down, end"},
+{"t":34.87,"x":540,"y":1700,"what":"scroll down, start"},
+{"t":35.67,"x":540,"y":900,"what":"scroll down, end"},
+{"t":39.38,"x":540,"y":1387,"what":"tap the model field"},
+{"t":42.63,"x":540,"y":754,"what":"tap a model"}
+]}

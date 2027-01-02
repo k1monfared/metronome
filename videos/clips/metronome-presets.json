@@ -1,0 +1,154 @@
+{
+  "id": "metronome-presets",
+  "app": "metronome",
+  "title": "Presets",
+  "summary": "Save a tempo and its beats under a name, load it again, share it, rename or delete it, and move all your presets in one file.",
+  "source": "videos/sources/metronome-presets/metronome-presets.mp4",
+  "taps": "videos/sources/metronome-presets/taps.json",
+  "cuts": [
+    [
+      22.0,
+      26.0
+    ],
+    [
+      48.75,
+      50.75
+    ],
+    [
+      53.3,
+      60.0
+    ]
+  ],
+  "beats": [
+    {
+      "at": 0.0,
+      "say": "Presets keep a tempo and its beats under a name. Tap save, at the bottom.",
+      "caption": {
+        "text": "Save",
+        "near": [
+          933,
+          2190
+        ],
+        "place": "above"
+      },
+      "hold_at": 1.5
+    },
+    {
+      "at": 3.4,
+      "say": "Give it a name, like warm up, and save it.",
+      "caption": {
+        "text": "Name it",
+        "near": [
+          540,
+          720
+        ],
+        "place": "above",
+        "delay": 2.0
+      },
+      "hold_at": 8.8
+    },
+    {
+      "at": 11.2,
+      "say": "The presets tab lists them all, with their tempo and beats.",
+      "caption": {
+        "text": "Presets",
+        "near": [
+          540,
+          191
+        ],
+        "place": "below"
+      }
+    },
+    {
+      "at": 13.9,
+      "say": "The menu beside each one has the rest. Load into editor puts it back on the metronome tab.",
+      "caption": {
+        "text": "Load into editor",
+        "near": [
+          899,
+          614
+        ],
+        "place": "above"
+      },
+      "hold_at": 16.0
+    },
+    {
+      "at": 18.1,
+      "say": "Share sends one preset to a friend.",
+      "caption": {
+        "text": "Share one",
+        "near": [
+          819,
+          740
+        ],
+        "place": "above",
+        "delay": 2.1
+      },
+      "hold_at": 21.8
+    },
+    {
+      "at": 26.0,
+      "say": "Rename gives it a new name. Here, blues.",
+      "caption": {
+        "text": "Rename",
+        "near": [
+          839,
+          866
+        ],
+        "place": "above",
+        "delay": 0.3
+      },
+      "hold_at": 35.8
+    },
+    {
+      "at": 37.9,
+      "say": "Delete asks first, because it can't be undone.",
+      "caption": {
+        "text": "Delete",
+        "near": [
+          824,
+          992
+        ],
+        "place": "above",
+        "delay": 0.5
+      },
+      "hold_at": 41.5
+    },
+    {
+      "at": 44.1,
+      "say": "Export, at the top, saves all your presets in one file.",
+      "caption": {
+        "text": "Export",
+        "near": [
+          291,
+          317
+        ],
+        "place": "below"
+      }
+    },
+    {
+      "at": 48.4,
+      "say": "Import reads them back, on this phone or a new one.",
+      "caption": {
+        "text": "Import",
+        "near": [
+          108,
+          317
+        ],
+        "place": "below"
+      }
+    },
+    {
+      "at": 52.5,
+      "say": "And share sends them all at once.",
+      "caption": {
+        "text": "Share all",
+        "near": [
+          467,
+          317
+        ],
+        "place": "below"
+      }
+    }
+  ]
+}

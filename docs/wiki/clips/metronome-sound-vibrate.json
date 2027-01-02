@@ -1,0 +1,44 @@
+{
+  "id": "metronome-sound-vibrate",
+  "title": "Sound and vibration",
+  "summary": "Pick a click for the accent and one for the other beats, switch vibration on and set its strength, or turn sound off to feel the beat only.",
+  "voice": "af_bella",
+  "speed": 0.95,
+  "duration": 34.683,
+  "size": [
+    720,
+    1600
+  ],
+  "narration": [
+    {
+      "from": 0.25,
+      "to": 5.423,
+      "text": "Under feedback on this phone, you choose how you get the beat. Sound is on to start with."
+    },
+    {
+      "from": 6.123,
+      "to": 11.466,
+      "text": "Tap the accent sound to pick a click for the first beat. You hear it once as the list closes."
+    },
+    {
+      "from": 12.166,
+      "to": 13.82,
+      "text": "And the same for the normal beats."
+    },
+    {
+      "from": 15.866,
+      "to": 18.956,
+      "text": "Switch vibrate on, and a row appears for its strength."
+    },
+    {
+      "from": 20.166,
+      "to": 23.506,
+      "text": "Pick how strong it is, from twenty-five to one hundred percent."
+    },
+    {
+      "from": 25.666,
+      "to": 31.371,
+      "text": "Turn sound off and play. Now the phone only vibrates, which is handy when you need quiet."
+    }
+  ]
+}

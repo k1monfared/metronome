@@ -1,0 +1,16 @@
+{"width":1080,"height":2400,"events":[
+{"t":5.78,"x":912,"y":1738,"what":"tap the accent sound"},
+{"t":7.78,"x":830,"y":835,"what":"tap a sound"},
+{"t":9.46,"x":879,"y":1885,"what":"tap the normal sound"},
+{"t":11.34,"x":864,"y":1108,"what":"tap a sound"},
+{"t":13.16,"x":343,"y":1529,"what":"tap Vibrate"},
+{"t":14.87,"x":540,"y":1750,"what":"scroll down, start"},
+{"t":15.37,"x":540,"y":1000,"what":"scroll down, end"},
+{"t":17.47,"x":193,"y":1832,"what":"tap 25%"},
+{"t":18.52,"x":428,"y":1832,"what":"tap 50%"},
+{"t":19.64,"x":663,"y":1832,"what":"tap 75%"},
+{"t":20.77,"x":932,"y":1832,"what":"tap 100%"},
+{"t":23.0,"x":143,"y":1213,"what":"tap Sound"},
+{"t":24.73,"x":540,"y":2037,"what":"tap play"},
+{"t":29.79,"x":540,"y":2037,"what":"tap stop"}
+]}

@@ -1,0 +1,122 @@
+{
+  "id": "metronome-watch",
+  "app": "metronome",
+  "title": "On a Garmin watch",
+  "summary": "Start and stop, change the tempo, the beats and each beat by touch, or with the buttons on a watch without a touch screen.",
+  "source": "videos/sources/metronome-watch/metronome-watch.mp4",
+  "taps": "videos/sources/metronome-watch/taps.json",
+  "beats": [
+    {
+      "at": 0.0,
+      "say": "Metronome also runs on Garmin watches. On a touch screen, tap anywhere to start.",
+      "caption": {
+        "text": "Tap to start",
+        "near": [
+          360,
+          700
+        ],
+        "place": "below"
+      },
+      "hold_at": 1.8
+    },
+    {
+      "at": 2.2,
+      "say": "The ring around the edge follows the beat. Tap again to stop.",
+      "caption": {
+        "text": "The ring follows the beat",
+        "near": [
+          360,
+          150
+        ],
+        "place": "above"
+      }
+    },
+    {
+      "at": 8.1,
+      "say": "Drag down to raise the tempo, and up to lower it.",
+      "caption": {
+        "text": "Drag for the tempo",
+        "near": [
+          360,
+          200
+        ],
+        "place": "above"
+      }
+    },
+    {
+      "at": 13.9,
+      "say": "Flick it, and the number keeps running after your finger lifts.",
+      "caption": {
+        "text": "Flick",
+        "near": [
+          360,
+          200
+        ],
+        "place": "above"
+      }
+    },
+    {
+      "at": 16.5,
+      "say": "Tap the right half of the beat count to add a beat, and the left half to take one away.",
+      "caption": {
+        "text": "Left minus, right plus",
+        "near": [
+          360,
+          200
+        ],
+        "place": "above"
+      }
+    },
+    {
+      "at": 22.7,
+      "say": "Tap a dot to change that beat: silent, accent, and back to normal.",
+      "caption": {
+        "text": "Tap a dot",
+        "near": [
+          334,
+          560
+        ],
+        "place": "below"
+      }
+    },
+    {
+      "at": 27.7,
+      "say": "On a watch with buttons only, a box shows what the buttons act on. Start plays, and stops.",
+      "caption": {
+        "text": "START",
+        "near": [
+          640,
+          336
+        ],
+        "place": "above",
+        "delay": 1.0
+      },
+      "hold_at": 29.6
+    },
+    {
+      "at": 35.5,
+      "say": "Up moves the box to the dots. Start goes into them, down moves to the next dot, and start changes it. Back comes out again.",
+      "caption": {
+        "text": "Change a dot",
+        "near": [
+          360,
+          560
+        ],
+        "place": "below"
+      }
+    },
+    {
+      "at": 43.1,
+      "say": "Up again goes to the tempo. Press start, and now up and down change it. Start again when you're done.",
+      "caption": {
+        "text": "UP and DOWN: tempo",
+        "near": [
+          360,
+          470
+        ],
+        "place": "below",
+        "delay": 2.8
+      }
+    }
+  ]
+}

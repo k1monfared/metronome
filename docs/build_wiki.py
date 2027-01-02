@@ -11,6 +11,7 @@ With --check, nothing is written: it fails if a page is out of date.
 Adapted from ImgEdt's scripts/build_wiki.py. The settings below are this app's.
 """
 import html
+import json
 import pathlib
 import re
 import struct
@@ -85,7 +86,9 @@ def media(alt, src):
         track = src[:-4] + ".vtt"
         captions = (f'<track kind="captions" src="{track}" srclang="en" label="English">'
                     if (OUT / track).exists() else "")
-        return (f'<figure class="clip"><video controls playsinline preload="metadata" width="360" height="800">'
+        meta = OUT / (src[:-4] + ".json")
+        w, h = json.loads(meta.read_text())["size"] if meta.exists() else (720, 1600)
+        return (f'<figure class="clip"><video controls playsinline preload="metadata" width="{w // 2}" height="{h // 2}">'
                 f'<source src="{src}" type="video/mp4">{captions}</video>'
                 f"<figcaption>{html.escape(alt)}</figcaption></figure>")
     w, h = size(src)

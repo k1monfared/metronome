@@ -1,5 +1,6 @@
 - The watch app
     - A metronome on your wrist
+        - ![The watch app, narrated: by touch, then with buttons only](clips/metronome-watch.mp4)
         - The watch app is a complete metronome. It runs on 134 Garmin models in the fēnix, epix, Forerunner, Instinct, Venu, vívoactive, MARQ, Enduro, Descent, Approach and D2 families, with or without a touch screen. It needs no phone.
         - ![Eight beats in a bar](../images/screen-dots.png) ![Running, with a ring on the beat](../images/screen-running.png) ![Fourteen beats in two rows](../images/screen-two-rows.png)
     - On a touch screen
@@ -12,6 +13,7 @@
         - UP and DOWN move a focus box between the beats, the tempo, the settings icon, the dots and Start. START enters the focused item, then UP and DOWN change it. BACK steps out.
         - While it runs, UP and DOWN change the tempo and START stops it. Hold UP or DOWN to step the tempo by 10.
     - Watch settings
+        - ![The watch settings, narrated](clips/metronome-watch-settings.mp4)
         - Feedback: Beep, Vibrate, Both, or Silent, where only the circles move.
         - Primary beep and Secondary beep: the watch's own tones, Beep, Start, Stop and Interval.
         - Vibration strength: 25, 50, 75 or 100 percent. Secondary beats vibrate at half strength.

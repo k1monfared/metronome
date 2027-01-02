@@ -1,0 +1,21 @@
+{"width":1080,"height":2400,"events":[
+{"t":1.66,"x":933,"y":2190,"what":"tap Save"},
+{"t":3.6,"x":857,"y":1177,"what":"tap the text field"},
+{"t":9.04,"x":821,"y":992,"what":"tap Save in the box"},
+{"t":11.45,"x":540,"y":191,"what":"tap the Presets tab"},
+{"t":14.13,"x":996,"y":467,"what":"tap More"},
+{"t":16.2,"x":899,"y":614,"what":"tap Load into editor"},
+{"t":18.29,"x":540,"y":191,"what":"tap the Presets tab"},
+{"t":20.04,"x":996,"y":467,"what":"tap More"},
+{"t":22.1,"x":819,"y":740,"what":"tap Share in the menu"},
+{"t":26.12,"x":996,"y":467,"what":"tap More"},
+{"t":28.28,"x":839,"y":866,"what":"tap Rename"},
+{"t":30.24,"x":857,"y":1177,"what":"tap the text field"},
+{"t":35.99,"x":798,"y":992,"what":"confirm the name"},
+{"t":38.17,"x":996,"y":467,"what":"tap More"},
+{"t":40.26,"x":824,"y":992,"what":"tap Delete"},
+{"t":42.2,"x":759,"y":1322,"what":"tap Delete in the box"},
+{"t":44.29,"x":291,"y":317,"what":"tap Export"},
+{"t":48.56,"x":108,"y":317,"what":"tap Import"},
+{"t":52.76,"x":467,"y":317,"what":"tap Share at the top"}
+]}

@@ -1,0 +1,49 @@
+{
+  "id": "metronome-beats",
+  "title": "Beats per bar",
+  "summary": "Tap a circle to make it an accent, a normal beat or a silent one. Plus and minus set how many beats a bar has, up to 16, so odd meters like 7/8 are easy.",
+  "voice": "af_bella",
+  "speed": 0.95,
+  "duration": 37.3,
+  "size": [
+    720,
+    1600
+  ],
+  "narration": [
+    {
+      "from": 0.25,
+      "to": 3.643,
+      "text": "Each beat of the bar is a circle. Tap one to change it."
+    },
+    {
+      "from": 4.343,
+      "to": 10.842,
+      "text": "Half full is a normal beat, empty is silent, and full is the accent. Each tap goes on to the next."
+    },
+    {
+      "from": 11.542,
+      "to": 16.726,
+      "text": "Plus adds beats. From nine on, the circles sit in two rows, up to sixteen."
+    },
+    {
+      "from": 17.426,
+      "to": 20.35,
+      "text": "Minus takes them away. Let's go down to seven."
+    },
+    {
+      "from": 21.05,
+      "to": 24.44,
+      "text": "Now make beats two, three, five and seven silent."
+    },
+    {
+      "from": 25.55,
+      "to": 31.8,
+      "text": "Play it, and you hear seven eight, grouped as three, two, two. The beat falls on one, four and six."
+    },
+    {
+      "from": 34.55,
+      "to": 35.599,
+      "text": "Tap stop to end."
+    }
+  ]
+}
