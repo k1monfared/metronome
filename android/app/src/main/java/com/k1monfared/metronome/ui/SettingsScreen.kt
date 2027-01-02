@@ -34,6 +34,7 @@ import com.k1monfared.metronome.AppSettings
 import com.k1monfared.metronome.BuildConfig
 import com.k1monfared.metronome.FlashSettings
 import com.k1monfared.metronome.KeepOn
+import com.k1monfared.metronome.Limits
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.k1monfared.metronome.MainViewModel
 import com.k1monfared.metronome.R
@@ -47,6 +48,21 @@ fun SettingsScreen(vm: MainViewModel, flash: FlashSettings, backup: BackupAction
         verticalArrangement = Arrangement.spacedBy(20.dp),
     ) {
         K1AboutSection(stringResource(R.string.app_name), BuildConfig.VERSION_NAME, "metronome")
+        Section("Sound") {
+            val context = LocalContext.current
+            val app = remember { AppSettings(context) }
+            var boost by remember { mutableStateOf(app.beepBoost) }
+            DisposableEffect(app) { onDispose(app.observeBeepBoost { boost = it }) }
+            Text("Beep loudness", style = MaterialTheme.typography.labelLarge)
+            Choice(Limits.BEEP_BOOSTS.map { "$it%" }, Limits.BEEP_BOOSTS.indexOf(boost).coerceAtLeast(0)) {
+                app.beepBoost = Limits.BEEP_BOOSTS[it]
+                boost = Limits.BEEP_BOOSTS[it]
+            }
+            Text(
+                "100% follows the phone's media volume. Higher boosts the beeps past the phone's maximum. Small speakers may crackle at 300%.",
+                style = MaterialTheme.typography.bodySmall,
+            )
+        }
         Section("Vibration") {
             val context = LocalContext.current
             val app = remember { AppSettings(context) }
@@ -74,6 +90,10 @@ fun SettingsScreen(vm: MainViewModel, flash: FlashSettings, backup: BackupAction
             Text("Never leaves it to the phone's own screen timeout.", style = MaterialTheme.typography.bodySmall)
             Text("While it is kept on", style = MaterialTheme.typography.labelLarge)
             Choice(listOf("Normal brightness", "Dimmed"), if (screen.dim) 1 else 0) { i -> app.screenStore.update { it.copy(dim = i == 1) } }
+            Text(
+                "Dimmed waits until the phone has not been touched for its own screen timeout, when it would have turned the screen off, and a touch brings the brightness back.",
+                style = MaterialTheme.typography.bodySmall,
+            )
         }
         FlashSection(vm, flash)
         Section("Backup") {

@@ -8,6 +8,9 @@ object Limits {
     const val BEATS_MAX = 16
     val STEPS = listOf(1, 2, 5, 10, 20)
     val VIBRATIONS = listOf(25, 50, 75, 100)
+
+    /** How loud the phone beeps are, in percent of the phone's own media volume. Above 100 the app boosts its own sound. */
+    val BEEP_BOOSTS = listOf(100, 150, 200, 300)
     /**
      * The watch plays four built in Garmin tones, chosen by number on the wire, in this order. The names
      * describe what each is for, the sounds themselves are fixed in the watch firmware.

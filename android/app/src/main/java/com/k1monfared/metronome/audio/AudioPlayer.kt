@@ -4,6 +4,9 @@ import android.content.Context
 import android.content.Intent
 import android.media.AudioAttributes
 import android.media.AudioFormat
+import android.media.AudioManager
+import android.media.AudioTimestamp
+import android.media.audiofx.LoudnessEnhancer
 import android.media.AudioTrack
 import android.os.Build
 import android.os.Handler
@@ -28,6 +31,9 @@ import kotlinx.coroutines.flow.StateFlow
 /**
  * Plays the metronome on the phone. A thread streams audio to an [AudioTrack] and places each click by
  * counting frames ([BeatClock]), so the tempo does not depend on timers or on the screen being on.
+ * A click is heard some time after it is written, so the vibration, the lights and the beat shown on screen
+ * for it are cued for the moment the track reports that frame reaches the speaker ([CueTiming]).
+ * Beeps can be boosted past the phone's own volume with the Loudness setting ([Loudness]).
  * While playing, a foreground service keeps the app alive with the screen off.
  */
 class AudioPlayer(context: Context) : Player {
@@ -49,6 +55,17 @@ class AudioPlayer(context: Context) : Player {
     private var thread: Thread? = null
     private var wakeLock: PowerManager.WakeLock? = null
 
+    /** Each start gets a new number, so a cue left over from an earlier run never fires in a later one. */
+    @Volatile private var generation = 0
+
+    /** Vibration has to be asked for on the main thread on some phones, so every cue runs there. Own handler, so stop can drop them all. */
+    private val cues = Handler(Looper.getMainLooper())
+
+    /** The phone's own output rate, so the track can take the low latency path without resampling. */
+    private val sampleRate: Int by lazy {
+        AudioTrack.getNativeOutputSampleRate(AudioManager.STREAM_MUSIC).takeIf { it in 8000..192000 } ?: FALLBACK_RATE
+    }
+
     private val vibrator: Vibrator? by lazy {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             app.getSystemService(VibratorManager::class.java)?.defaultVibrator
@@ -64,6 +81,7 @@ class AudioPlayer(context: Context) : Player {
         this.preset = preset
         _live.value = preset
         running = true
+        generation++
         _playing.value = true
         ContextCompat.startForegroundService(app, Intent(app, PlaybackService::class.java))
         wakeLock = app.getSystemService(PowerManager::class.java)
@@ -84,7 +102,7 @@ class AudioPlayer(context: Context) : Player {
     }
 
     override fun shiftBeat(ms: Int) {
-        if (running) pendingShiftFrames.addAndGet(ms * SAMPLE_RATE / 1000)
+        if (running) pendingShiftFrames.addAndGet(ms * sampleRate / 1000)
     }
 
     @Synchronized
@@ -93,6 +111,7 @@ class AudioPlayer(context: Context) : Player {
         running = false
         thread?.join(500)
         thread = null
+        cues.removeCallbacksAndMessages(null)
         _playing.value = false
         _beat.value = -1
         wakeLock?.let { if (it.isHeld) it.release() }
@@ -101,7 +120,8 @@ class AudioPlayer(context: Context) : Player {
     }
 
     private fun loop() {
-        val sr = SAMPLE_RATE
+        val sr = sampleRate
+        val run = generation
         val chunk = ShortArray(CHUNK_FRAMES)
         val minBytes = AudioTrack.getMinBufferSize(sr, AudioFormat.CHANNEL_OUT_MONO, AudioFormat.ENCODING_PCM_16BIT)
         val track = AudioTrack.Builder()
@@ -122,37 +142,89 @@ class AudioPlayer(context: Context) : Player {
             .setTransferMode(AudioTrack.MODE_STREAM)
             .setPerformanceMode(AudioTrack.PERFORMANCE_MODE_LOW_LATENCY)
             .build()
+        val booster = boosterFor(track.audioSessionId)
+        var boostShown = -1
         val clock = BeatClock(sr)
         val renderer = ClickRenderer()
         // The four tones, each as an accent and as a normal beat, built once.
         val clicks = Array(2) { kind -> Array(ClickSynth.TONE_COUNT) { tone -> ClickSynth.click(tone, kind == 0, sr) } }
+        val stamp = AudioTimestamp()
+        // Frames written to the track so far, to find when a frame in the next chunk is heard.
+        var written = 0L
         try {
             track.play()
             while (running) {
                 val p = preset
+                val boost = beepBoost
+                if (boost != boostShown) {
+                    setBoost(booster, boost)
+                    boostShown = boost
+                }
                 val shift = pendingShiftFrames.getAndSet(0)
                 if (shift != 0) clock.shift(shift.toDouble())
                 val hits = mutableListOf<ClickRenderer.Hit>()
                 clock.advance(CHUNK_FRAMES, p.bpm, p.beats) { offset, beat ->
                     val state = p.pattern.getOrElse(beat) { Limits.BEAT_SECONDARY }
-                    _beat.value = beat
-                    if (state != Limits.BEAT_OFF) {
-                        val accent = state == Limits.BEAT_PRIMARY
-                        _events.tryEmit(BeatEvent(beat, accent))
-                        val sound = p.phone
-                        if (sound.beeps) {
-                            val tone = if (accent) sound.primaryTone else sound.secondaryTone
-                            hits.add(ClickRenderer.Hit(offset, clicks[if (accent) 0 else 1][tone]))
-                        }
-                        if (sound.vibrates) buzz(accent, sound.vibration)
+                    val accent = state == Limits.BEAT_PRIMARY
+                    val sound = p.phone
+                    if (state != Limits.BEAT_OFF && sound.beeps) {
+                        val tone = if (accent) sound.primaryTone else sound.secondaryTone
+                        hits.add(ClickRenderer.Hit(offset, clicks[if (accent) 0 else 1][tone]))
                     }
+                    val delay = heardInMs(track, stamp, written + offset, sr)
+                    val buzz = state != Limits.BEAT_OFF && sound.vibrates
+                    val strength = sound.vibration
+                    cues.postDelayed({ cue(run, beat, state, accent, buzz, strength) }, delay)
                 }
                 renderer.render(chunk, hits)
                 track.write(chunk, 0, chunk.size)
+                written += chunk.size
             }
         } finally {
             try { track.stop() } catch (e: IllegalStateException) { /* never started */ }
+            try { booster?.release() } catch (e: RuntimeException) { /* already gone */ }
             track.release()
+        }
+    }
+
+    /**
+     * Milliseconds until [frame] is heard. The track's timestamp says which frame reached the speaker when;
+     * until it has one, shortly after starting, the play head is used, which leaves out the speaker's own delay.
+     */
+    private fun heardInMs(track: AudioTrack, stamp: AudioTimestamp, frame: Long, sr: Int): Long {
+        val now = System.nanoTime()
+        return if (track.getTimestamp(stamp)) {
+            CueTiming.delayMs(frame, stamp.framePosition, stamp.nanoTime, now, sr)
+        } else {
+            CueTiming.delayMs(frame, track.playbackHeadPosition.toLong() and 0xffffffffL, now, now, sr)
+        }
+    }
+
+    /** Runs on the main thread when the beat is heard: shows it, lights up and vibrates. */
+    private fun cue(run: Int, beat: Int, state: Int, accent: Boolean, buzz: Boolean, strength: Int) {
+        if (!running || run != generation) return
+        _beat.value = beat
+        if (state == Limits.BEAT_OFF) return
+        _events.tryEmit(BeatEvent(beat, accent))
+        if (buzz) buzz(accent, strength)
+    }
+
+    /** The loudness effect on the track, or null when this phone has none. It starts off, at the phone's volume. */
+    private fun boosterFor(session: Int): LoudnessEnhancer? = try {
+        LoudnessEnhancer(session)
+    } catch (e: Exception) {
+        Log.w(TAG, "no loudness effect", e)
+        null
+    }
+
+    private fun setBoost(booster: LoudnessEnhancer?, percent: Int) {
+        val b = booster ?: return
+        try {
+            val mb = Loudness.gainMillibels(percent)
+            b.setTargetGain(mb)
+            b.enabled = mb > 0
+        } catch (e: Exception) {
+            Log.w(TAG, "loudness boost failed", e)
         }
     }
 
@@ -166,22 +238,20 @@ class AudioPlayer(context: Context) : Player {
 
     /**
      * Pulses are long enough for a phone motor to spin up and are tagged as alarm vibration, because untagged
-     * ones are dropped when the ringer is silent or touch feedback is off. The call is made on the main thread,
-     * some phones ignore it from a background thread. A failure is logged, never thrown into the audio loop.
+     * ones are dropped when the ringer is silent or touch feedback is off. Called from a cue on the main thread,
+     * some phones ignore it from a background thread. A failure is logged, never thrown.
      */
     private fun buzz(accent: Boolean, percent: Int) {
         val v = vibrator ?: return
-        main.post {
-            try {
-                vibrateWith(v, effect(v, accent, percent))
-            } catch (e: Exception) {
-                Log.w(TAG, "vibrate failed", e)
-            }
+        try {
+            vibrateWith(v, effect(v, accent, percent))
+        } catch (e: Exception) {
+            Log.w(TAG, "vibrate failed", e)
         }
     }
 
     override fun previewTone(tone: Int, accent: Boolean) {
-        val samples = ClickSynth.click(tone, accent, SAMPLE_RATE)
+        val samples = ClickSynth.click(tone, accent, sampleRate)
         try {
             val track = AudioTrack.Builder()
                 .setAudioAttributes(
@@ -190,15 +260,21 @@ class AudioPlayer(context: Context) : Player {
                 )
                 .setAudioFormat(
                     AudioFormat.Builder().setEncoding(AudioFormat.ENCODING_PCM_16BIT)
-                        .setSampleRate(SAMPLE_RATE).setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build(),
+                        .setSampleRate(sampleRate).setChannelMask(AudioFormat.CHANNEL_OUT_MONO).build(),
                 )
                 .setBufferSizeInBytes(samples.size * 2)
                 .setTransferMode(AudioTrack.MODE_STATIC)
                 .build()
             track.write(samples, 0, samples.size)
+            // The preview is as loud as the metronome will be.
+            val booster = boosterFor(track.audioSessionId)
+            setBoost(booster, beepBoost)
             track.play()
             // Release once it has played, the click is under 200 ms.
-            main.postDelayed({ track.release() }, 400)
+            main.postDelayed({
+                try { booster?.release() } catch (e: RuntimeException) { /* already gone */ }
+                track.release()
+            }, 400)
         } catch (e: Exception) {
             Log.w(TAG, "preview failed", e)
         }
@@ -219,6 +295,10 @@ class AudioPlayer(context: Context) : Player {
     private val main = Handler(Looper.getMainLooper())
     private val settings = com.k1monfared.metronome.AppSettings(app)
 
+    /** The Loudness setting, read once and then kept up to date, so the audio thread never reads preferences. */
+    @Volatile private var beepBoost: Int = settings.beepBoost
+    @Suppress("unused") private val stopWatchingBoost = settings.observeBeepBoost { beepBoost = it }
+
     /** The label for a buzz, from the app's own vibration method setting. Plain sends none. */
     private fun attributes(): AudioAttributes? = settings.vibrationMethod.usage?.let {
         AudioAttributes.Builder().setUsage(it).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build()
@@ -231,7 +311,7 @@ class AudioPlayer(context: Context) : Player {
     }
 
     private companion object {
-        const val SAMPLE_RATE = 44100
+        const val FALLBACK_RATE = 48000
         const val CHUNK_FRAMES = 512
         const val TAG = "metronome"
         const val MIN_AMPLITUDE = 90
