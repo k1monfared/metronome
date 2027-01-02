@@ -14,6 +14,10 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import android.view.WindowManager
+import android.os.Handler
+import android.os.Looper
+import android.os.SystemClock
+import android.provider.Settings
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import androidx.lifecycle.ViewModel
@@ -54,13 +58,11 @@ class MainActivity : ComponentActivity() {
         val app = application as MetronomeApplication
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
-                combine(app.screenStore.settings, app.player.playing) { s, playing -> s to s.awake(playing) }
-                    .collect { (s, awake) ->
-                        if (awake) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-                        else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-                        window.attributes = window.attributes.also {
-                            it.screenBrightness = if (awake && s.dim) DIM_BRIGHTNESS else WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
-                        }
+                combine(app.screenStore.settings, app.player.playing) { s, playing -> s to playing }
+                    .collect { (s, playing) ->
+                        screen = s
+                        screenPlaying = playing
+                        applyScreen()
                     }
             }
         }
@@ -69,8 +71,53 @@ class MainActivity : ComponentActivity() {
 
     private var linkStarted = false
 
+    // Keeping the screen on and dimming it. The screen dims only after the phone's own screen timeout has
+    // passed with no touch, as the phone would have turned it off then, and a touch brings it back at once.
+    private val screenHandler = Handler(Looper.getMainLooper())
+    private var screen = ScreenSettings()
+    private var screenPlaying = false
+    private var lastTouch = SystemClock.uptimeMillis()
+    private var dimmed = false
+    private val recheckScreen = Runnable { applyScreen() }
+
+    override fun onUserInteraction() {
+        super.onUserInteraction()
+        lastTouch = SystemClock.uptimeMillis()
+        if (dimmed || screen.dim) applyScreen()
+    }
+
+    /** The phone's own screen timeout, read each time as it can be changed while the app is open. */
+    private fun phoneScreenTimeoutMs(): Long = screenTimeoutMs(
+        try {
+            Settings.System.getInt(contentResolver, Settings.System.SCREEN_OFF_TIMEOUT)
+        } catch (e: Exception) {
+            null
+        },
+    )
+
+    private fun applyScreen() {
+        screenHandler.removeCallbacks(recheckScreen)
+        val awake = screen.awake(screenPlaying)
+        if (awake) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        val timeout = phoneScreenTimeoutMs()
+        val now = SystemClock.uptimeMillis()
+        val dim = shouldDim(screen, screenPlaying, now - lastTouch, timeout)
+        if (dim != dimmed) {
+            window.attributes = window.attributes.also {
+                it.screenBrightness = if (dim) DIM_BRIGHTNESS else WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
+            }
+            dimmed = dim
+        }
+        // Look again when the timeout runs out, unless it already has or the phone never turns its screen off.
+        if (awake && screen.dim && !dim && timeout < NEVER_MS) screenHandler.postAtTime(recheckScreen, lastTouch + timeout)
+    }
+
     override fun onResume() {
         super.onResume()
+        // Coming back to the app counts as using it, so it starts at full brightness.
+        lastTouch = SystemClock.uptimeMillis()
+        applyScreen()
         // The user may have just installed or removed the watch add-on. The Garmin link only runs when it is there.
         vm.refreshWatchAvailable()
         if (vm.watchAvailable.value && !linkStarted) {
@@ -79,8 +126,16 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    override fun onPause() {
+        screenHandler.removeCallbacks(recheckScreen)
+        super.onPause()
+    }
+
     private companion object {
         const val DIM_BRIGHTNESS = 0.02f
+
+        // Phones store "never" as a huge timeout, anything over a day is taken as never.
+        const val NEVER_MS = 24L * 60 * 60 * 1000
     }
 
     override fun onDestroy() {

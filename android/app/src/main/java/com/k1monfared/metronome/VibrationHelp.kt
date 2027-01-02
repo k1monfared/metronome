@@ -71,8 +71,23 @@ class AppSettings(context: Context) {
         return { prefs.unregisterOnSharedPreferenceChangeListener(listener) }
     }
 
+    /** How loud the phone beeps are, one of [Limits.BEEP_BOOSTS]. 100 is the phone's own volume, more boosts past it. */
+    var beepBoost: Int
+        get() = prefs.getInt(BOOST_KEY, 100).takeIf { it in Limits.BEEP_BOOSTS } ?: 100
+        set(v) { if (v in Limits.BEEP_BOOSTS) prefs.edit().putInt(BOOST_KEY, v).apply() }
+
+    /** Calls [onChange] whenever the beep loudness changes. Call the result to stop. Keep the result, the listener lives as long as it. */
+    fun observeBeepBoost(onChange: (Int) -> Unit): () -> Unit {
+        val listener = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+            if (key == BOOST_KEY) onChange(beepBoost)
+        }
+        prefs.registerOnSharedPreferenceChangeListener(listener)
+        return { prefs.unregisterOnSharedPreferenceChangeListener(listener) }
+    }
+
     private companion object {
         const val KEY = "vibrationMethod"
+        const val BOOST_KEY = "beepBoost"
     }
 }
 
